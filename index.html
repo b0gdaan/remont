@@ -8,21 +8,22 @@
 <style>
 :root{
   --bg:#f6f5f2; --card:#ffffff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e1dc;
-  --accent:#2f6fde; --ok:#2e8b57; --warn:#c7791a;
+  --accent:#2f6fde; --on-accent:#fff; color-scheme:light; --ok:#2e8b57; --warn:#c7791a;
   --wall:#2b2b2e; --floor:#fbfaf7; --tile:#eef2f6; --furn:#d9d4ca; --furn-ink:#5a554c;
   --sock:#d13b3b; --sw:#2f6fde; --lan:#7a3fc4; --spec:#c7791a; --water:#1b8fc9; --drain:#b5482f; --light:#e0a800;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#151517; --card:#1f1f22; --ink:#ececef; --muted:#a0a0a8; --line:#333338;
-    --accent:#6b9bff; --wall:#d8d8dc; --floor:#232327; --tile:#26303a; --furn:#3a3832; --furn-ink:#cfc8b8;
+    --accent:#6b9bff; --on-accent:#0d1424; color-scheme:dark; --wall:#d8d8dc; --floor:#232327; --tile:#26303a; --furn:#3a3832; --furn-ink:#cfc8b8;
   }
 }
 :root[data-theme="dark"]{
   --bg:#151517; --card:#1f1f22; --ink:#ececef; --muted:#a0a0a8; --line:#333338;
-  --accent:#6b9bff; --wall:#d8d8dc; --floor:#232327; --tile:#26303a; --furn:#3a3832; --furn-ink:#cfc8b8;
+  --accent:#6b9bff; --on-accent:#0d1424; color-scheme:dark; --wall:#d8d8dc; --floor:#232327; --tile:#26303a; --furn:#3a3832; --furn-ink:#cfc8b8;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
@@ -33,7 +34,7 @@ h1{font-size:20px;margin:0;flex:1;line-height:1.2}
 nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 nav::-webkit-scrollbar{display:none}
 nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;font:inherit;font-size:15px}
-nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+nav button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 main{padding:16px 0 60px}
 section{display:none}
 section.on{display:block}
@@ -51,7 +52,8 @@ ul.chk label{display:flex;gap:10px;align-items:flex-start;flex:1 1 220px;min-wid
 ul.chk input[type=checkbox]{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ok)}
 ul.chk li.done .t{text-decoration:line-through;color:var(--muted)}
 .t{flex:1;min-width:0}
-.who,.price{font-size:13px;color:var(--muted);white-space:nowrap;margin-left:auto}
+.who,.price{font-size:14px;color:var(--muted);white-space:nowrap;margin-left:auto;line-height:22px}
+.price{font-weight:600;font-variant-numeric:tabular-nums}
 .del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;padding:0 4px}
 .add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .add input{flex:1 1 180px;min-width:0}
@@ -59,7 +61,7 @@ input[type=text]{background:var(--bg);color:var(--ink);border:1px solid var(--li
 button.b,label.b{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;font-size:15px;min-height:40px}
 table.c{width:100%;border-collapse:collapse}
 table.c td,table.c th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-table.c th{font-size:13px;color:var(--muted);font-weight:600}
+table.c th{font-size:13px;color:var(--muted);font-weight:600;overflow-wrap:normal;white-space:nowrap}
 .plan-wrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
 svg#planSvg{display:block;width:100%;height:auto}
 .plan-wrap.zoom svg#planSvg{width:900px;max-width:none}
@@ -83,6 +85,7 @@ details.lay summary::-webkit-details-marker{display:none}
 details.lay summary::after{content:" ▾"}
 details.lay[open] summary::after{content:" ▴"}
 details.lay .layers{margin-top:8px}
+.layers input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);vertical-align:-3px}
 .tbtn svg{display:block}
 @media (min-width:900px){
   #plan>.card:first-child{display:grid;grid-template-columns:auto minmax(260px,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:20px;align-items:start}
@@ -623,12 +626,12 @@ const LIGHT=[
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); parent&&parent.appendChild(e); return e}
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const tip=document.getElementById('tip');
-let tipTimer=null;
+let tipTimer=null, tipPin=0;
 function hover(node,text){
   node.style.cursor='pointer';
   const show=e=>{tip.textContent=text; tip.style.display='block'; const p=e.touches?e.touches[0]:e; const w=tip.offsetWidth; tip.style.left=Math.max(8,Math.min(p.clientX+12,innerWidth-w-8))+'px'; tip.style.top=Math.min(p.clientY+14,innerHeight-tip.offsetHeight-8)+'px'};
-  node.addEventListener('mousemove',show); node.addEventListener('mouseleave',()=>tip.style.display='none');
-  node.addEventListener('click',e=>{show(e); clearTimeout(tipTimer); tipTimer=setTimeout(()=>tip.style.display='none',4000)});
+  node.addEventListener('mousemove',show); node.addEventListener('mouseleave',()=>{if(Date.now()-tipPin>800) tip.style.display='none'});
+  node.addEventListener('click',e=>{tipPin=Date.now(); show(e); clearTimeout(tipTimer); tipTimer=setTimeout(()=>tip.style.display='none',4000)});
 }
 function drawPlan(){
   const svg=document.getElementById('planSvg'); svg.innerHTML='';
