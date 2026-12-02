@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f2">
 <title>Ремонт квартиры</title>
 <style>
 :root{
@@ -22,69 +23,101 @@
   --accent:#6b9bff; --wall:#d8d8dc; --floor:#232327; --tile:#26303a; --furn:#3a3832; --furn-ink:#cfc8b8;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.top{display:flex;align-items:center;gap:12px;padding:12px 0 6px;flex-wrap:wrap}
-h1{font-size:20px;margin:0;flex:1}
-nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;font:inherit}
+.top{display:flex;align-items:center;gap:8px;padding:10px 0 6px}
+h1{font-size:20px;margin:0;flex:1;line-height:1.2}
+.tbtn{min-width:44px;min-height:40px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;font:inherit;font-size:15px}
 nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 main{padding:16px 0 60px}
 section{display:none}
 section.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
-h2{font-size:18px;margin:0 0 8px}
-h3{font-size:15px;margin:16px 0 6px}
+h2{font-size:18px;margin:0 0 8px;line-height:1.3}
+h3{font-size:16px;margin:16px 0 6px}
 .muted{color:var(--muted)}
-.small{font-size:13px}
+.small{font-size:14px}
 .prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 2px}
 .prog>i{display:block;height:100%;background:var(--ok);width:0}
 ul.chk{list-style:none;margin:0;padding:0}
-ul.chk li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+ul.chk li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 ul.chk li:last-child{border-bottom:0}
-ul.chk input[type=checkbox]{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--ok)}
+ul.chk label{display:flex;gap:10px;align-items:flex-start;flex:1 1 220px;min-width:0;cursor:pointer}
+ul.chk input[type=checkbox]{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ok)}
 ul.chk li.done .t{text-decoration:line-through;color:var(--muted)}
-.t{flex:1}
-.who{font-size:12px;color:var(--muted);white-space:nowrap}
-.price{font-size:13px;color:var(--muted);white-space:nowrap}
-.del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1}
-.add{display:flex;gap:6px;margin-top:8px}
-.add input{flex:1;min-width:0}
-input[type=text],textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;width:100%}
-button.b{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
-button.b.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.t{flex:1;min-width:0}
+.who,.price{font-size:13px;color:var(--muted);white-space:nowrap;margin-left:auto}
+.del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;padding:0 4px}
+.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.add input{flex:1 1 180px;min-width:0}
+input[type=text]{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:16px;width:100%}
+button.b,label.b{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;font-size:15px;min-height:40px}
 table.c{width:100%;border-collapse:collapse}
 table.c td,table.c th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 table.c th{font-size:13px;color:var(--muted);font-weight:600}
-.plan-wrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
-svg#planSvg{display:block;width:100%;min-width:560px;height:auto}
-.layers{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.layers label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--card);cursor:pointer;font-size:13px}
-.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 16px;font-size:13px}
+.plan-wrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+svg#planSvg{display:block;width:100%;height:auto}
+.plan-wrap.zoom svg#planSvg{width:900px;max-width:none}
+.planbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.layers{display:flex;flex-wrap:wrap;gap:6px}
+.layers label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:var(--card);cursor:pointer;font-size:14px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px;font-size:14px}
 .legend span{display:flex;gap:8px;align-items:center}
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 8px;border-radius:6px;font-size:12px;max-width:260px;display:none;z-index:9}
+.legend svg{flex:none}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:14px;max-width:min(280px,80vw);display:none;z-index:9}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:760px){.grid2{grid-template-columns:1fr}}
-.kpi{display:flex;gap:16px;flex-wrap:wrap}
-.kpi div{flex:1;min-width:140px;background:var(--bg);border-radius:10px;padding:10px}
+.kpi{display:flex;gap:12px;flex-wrap:wrap}
+.kpi>div{flex:1 1 150px;background:var(--bg);border-radius:10px;padding:10px}
 .kpi b{display:block;font-size:20px}
-.flag{border-left:3px solid var(--warn);padding:4px 0 4px 10px;margin:8px 0}
+.flag{border-left:3px solid var(--warn);padding:4px 0 4px 10px;margin:10px 0}
+ul.plain{padding-left:20px;margin:0}
+ul.plain li{margin:4px 0}
+details.lay{width:100%}
+details.lay summary{list-style:none;width:max-content}
+details.lay summary::-webkit-details-marker{display:none}
+details.lay summary::after{content:" ▾"}
+details.lay[open] summary::after{content:" ▴"}
+details.lay .layers{margin-top:8px}
+.tbtn svg{display:block}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+@media (max-width:600px){
+  h1{font-size:18px}
+  nav{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+  nav button{padding:8px 4px;font-size:14px;text-align:center}
+  .price,.who{margin-left:32px;width:100%;white-space:normal}
+  .plan-wrap{max-height:75vh}
+  .plan-wrap svg#planSvg{width:720px;max-width:none}
+  .plan-wrap.zoom svg#planSvg{width:100%}
+  .card{padding:14px;border-radius:10px}
+  /* contacts table → cards */
+  #people-t,#people-t tbody,#people-t tr,#people-t td{display:block;width:100%}
+  #people-t tr:first-child{display:none}
+  #people-t tr{border-bottom:1px solid var(--line);padding:10px 0}
+  #people-t td{border:0;padding:3px 0}
+  #people-t td.ck{float:right;width:auto}
+}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
 <header><div class="wrap">
   <div class="top">
-    <h1>Ремонт квартиры</h1>
-    <button class="b" id="theme" title="Тема">◐</button>
+    <h1 data-t>Ремонт квартиры</h1>
+    <button class="b tbtn" id="lang" title="Srpski" aria-label="Srpski"></button>
+    <button class="b tbtn" id="theme" title="Тема" aria-label="Тема"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
   </div>
   <nav id="tabs">
-    <button data-s="overview" class="on">Обзор</button>
-    <button data-s="plan">План</button>
-    <button data-s="tasks">Работы</button>
-    <button data-s="buy">Покупки</button>
-    <button data-s="people">Контакты</button>
-    <button data-s="notes">Важно</button>
+    <button data-s="overview" class="on" data-t>Обзор</button>
+    <button data-s="plan" data-t>План</button>
+    <button data-s="tasks" data-t>Работы</button>
+    <button data-s="buy" data-t>Покупки</button>
+    <button data-s="people" data-t>Контакты</button>
+    <button data-s="notes" data-t>Важно</button>
   </nav>
 </div></header>
 
@@ -92,82 +125,97 @@ svg#planSvg{display:block;width:100%;min-width:560px;height:auto}
 
 <section id="overview" class="on">
   <div class="card">
-    <h2>Прогресс</h2>
+    <h2 data-t>Прогресс</h2>
     <div class="kpi">
-      <div><span class="muted small">Работы</span><b id="k-tasks">0 / 0</b><div class="prog"><i id="p-tasks"></i></div></div>
-      <div><span class="muted small">Покупки</span><b id="k-buy">0 / 0</b><div class="prog"><i id="p-buy"></i></div></div>
-      <div><span class="muted small">Бюджет (план)</span><b>7 500–7 900 €</b><span class="muted small">эконом 6 000–6 300 €, максимум 10 700 €</span></div>
+      <div><span class="muted small" data-t>Работы</span><b id="k-tasks">0 / 0</b><div class="prog"><i id="p-tasks"></i></div></div>
+      <div><span class="muted small" data-t>Покупки</span><b id="k-buy">0 / 0</b><div class="prog"><i id="p-buy"></i></div></div>
+      <div><span class="muted small" data-t>Бюджет (план)</span><b>7 500–7 900 €</b><span class="muted small" data-t>эконом 6 000–6 300 €, максимум 10 700 €</span></div>
     </div>
   </div>
   <div class="card">
-    <h2>Решения</h2>
-    <ul>
-      <li>Кухня переезжает в большую комнату. Бывшая кухня становится детской, 7 м² спальней, лоджия рабочим местом.</li>
-      <li>Ванная идёт первой: душ из плитки с низким линейным трапом и стеклом, стиральная и сушильная машины колонной, подвесной унитаз, плитка до потолка.</li>
-      <li>Пол: самонивелир и кварцвинил (SPC) единым слоем. Запасной вариант: ламинат и плитка на кухне.</li>
-      <li>Стены красим. Шпаклюем частично сами, финиш делает знакомый маляр.</li>
-      <li>Электрику делает родственник, материалы покупаем сами. Все розетки со шторками.</li>
-      <li>На время работ живём на даче. Мусор выносим в мешках, вывоз заказываем.</li>
+    <h2 data-t>Решения</h2>
+    <ul class="plain">
+      <li data-t>Кухня переезжает в большую комнату. Бывшая кухня становится детской, 7 м² спальней, лоджия рабочим местом.</li>
+      <li data-t>Ванная идёт первой: душ из плитки с низким линейным трапом и стеклом, стиральная и сушильная машины колонной, подвесной унитаз, плитка до потолка.</li>
+      <li data-t>Пол: самонивелир и кварцвинил (SPC) единым слоем. Запасной вариант: ламинат и плитка на кухне.</li>
+      <li data-t>Стены красим. Шпаклюем частично сами, финиш делает знакомый маляр.</li>
+      <li data-t>Электрику делает родственник, материалы покупаем сами. Все розетки со шторками.</li>
+      <li data-t>На время работ живём на даче. Мусор выносим в мешках, вывоз заказываем.</li>
     </ul>
   </div>
   <div class="card">
-    <h2>Данные</h2>
-    <p class="small muted">Отметки хранятся только в этом браузере. Чтобы перенести их на другой телефон или компьютер, сохраните файл и загрузите его там.</p>
+    <h2 data-t>Данные</h2>
+    <p class="small muted" data-t>Отметки хранятся только в этом браузере. Чтобы перенести их на другой телефон или компьютер, сохраните файл и загрузите его там.</p>
     <div class="add">
-      <button class="b" id="exp">Скачать отметки (JSON)</button>
-      <label class="b">Загрузить отметки<input type="file" id="imp" accept=".json" hidden></label>
-      <button class="b" id="reset">Сбросить всё</button>
+      <button class="b" id="exp" data-t>Скачать отметки (JSON)</button>
+      <label class="b"><span data-t>Загрузить отметки</span><input type="file" id="imp" accept=".json" hidden></label>
+      <button class="b" id="reset" data-t>Сбросить всё</button>
     </div>
+  </div>
+  <div class="card" id="sync-card">
+    <h2 data-t>Синхронизация</h2>
+    <p class="small muted" id="sync-status"></p>
+    <div class="add" id="sync-login">
+      <input type="email" id="sync-email" placeholder="email" autocomplete="email" style="flex:1 1 200px;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:16px">
+      <button class="b" id="sync-go" data-t>Войти по ссылке на почту</button>
+    </div>
+    <div class="add" id="sync-out" hidden><button class="b" id="sync-logout" data-t>Выйти</button></div>
   </div>
 </section>
 
 <section id="plan">
   <div class="card">
-    <h2>Новая планировка: кухня, розетки, выключатели</h2>
-    <p class="small muted">План примерный и в масштабе (1 клетка = 50 см), размеры сняты с чертежа IDR. Наведите или нажмите на значок, чтобы увидеть подсказку. Перед штроблением всё проверьте рулеткой на месте.</p>
-    <div class="layers" id="layers"></div>
-    <div class="plan-wrap"><svg id="planSvg" viewBox="-50 -50 800 990" xmlns="http://www.w3.org/2000/svg"></svg></div>
-    <h3>Обозначения</h3>
+    <h2 data-t>Новая планировка: кухня, розетки, выключатели</h2>
+    <p class="small muted" data-t>План примерный и в масштабе (1 клетка = 50 см), размеры сняты с чертежа IDR. Нажмите на значок, чтобы увидеть подсказку. Перед штроблением всё проверьте рулеткой на месте.</p>
+    <div class="planbar">
+      <button class="b" id="zoom" data-t>Увеличить план</button>
+      <details class="lay"><summary class="b" data-t>Слои плана</summary><div class="layers" id="layers"></div></details>
+    </div>
+    <div class="plan-wrap" id="planWrap"><svg id="planSvg" viewBox="-50 -50 800 990" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <h3 data-t>Обозначения</h3>
     <div class="legend" id="legend"></div>
   </div>
   <div class="grid2">
     <div class="card">
-      <h2>Кухня: техника и модули IKEA (черновик)</h2>
+      <h2 data-t>Кухня: техника и модули IKEA (черновик)</h2>
       <table class="c small">
-        <tr><th>Где</th><th>Модуль</th><th>Ширина</th></tr>
-        <tr><td>Правая стена, сверху</td><td>Холодильник (отдельностоящий или в пенале)</td><td>60</td></tr>
-        <tr><td>Правая стена</td><td>Рабочая зона, ящики</td><td>50</td></tr>
-        <tr><td>Правая стена</td><td>Плита (сейчас комбинированная, потом варочная панель + духовка)</td><td>60</td></tr>
-        <tr><td>Правая стена</td><td>Рабочая зона</td><td>~36</td></tr>
-        <tr><td>Угол</td><td>Угловой модуль</td><td>60×60</td></tr>
-        <tr><td>Нижняя стена</td><td>Рабочая зона, ящики</td><td>75</td></tr>
-        <tr><td>Нижняя стена</td><td>Посудомойка (у вас уже есть)</td><td>45</td></tr>
-        <tr><td>Нижняя стена</td><td>Мойка (на одной оси со сливом Ø50)</td><td>80</td></tr>
-        <tr><td>Нижняя стена, край</td><td>Ящики, микроволновка или очиститель воздуха</td><td>60</td></tr>
+        <tr><th data-t>Где</th><th data-t>Модуль</th><th data-t>Ширина</th></tr>
+        <tr><td data-t>Правая стена, сверху</td><td data-t>Холодильник (отдельностоящий или в пенале)</td><td>60</td></tr>
+        <tr><td data-t>Правая стена</td><td data-t>Рабочая зона, ящики</td><td>50</td></tr>
+        <tr><td data-t>Правая стена</td><td data-t>Плита (сейчас комбинированная, потом варочная панель + духовка)</td><td>60</td></tr>
+        <tr><td data-t>Правая стена</td><td data-t>Рабочая зона</td><td>~36</td></tr>
+        <tr><td data-t>Угол</td><td data-t>Угловой модуль</td><td>60×60</td></tr>
+        <tr><td data-t>Нижняя стена</td><td data-t>Рабочая зона, ящики</td><td>75</td></tr>
+        <tr><td data-t>Нижняя стена</td><td data-t>Посудомойка (у вас уже есть)</td><td>45</td></tr>
+        <tr><td data-t>Нижняя стена</td><td data-t>Мойка (на одной оси со сливом Ø50)</td><td>80</td></tr>
+        <tr><td data-t>Нижняя стена, край</td><td data-t>Ящики, микроволновка или очиститель воздуха</td><td>60</td></tr>
       </table>
-      <p class="small muted">Глубина нижних модулей 60 см, столешница 62–63 см. Над плитой вытяжка с рециркуляцией. Между плитой и холодильником минимум 30–40 см столешницы.</p>
+      <p class="small muted" data-t>Глубина нижних модулей 60 см, столешница 62–63 см. Над плитой вытяжка с рециркуляцией. Между плитой и холодильником минимум 30–40 см столешницы.</p>
     </div>
     <div class="card">
-      <h2>Сколько точек</h2>
+      <h2 data-t>Сколько точек</h2>
       <table class="c small" id="counts"></table>
     </div>
   </div>
 </section>
 
 <section id="tasks"><div id="tasks-body"></div></section>
-<section id="buy"><div id="buy-body"></div></section>
+<section id="buy">
+  <div id="buy-body"></div>
+  <p class="small muted" id="buy-src"></p>
+</section>
 
 <section id="people">
   <div class="card">
-    <h2>С кем связаться</h2>
-    <p class="small muted">Имя, телефон и заметки можно вписать прямо в таблицу, они сохраняются в браузере.</p>
-    <div style="overflow-x:auto"><table class="c" id="people-t"></table></div>
+    <h2 data-t>С кем связаться</h2>
+    <p class="small muted" data-t>Имя, телефон и заметки можно вписать прямо в таблицу, они сохраняются только в этом браузере.</p>
+    <table class="c" id="people-t"></table>
   </div>
 </section>
 
 <section id="notes">
   <div class="card">
-    <h2>На что ещё обратить внимание</h2>
+    <h2 data-t>На что ещё обратить внимание</h2>
     <div id="notes-body"></div>
   </div>
 </section>
@@ -176,12 +224,59 @@ svg#planSvg{display:block;width:100%;min-width:560px;height:auto}
 <div class="tip" id="tip"></div>
 
 <script>
+/* ---------- language ---------- */
+const FL_SR='<svg width="28" height="20" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect width="3" height=".667" fill="#c6363c"/><rect y=".667" width="3" height=".667" fill="#0c4076"/><rect width="3" height="2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".06"/></svg>', FL_RU='<svg width="28" height="20" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect y=".667" width="3" height=".667" fill="#0039a6"/><rect y="1.333" width="3" height=".667" fill="#d52b1e"/><rect width="3" height="2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".06"/></svg>';
+const SR={
+'Ремонт квартиры':'Renoviranje stana','Обзор':'Pregled','План':'Plan','Работы':'Radovi','Покупки':'Kupovina','Контакты':'Kontakti','Важно':'Važno',
+'Прогресс':'Napredak','Бюджет (план)':'Budžet (plan)','эконом 6 000–6 300 €, максимум 10 700 €':'ekonomično 6.000–6.300 €, maksimum 10.700 €',
+'Решения':'Odluke',
+'Кухня переезжает в большую комнату. Бывшая кухня становится детской, 7 м² спальней, лоджия рабочим местом.':'Kuhinja se seli u veliku sobu. Bivša kuhinja postaje dečja soba, soba od 7 m² spavaća, a lođa radno mesto.',
+'Ванная идёт первой: душ из плитки с низким линейным трапом и стеклом, стиральная и сушильная машины колонной, подвесной унитаз, плитка до потолка.':'Kupatilo ide prvo: tuš od pločica sa niskim linijskim slivnikom i staklom, veš i sušilica jedna na drugoj, konzolna WC šolja, pločice do plafona.',
+'Пол: самонивелир и кварцвинил (SPC) единым слоем. Запасной вариант: ламинат и плитка на кухне.':'Pod: samonivelišuća masa i SPC vinil u jednom komadu kroz ceo stan. Rezervna varijanta: laminat i pločice u kuhinji.',
+'Стены красим. Шпаклюем частично сами, финиш делает знакомый маляр.':'Zidove krečimo. Deo gletovanja radimo sami, završno radi poznati moler.',
+'Электрику делает родственник, материалы покупаем сами. Все розетки со шторками.':'Struju radi rođak, materijal kupujemo sami. Sve utičnice sa zaštitom za decu.',
+'На время работ живём на даче. Мусор выносим в мешках, вывоз заказываем.':'Tokom radova živimo na vikendici. Šut iznosimo u džakovima i naručujemo odvoz.',
+'Данные':'Podaci','Отметки хранятся только в этом браузере. Чтобы перенести их на другой телефон или компьютер, сохраните файл и загрузите его там.':'Oznake se čuvaju samo u ovom pregledaču. Da biste ih preneli na drugi telefon ili računar, sačuvajte fajl i učitajte ga tamo.',
+'Скачать отметки (JSON)':'Preuzmi oznake (JSON)','Загрузить отметки':'Učitaj oznake','Сбросить всё':'Obriši sve',
+'Новая планировка: кухня, розетки, выключатели':'Novi raspored: kuhinja, utičnice, prekidači',
+'План примерный и в масштабе (1 клетка = 50 см), размеры сняты с чертежа IDR. Нажмите на значок, чтобы увидеть подсказку. Перед штроблением всё проверьте рулеткой на месте.':'Plan je približan i u razmeri (1 polje = 50 cm), mere su preuzete iz IDR crteža. Dodirnite znak da vidite opis. Pre štemovanja sve proverite metrom na licu mesta.',
+'Увеличить план':'Uvećaj plan','Слои плана':'Slojevi plana','Синхронизация':'Sinhronizacija','Войти по ссылке на почту':'Prijava linkom na mejl','Выйти':'Odjava',
+'Сервер не настроен: отметки хранятся только в этом браузере.':'Server nije podešen: oznake se čuvaju samo u ovom pregledaču.',
+'Войдите, чтобы отметки сохранялись на сервере и были видны на всех устройствах.':'Prijavite se da bi se oznake čuvale na serveru i bile vidljive na svim uređajima.',
+'Ссылка для входа отправлена на почту.':'Link za prijavu je poslat na mejl.','Сохранено на сервере':'Sačuvano na serveru','Ошибка сервера':'Greška servera','Вход выполнен:':'Prijavljeni ste:','Уменьшить план':'Umanji plan','Обозначения':'Legenda',
+'Кухня: техника и модули IKEA (черновик)':'Kuhinja: aparati i IKEA elementi (nacrt)','Где':'Gde','Модуль':'Element','Ширина':'Širina',
+'Правая стена, сверху':'Desni zid, gore','Холодильник (отдельностоящий или в пенале)':'Frižider (samostojeći ili u visokom elementu)','Правая стена':'Desni zid','Рабочая зона, ящики':'Radna površina, fioke',
+'Плита (сейчас комбинированная, потом варочная панель + духовка)':'Šporet (sada kombinovani, kasnije ploča + rerna)','Рабочая зона':'Radna površina','Угол':'Ugao','Угловой модуль':'Ugaoni element',
+'Нижняя стена':'Donji zid','Посудомойка (у вас уже есть)':'Mašina za sudove (već imate)','Мойка (на одной оси со сливом Ø50)':'Sudopera (u osi sa odvodom Ø50)','Нижняя стена, край':'Donji zid, kraj',
+'Ящики, микроволновка или очиститель воздуха':'Fioke, mikrotalasna ili prečišćivač vazduha',
+'Глубина нижних модулей 60 см, столешница 62–63 см. Над плитой вытяжка с рециркуляцией. Между плитой и холодильником минимум 30–40 см столешницы.':'Dubina donjih elemenata 60 cm, radna ploča 62–63 cm. Iznad ploče aspirator sa recirkulacijom. Između ploče i frižidera najmanje 30–40 cm radne površine.',
+'Сколько точек':'Broj tačaka','С кем связаться':'Koga kontaktirati',
+'Имя, телефон и заметки можно вписать прямо в таблицу, они сохраняются только в этом браузере.':'Ime, telefon i beleške možete upisati direktno u tabelu, čuvaju se samo u ovom pregledaču.',
+'На что ещё обратить внимание':'Na šta još obratiti pažnju',
+'Добавить пункт…':'Dodaj stavku…','Добавить':'Dodaj','Удалить':'Obriši','Кто':'Ko','Зачем':'Zašto','Имя / телефон':'Ime / telefon','Заметки':'Beleške','Связались':'Kontaktirani',
+'Комната':'Prostorija','Розеток':'Utičnica','Всего розеток':'Ukupno utičnica','Выключателей (клавиш)':'Prekidača','LAN / ТВ точек':'LAN / TV tačaka','Силовых линий':'Posebnih vodova',
+'Не получилось прочитать файл':'Fajl nije moguće pročitati','Сбросить все отметки и заметки?':'Obrisati sve oznake i beleške?',
+// who
+'мы':'mi','сами':'sami','друг':'prijatelj','родственник':'rođak','сантехник':'vodoinstalater','плиточник':'keramičar','маляр':'moler','магазин':'prodavnica',
+'сами + плиточник':'sami + keramičar','родственник + сами':'rođak + sami','сами / мастер':'sami / majstor','позже':'kasnije',
+};
+let LANG='ru'; try{LANG=localStorage.getItem('remont-lang')||'ru'}catch(e){}
+const T=s=>LANG==='sr'?(SR[s]||s):s;           // dictionary lookup
+const P=x=>Array.isArray(x)?x[LANG==='sr'?1:0]:T(x); // [ru, sr] pairs
+function applyStatic(){
+  document.documentElement.lang=LANG==='sr'?'sr-Latn':'ru';
+  document.querySelectorAll('[data-t]').forEach(e=>{if(!e.dataset.ru) e.dataset.ru=e.textContent; e.textContent=T(e.dataset.ru)});
+  document.title=T('Ремонт квартиры');
+  const lb=document.getElementById('lang'); lb.innerHTML=LANG==='sr'?FL_RU:FL_SR; lb.title=lb.ariaLabel=LANG==='sr'?'Русский':'Srpski';
+  const pw=document.getElementById('planWrap'), big=document.getElementById('planSvg').getBoundingClientRect().width>pw.clientWidth+2; document.getElementById('zoom').textContent=T(big?'Уменьшить план':'Увеличить план');
+}
+
 /* ---------- storage ---------- */
 const KEY='remont-v1';
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
 S.chk=S.chk||{}; S.custom=S.custom||{}; S.people=S.people||{}; S.layers=S.layers||{};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} updateKpi()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} updateKpi(); if(typeof pushRemote==='function') pushRemote()}
 
 /* ---------- theme ---------- */
 try{const t=localStorage.getItem(KEY+'-theme'); if(t) document.documentElement.dataset.theme=t}catch(e){}
@@ -189,177 +284,184 @@ document.getElementById('theme').onclick=()=>{
   const cur=document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   const n=cur==='dark'?'light':'dark'; document.documentElement.dataset.theme=n;
   try{localStorage.setItem(KEY+'-theme',n)}catch(e){}
+  setTimeout(drawPlan,0);
 };
+document.getElementById('lang').onclick=()=>{
+  LANG=LANG==='sr'?'ru':'sr'; try{localStorage.setItem('remont-lang',LANG)}catch(e){}
+  renderEverything();
+};
+document.getElementById('zoom').onclick=()=>{document.getElementById('planWrap').classList.toggle('zoom'); applyStatic()};
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
   try{localStorage.setItem(KEY+'-tab',b.dataset.s)}catch(e){}
+  window.scrollTo(0,0);
 });
 try{const t=localStorage.getItem(KEY+'-tab'); if(t){const b=document.querySelector(`#tabs button[data-s="${t}"]`); b&&b.click()}}catch(e){}
 
-/* ---------- data: tasks ---------- */
+/* ---------- data: tasks [id, [ru, sr], who] ---------- */
 const TASKS=[
- {stage:'0. Подготовка',items:[
-  ['t-idr','Уточнить у проектировщика, нужно ли одобрение перепланировки (IDR, ст. 145)','мы'],
-  ['t-upr','Предупредить управляющего домом о ремонте, узнать часы шумных работ и как перекрыть стояк','мы'],
-  ['t-tiler','Договориться с плиточником о дате и цене (ванная + стяжка + гидроизоляция)','мы'],
-  ['t-plumb','Найти сантехника (ванная, кухня, общий кран)','мы'],
-  ['t-trash','Заказать вывоз строительного мусора','мы'],
+ {stage:['0. Подготовка','0. Priprema'],items:[
+  ['t-idr',['Уточнить у проектировщика, нужно ли одобрение перепланировки (IDR, ст. 145)','Proveriti sa projektantom da li je potrebno odobrenje adaptacije (IDR, čl. 145)'],'мы'],
+  ['t-upr',['Предупредить управляющего домом о ремонте, узнать часы шумных работ и как перекрыть стояк','Obavestiti upravnika zgrade o radovima, saznati termine za bučne radove i kako se zatvara vertikala'],'мы'],
+  ['t-tiler',['Договориться с плиточником о дате и цене (ванная + стяжка + гидроизоляция)','Dogovoriti sa keramičarem termin i cenu (kupatilo + košuljica + hidroizolacija)'],'мы'],
+  ['t-plumb',['Найти сантехника (ванная, кухня, общий кран)','Naći vodoinstalatera (kupatilo, kuhinja, glavni ventil)'],'мы'],
+  ['t-trash',['Заказать вывоз строительного мусора','Naručiti odvoz šuta'],'мы'],
  ]},
- {stage:'1. Демонтаж',items:[
-  ['t-furn','Вынести мебель, старую кухню, технику','сами'],
-  ['t-parq','Снять паркет','сами'],
-  ['t-bit','Снять битум (шлифмашина или скребок)','сами'],
-  ['t-step','Сбить бетонный выступ от бывшей лестницы','сами'],
-  ['t-span','Снять шпанский зид (3 стены) и лепнину вокруг люстр','сами'],
-  ['t-paint','Снять отслаивающуюся краску со стен и потолков','сами'],
-  ['t-bath-demo','Снять плитку и сантехнику в ванной, вынести','друг'],
-  ['t-kit-tile','Снять плитку в старой кухне','сами'],
+ {stage:['1. Демонтаж','1. Demontaža'],items:[
+  ['t-furn',['Вынести мебель, старую кухню, технику','Izneti nameštaj, staru kuhinju, aparate'],'сами'],
+  ['t-parq',['Снять паркет','Skinuti parket'],'сами'],
+  ['t-bit',['Снять битум (шлифмашина или скребок)','Skinuti bitumen (brusilica ili strugač)'],'сами'],
+  ['t-step',['Сбить бетонный выступ от бывшей лестницы','Oboriti betonsko ispupčenje od bivšeg stepeništa'],'сами'],
+  ['t-span',['Снять шпанский зид (3 стены) и лепнину вокруг люстр','Skinuti španski zid (3 zida) i rozetne oko lustera'],'сами'],
+  ['t-paint',['Снять отслаивающуюся краску со стен и потолков','Skinuti boju koja se ljušti sa zidova i plafona'],'сами'],
+  ['t-bath-demo',['Снять плитку и сантехнику в ванной, вынести','Skinuti pločice i sanitariju u kupatilu, izneti'],'друг'],
+  ['t-kit-tile',['Снять плитку в старой кухне','Skinuti pločice u staroj kuhinji'],'сами'],
  ]},
- {stage:'2. Черновые работы',items:[
-  ['t-level','Разметить уровень готового пола по всей квартире (лазер)','сами + плиточник'],
-  ['t-el-mark','Разметить розетки и выключатели на стенах по плану','сами'],
-  ['t-el-chase','Штробы, кабель, подрозетники, LAN, линии на плиту и духовку','родственник + сами'],
-  ['t-el-photo','Сфотографировать все стены с трассами до шпаклёвки','сами'],
-  ['t-ac','Штроба под кабель кондиционера на лоджии','родственник'],
-  ['t-valve','Общий кран на воду для всей квартиры (ХВС и ГВС) + фильтр','сантехник'],
-  ['t-pipes','Разводка воды и канализации в ванной','сантехник'],
-  ['t-kitpipe','Вода (ХВС, ГВС) и слив Ø50 на новую кухню через пол','сантехник'],
-  ['t-leak','Опрессовка труб до закрытия стяжкой и плиткой','сантехник'],
+ {stage:['2. Черновые работы','2. Grubi radovi'],items:[
+  ['t-level',['Разметить уровень готового пола по всей квартире (лазер)','Obeležiti nivo gotovog poda u celom stanu (laser)'],'сами + плиточник'],
+  ['t-el-mark',['Разметить розетки и выключатели на стенах по плану','Obeležiti utičnice i prekidače na zidovima po planu'],'сами'],
+  ['t-el-chase',['Штробы, кабель, подрозетники, LAN, линии на плиту и духовку','Štemovanje, kablovi, dozne, LAN, vodovi za ploču i rernu'],'родственник + сами'],
+  ['t-el-photo',['Сфотографировать все стены с трассами до шпаклёвки','Fotografisati sve zidove sa trasama pre gletovanja'],'сами'],
+  ['t-ac',['Штроба под кабель кондиционера на лоджии','Šlic za kabl klima uređaja na lođi'],'родственник'],
+  ['t-valve',['Общий кран на воду для всей квартиры (ХВС и ГВС) + фильтр','Glavni ventil za ceo stan (hladna i topla voda) + filter'],'сантехник'],
+  ['t-pipes',['Разводка воды и канализации в ванной','Razvod vode i kanalizacije u kupatilu'],'сантехник'],
+  ['t-kitpipe',['Вода (ХВС, ГВС) и слив Ø50 на новую кухню через пол','Voda (hladna, topla) i odvod Ø50 do nove kuhinje kroz pod'],'сантехник'],
+  ['t-leak',['Опрессовка труб до закрытия стяжкой и плиткой','Ispitivanje cevi pod pritiskom pre zatvaranja'],'сантехник'],
  ]},
- {stage:'3. Ванная',items:[
-  ['t-b-plaster','Выровнять стены ванной','плиточник'],
-  ['t-b-screed','Стяжка с уклоном и низкий линейный трап','плиточник'],
-  ['t-b-hydro','Гидроизоляция в 2 слоя, ленты, манжеты','плиточник'],
-  ['t-b-test','Проверка гидроизоляции водой 24 часа','плиточник'],
-  ['t-b-frame','Инсталляция подвесного унитаза','сантехник'],
-  ['t-b-tile','Плитка до потолка','плиточник'],
-  ['t-b-fix','Унитаз, раковина, душ, смесители, стекло, вентилятор','сантехник'],
+ {stage:['3. Ванная','3. Kupatilo'],items:[
+  ['t-b-plaster',['Выровнять стены ванной','Izravnati zidove kupatila'],'плиточник'],
+  ['t-b-screed',['Стяжка с уклоном и низкий линейный трап','Košuljica sa padom i niski linijski slivnik'],'плиточник'],
+  ['t-b-hydro',['Гидроизоляция в 2 слоя, ленты, манжеты','Hidroizolacija u 2 sloja, trake, manžetne'],'плиточник'],
+  ['t-b-test',['Проверка гидроизоляции водой 24 часа','Test hidroizolacije vodom 24 sata'],'плиточник'],
+  ['t-b-frame',['Инсталляция подвесного унитаза','Ugradni vodokotlić za konzolnu WC šolju'],'сантехник'],
+  ['t-b-tile',['Плитка до потолка','Pločice do plafona'],'плиточник'],
+  ['t-b-fix',['Унитаз, раковина, душ, смесители, стекло, вентилятор','WC šolja, lavabo, tuš, baterije, staklo, ventilator'],'сантехник'],
  ]},
- {stage:'4. Стены, гипсокартон, лоджия',items:[
-  ['t-gk','Закрыть гипсокартоном проём «гармошки» и проёмы над дверями','сами'],
-  ['t-log-ins','Утеплить стену под окном лоджии (XPS/PIR)','сами'],
-  ['t-log-win','Отрегулировать окно лоджии, заменить уплотнитель','сами'],
-  ['t-seams','Расшить швы плит на потолке, серпянка','сами'],
-  ['t-putty','Шпаклёвка (черновая)','сами'],
-  ['t-painter','Финишная шпаклёвка, шлифовка, покраска','маляр'],
-  ['t-rad','Покрасить радиаторы и трубы','сами'],
+ {stage:['4. Стены, гипсокартон, лоджия','4. Zidovi, gips-karton, lođa'],items:[
+  ['t-gk',['Закрыть гипсокартоном проём «гармошки» и проёмы над дверями','Zatvoriti gips-kartonom otvor harmonika vrata i otvore iznad vrata'],'сами'],
+  ['t-log-ins',['Утеплить стену под окном лоджии (XPS/PIR)','Izolovati zid ispod prozora lođe (XPS/PIR)'],'сами'],
+  ['t-log-win',['Отрегулировать окно лоджии, заменить уплотнитель','Podesiti prozor lođe, zameniti zaptivku'],'сами'],
+  ['t-seams',['Расшить швы плит на потолке, серпянка','Otvoriti spojeve ploča na plafonu, bandažna traka'],'сами'],
+  ['t-putty',['Шпаклёвка (черновая)','Gletovanje (grubo)'],'сами'],
+  ['t-painter',['Финишная шпаклёвка, шлифовка, покраска','Završno gletovanje, brušenje, krečenje'],'маляр'],
+  ['t-rad',['Покрасить радиаторы и трубы','Ofarbati radijatore i cevi'],'сами'],
  ]},
- {stage:'5. Пол',items:[
-  ['t-f-prime','Грунт','сами'],
-  ['t-f-level','Самонивелир','сами / мастер'],
-  ['t-f-spc','Уложить SPC','сами'],
-  ['t-f-skirt','Плинтус и пороги','сами'],
+ {stage:['5. Пол','5. Pod'],items:[
+  ['t-f-prime',['Грунт','Prajmer'],'сами'],
+  ['t-f-level',['Самонивелир','Samonivelišuća masa'],'сами / мастер'],
+  ['t-f-spc',['Уложить SPC','Postaviti SPC'],'сами'],
+  ['t-f-skirt',['Плинтус и пороги','Lajsne i prelazne lajsne'],'сами'],
  ]},
- {stage:'6. Финиш',items:[
-  ['t-doors','Установить двери (2 × 90, 1 × 70)','магазин'],
-  ['t-sockets','Розетки, выключатели, рамки','родственник'],
-  ['t-lights','Светильники','родственник'],
-  ['t-router','Роутер в нише за счётчиками, проверить Wi-Fi в детской и на лоджии','сами'],
-  ['t-ikea','Кухня IKEA: проект, заказ, сборка','сами'],
-  ['t-clean','Уборка','сами'],
+ {stage:['6. Финиш','6. Završni radovi'],items:[
+  ['t-doors',['Установить двери (2 × 90, 1 × 70)','Ugraditi vrata (2 × 90, 1 × 70)'],'магазин'],
+  ['t-sockets',['Розетки, выключатели, рамки','Utičnice, prekidači, maske'],'родственник'],
+  ['t-lights',['Светильники','Svetiljke'],'родственник'],
+  ['t-router',['Роутер в нише за счётчиками, проверить Wi-Fi в детской и на лоджии','Ruter u niši iza brojila, proveriti Wi-Fi u dečjoj sobi i na lođi'],'сами'],
+  ['t-ikea',['Кухня IKEA: проект, заказ, сборка','IKEA kuhinja: projekat, porudžbina, montaža'],'сами'],
+  ['t-clean',['Уборка','Čišćenje'],'сами'],
  ]},
- {stage:'7. Позже',items:[
-  ['t-rad-move','Перенести радиатор на лоджии (только летом, через управляющего)','сантехник'],
-  ['t-dryer','Купить сушильную машину и комплект для колонны','мы'],
-  ['t-log-door','Решить с порогом и дверью на лоджию','мы'],
+ {stage:['7. Позже','7. Kasnije'],items:[
+  ['t-rad-move',['Перенести радиатор на лоджии (только летом, через управляющего)','Premestiti radijator na lođi (samo leti, preko upravnika)'],'сантехник'],
+  ['t-dryer',['Купить сушильную машину и комплект для колонны','Kupiti mašinu za sušenje i komplet za postavljanje na veš mašinu'],'мы'],
+  ['t-log-door',['Решить с порогом и дверью на лоджию','Rešiti prag i vrata na lođi'],'мы'],
  ]},
 ];
 
-/* ---------- data: purchases ---------- */
+/* ---------- data: purchases [id, [ru, sr], price] ---------- */
 const BUY=[
- {stage:'К демонтажу',items:[
-  ['b-bags','Строительные мешки ~100 шт., перчатки, респираторы, очки','30–50 €'],
-  ['b-rent','Аренда перфоратора и шлифмашины (1–2 дня)','50–100 €'],
-  ['b-film','Плёнка, скотч, скребки','20 €'],
+ {stage:['К демонтажу','Za demontažu'],items:[
+  ['b-bags',['Строительные мешки ~100 шт., перчатки, респираторы, очки','Džakovi za šut ~100 kom, rukavice, maske, naočare'],'30–50 €'],
+  ['b-rent',['Аренда перфоратора и шлифмашины (1–2 дня)','Najam čekića i brusilice (1–2 dana)'],'50–100 €'],
+  ['b-film',['Плёнка, скотч, скребки','Folija, traka, strugači'],'20 €'],
  ]},
- {stage:'Электрика',items:[
-  ['b-cab25','Кабель 3×2,5 мм² ~200 м','~150–200 €'],
-  ['b-cab15','Кабель 3×1,5 мм² ~150 м','~90–120 €'],
-  ['b-cab5','Кабель 5×2,5 мм² ~15 м (плита) и 3×2,5 на духовку','~30 €'],
-  ['b-cat6','Cat6 ~80 м + LAN-розетки','~60 €'],
-  ['b-boxes','Подрозетники ~70 (глубокие там, где будут умные реле)','30–50 €'],
-  ['b-misc','Гофра, клеммы WAGO, распредкоробки','80–120 €'],
-  ['b-mcb','Автоматы и УЗО 30 мА на новые группы','80–150 €'],
-  ['b-sock','Розетки и выключатели белые, со шторками, ~70 мест + рамки','250–400 €'],
-  ['b-ip44','Розетки IP44 для ванной ×3','~30 €'],
+ {stage:['Электрика','Struja'],items:[
+  ['b-cab25',['Кабель 3×2,5 мм² ~200 м','Kabl 3×2,5 mm² ~200 m'],'~150–200 €'],
+  ['b-cab15',['Кабель 3×1,5 мм² ~150 м','Kabl 3×1,5 mm² ~150 m'],'~90–120 €'],
+  ['b-cab5',['Кабель 5×2,5 мм² ~15 м (плита) и 3×2,5 на духовку','Kabl 5×2,5 mm² ~15 m (ploča) i 3×2,5 za rernu'],'~30 €'],
+  ['b-cat6',['Cat6 ~80 м + LAN-розетки','Cat6 ~80 m + LAN utičnice'],'~60 €'],
+  ['b-boxes',['Подрозетники ~70 (глубокие там, где будут умные реле)','Dozne ~70 (duboke gde će biti pametni releji)'],'30–50 €'],
+  ['b-misc',['Гофра, клеммы WAGO, распредкоробки','Gibljive cevi, WAGO kleme, razvodne kutije'],'80–120 €'],
+  ['b-mcb',['Автоматы и УЗО 30 мА на новые группы','Automatski osigurači i FID 30 mA za nova strujna kola'],'80–150 €'],
+  ['b-sock',['Розетки и выключатели белые, со шторками, ~70 мест + рамки','Utičnice i prekidači beli, sa zaštitom za decu, ~70 modula + maske'],'250–400 €'],
+  ['b-ip44',['Розетки IP44 для ванной ×3','Utičnice IP44 za kupatilo ×3'],'~30 €'],
  ]},
- {stage:'Сантехника',items:[
-  ['b-valve','Общий кран ХВС/ГВС + фильтр грубой очистки','30–60 €'],
-  ['b-ppr','Трубы ППР, фитинги, канализация Ø50 и Ø110','150–250 €'],
-  ['b-drain','Низкий линейный трап 60–70 см','100–180 €'],
-  ['b-frame','Инсталляция для подвесного унитаза','100–200 €'],
-  ['b-wc','Подвесной унитаз и кнопка','100–150 €'],
-  ['b-sink','Раковина с тумбой','80–150 €'],
-  ['b-shower','Душевой комплект (тропический душ + лейка), ~20 000 дин.','~170 €'],
-  ['b-tap','Смеситель для раковины, ~6 000 дин.','~50 €'],
-  ['b-glass','Стеклянная перегородка 8 мм','150–250 €'],
-  ['b-fan','Вентилятор с таймером, светильник IP44, зеркало','60–120 €'],
-  ['b-leaksens','Датчики протечки под стиралку и мойку','20–60 €'],
+ {stage:['Сантехника','Vodovod i sanitarija'],items:[
+  ['b-valve',['Общий кран ХВС/ГВС + фильтр грубой очистки','Glavni ventil hladna/topla voda + filter'],'30–60 €'],
+  ['b-ppr',['Трубы ППР, фитинги, канализация Ø50 и Ø110','PPR cevi, fitinzi, kanalizacija Ø50 i Ø110'],'150–250 €'],
+  ['b-drain',['Низкий линейный трап 60–70 см','Niski linijski slivnik 60–70 cm'],'100–180 €'],
+  ['b-frame',['Инсталляция для подвесного унитаза','Ugradni vodokotlić za konzolnu WC šolju'],'100–200 €'],
+  ['b-wc',['Подвесной унитаз и кнопка','Konzolna WC šolja i taster'],'100–150 €'],
+  ['b-sink',['Раковина с тумбой','Lavabo sa ormarićem'],'80–150 €'],
+  ['b-shower',['Душевой комплект (тропический душ + лейка), ~20 000 дин.','Tuš set (tuš glava + ručni tuš), ~20.000 din.'],'~170 €'],
+  ['b-tap',['Смеситель для раковины, ~6 000 дин.','Baterija za lavabo, ~6.000 din.'],'~50 €'],
+  ['b-glass',['Стеклянная перегородка 8 мм','Staklena pregrada 8 mm'],'150–250 €'],
+  ['b-fan',['Вентилятор с таймером, светильник IP44, зеркало','Ventilator sa tajmerom, svetiljka IP44, ogledalo'],'60–120 €'],
+  ['b-leaksens',['Датчики протечки под стиралку и мойку','Senzori curenja ispod veš mašine i sudopere'],'20–60 €'],
  ]},
- {stage:'Ванная: плитка',items:[
-  ['b-tile','Плитка 30 €/м²: стены ~16,5 м² + пол ~3,2 м² + 10% запаса = ~22 м²','~660 €'],
-  ['b-glue','Клей (C2TE S1), затирка, уголки','100–150 €'],
-  ['b-hydro','Гидроизоляция, ленты, манжеты (если плиточник не приносит)','80–120 €'],
+ {stage:['Ванная: плитка','Kupatilo: pločice'],items:[
+  ['b-tile',['Плитка 30 €/м²: стены ~16,5 м² + пол ~3,2 м² + 10% запаса = ~22 м²','Pločice 30 €/m²: zidovi ~16,5 m² + pod ~3,2 m² + 10% rezerve = ~22 m²'],'~660 €'],
+  ['b-glue',['Клей (C2TE S1), затирка, уголки','Lepak (C2TE S1), fug masa, lajsne za uglove'],'100–150 €'],
+  ['b-hydro',['Гидроизоляция, ленты, манжеты (если плиточник не приносит)','Hidroizolacija, trake, manžetne (ako keramičar ne donosi)'],'80–120 €'],
  ]},
- {stage:'Стены, лоджия, гипсокартон',items:[
-  ['b-gk','Гипсокартон, профили, минвата','80–150 €'],
-  ['b-xps','XPS/PIR 30–50 мм ~10 м², клей, дюбели, сетка','120–250 €'],
-  ['b-seal','Уплотнитель и регулировка окна лоджии','20–60 €'],
-  ['b-putty','Грунт, шпаклёвка, серпянка','150–250 €'],
-  ['b-paint','Белая моющаяся краска (стены и потолки)','150–250 €'],
-  ['b-radpaint','Термостойкая краска для радиаторов','20–40 €'],
+ {stage:['Стены, лоджия, гипсокартон','Zidovi, lođa, gips-karton'],items:[
+  ['b-gk',['Гипсокартон, профили, минвата','Gips-karton, profili, mineralna vuna'],'80–150 €'],
+  ['b-xps',['XPS/PIR 30–50 мм ~10 м², клей, дюбели, сетка','XPS/PIR 30–50 mm ~10 m², lepak, tiplovi, mrežica'],'120–250 €'],
+  ['b-seal',['Уплотнитель и регулировка окна лоджии','Zaptivka i podešavanje prozora lođe'],'20–60 €'],
+  ['b-putty',['Грунт, шпаклёвка, серпянка','Podloga, glet masa, bandažna traka'],'150–250 €'],
+  ['b-paint',['Белая моющаяся краска (стены и потолки) ✓','Bela periva boja (zidovi i plafoni) ✓'],'150–250 €'],
+  ['b-radpaint',['Термостойкая краска для радиаторов','Boja za radijatore otporna na toplotu'],'20–40 €'],
  ]},
- {stage:'Пол',items:[
-  ['b-fprime','Грунт под самонивелир','40–80 €'],
-  ['b-level','Самонивелир 15–25 мешков','180–300 €'],
-  ['b-spc','SPC ~50 м² со встроенной подложкой','750–1 250 €'],
-  ['b-skirt','Плинтус ~54 м, пороги','150–220 €'],
+ {stage:['Пол','Pod'],items:[
+  ['b-fprime',['Грунт под самонивелир','Prajmer za samonivelišuću masu'],'40–80 €'],
+  ['b-level',['Самонивелир 15–25 мешков','Samonivelišuća masa 15–25 džakova'],'180–300 €'],
+  ['b-spc',['SPC ~50 м² со встроенной подложкой, 16–30 €/м² (1 600–4 000 дин./м²) ✓','SPC ~50 m² sa integrisanom podlogom, 16–30 €/m² (1.600–4.000 din./m²) ✓'],'800–1 500 €'],
+  ['b-skirt',['Плинтус ~54 м, пороги','Lajsne ~54 m, prelazne lajsne'],'150–220 €'],
  ]},
- {stage:'Финиш',items:[
-  ['b-doors','Двери 2 × 90×205 и 1 × 70×205 (в ванную с решёткой)','450–700 €'],
-  ['b-lights','Светильники (люстра, над столом, комнаты, коридор, LED-лента)','200–400 €'],
-  ['b-hood','Вытяжка с рециркуляцией','80–200 €'],
-  ['b-smoke','Датчик дыма (кухня или коридор)','15–30 €'],
-  ['b-dryer','Сушильная машина (конденсационная или с тепловым насосом) + комплект для колонны','позже'],
+ {stage:['Финиш','Završni radovi'],items:[
+  ['b-doors',['Двери 2 × 90×205 и 1 × 70×205 (в ванную с решёткой): 80–200 € за дверь + установка 30–50 € ✓','Vrata 2 × 90×205 i 1 × 70×205 (kupatilska sa rešetkom): 80–200 € po komadu + ugradnja 30–50 € ✓'],'450–750 €'],
+  ['b-lights',['Светильники (люстра, над столом, комнаты, коридор, LED-лента)','Svetiljke (luster, iznad stola, sobe, hodnik, LED traka)'],'200–400 €'],
+  ['b-hood',['Вытяжка с рециркуляцией','Aspirator sa recirkulacijom'],'80–200 €'],
+  ['b-smoke',['Датчик дыма (кухня или коридор)','Detektor dima (kuhinja ili hodnik)'],'15–30 €'],
+  ['b-dryer',['Сушильная машина (конденсационная или с тепловым насосом) + комплект для колонны','Mašina za sušenje (kondenzaciona ili sa toplotnom pumpom) + komplet'],'позже'],
  ]},
 ];
 
-/* ---------- data: people ---------- */
+/* ---------- data: people [id, [who ru, sr], [why ru, sr]] ---------- */
 const PEOPLE=[
- ['p-tiler','Плиточник','Ванная: стяжка с уклоном, гидроизоляция, плитка. Согласовать дату, цену и низкий трап (порог до 1 см).'],
- ['p-plumber','Сантехник','Разводка ванной и кухни, общий кран, инсталляция. Найти.'],
- ['p-elec','Родственник (электрик)','Кабель, щиток, группы и УЗО, установка розеток. Показать план точек.'],
- ['p-friend','Друг','Демонтаж плитки в ванной и вынос, 200 €.'],
- ['p-painter','Маляр (знакомый)','Финишная шпаклёвка и покраска.'],
- ['p-upr','Управляющий домом','Шумные работы, перекрытие стояков, замена стояка, перенос радиатора летом.'],
- ['p-be','Beogradske elektrane','Перенос радиатора на лоджии: что нужно для согласования.'],
- ['p-arch','Проектировщик (Ent Miller)','Нужно ли одобрение перепланировки по IDR.'],
- ['p-trash','Вывоз мусора','Строительный мусор в мешках, 60–100 мешков.'],
- ['p-doors','Магазин дверей','Замер, 2 × 90 + 1 × 70, установка.'],
- ['p-ikea','IKEA','Проект кухни, доставка, сборка.'],
- ['p-neigh','Соседи снизу и сбоку','Предупредить о ремонте. Обменяться телефонами на случай протечки.'],
+ ['p-tiler',['Плиточник','Keramičar'],['Ванная: стяжка с уклоном, гидроизоляция, плитка. Согласовать дату, цену и низкий трап (порог до 1 см).','Kupatilo: košuljica sa padom, hidroizolacija, pločice. Dogovoriti termin, cenu i niski slivnik (prag do 1 cm).']],
+ ['p-plumber',['Сантехник','Vodoinstalater'],['Разводка ванной и кухни, общий кран, инсталляция. Найти.','Razvod kupatila i kuhinje, glavni ventil, ugradni vodokotlić. Naći.']],
+ ['p-elec',['Родственник (электрик)','Rođak (električar)'],['Кабель, щиток, группы и УЗО, установка розеток. Показать план точек.','Kablovi, razvodna tabla, strujna kola i FID, ugradnja utičnica. Pokazati plan tačaka.']],
+ ['p-friend',['Друг','Prijatelj'],['Демонтаж плитки в ванной и вынос, 200 €.','Demontaža pločica u kupatilu i iznošenje, 200 €.']],
+ ['p-painter',['Маляр (знакомый)','Moler (poznanik)'],['Финишная шпаклёвка и покраска.','Završno gletovanje i krečenje.']],
+ ['p-upr',['Управляющий домом','Upravnik zgrade'],['Шумные работы, перекрытие стояков, замена стояка, перенос радиатора летом.','Bučni radovi, zatvaranje vertikala, zamena vertikale, premeštanje radijatora leti.']],
+ ['p-be',['Beogradske elektrane','Beogradske elektrane'],['Перенос радиатора на лоджии: что нужно для согласования.','Premeštanje radijatora na lođi: šta je potrebno za saglasnost.']],
+ ['p-arch',['Проектировщик (Ent Miller)','Projektant (Ent Miller)'],['Нужно ли одобрение перепланировки по IDR.','Da li je potrebno odobrenje adaptacije po IDR.']],
+ ['p-trash',['Вывоз мусора','Odvoz šuta'],['Строительный мусор в мешках, 60–100 мешков.','Šut u džakovima, 60–100 džakova.']],
+ ['p-doors',['Магазин дверей','Prodavnica vrata'],['Замер, 2 × 90 + 1 × 70, установка.','Merenje, 2 × 90 + 1 × 70, ugradnja.']],
+ ['p-ikea',['IKEA','IKEA'],['Проект кухни, доставка, сборка.','Projekat kuhinje, dostava, montaža.']],
+ ['p-neigh',['Соседи снизу и сбоку','Komšije ispod i pored'],['Предупредить о ремонте. Обменяться телефонами на случай протечки.','Obavestiti o radovima. Razmeniti brojeve za slučaj curenja.']],
 ];
 
-/* ---------- data: notes ---------- */
+/* ---------- data: notes [[ru h, sr h], [ru, sr]] ---------- */
 const NOTES=[
- ['Роутер за счётчиками','Розетка и LAN в нише за счётчиками есть на плане. Металлический щиток и бетон глушат Wi-Fi, поэтому протяните Cat6 к потолку в центре коридора под точку доступа с PoE (или под второй роутер mesh). Тогда сигнал будет и в детской, и на лоджии.'],
- ['Общий кран на воду','Ставим на входе в квартиру на ХВС и ГВС, сразу после стояка. Желательно с фильтром грубой очистки. Кран должен быть доступен: сделайте лючок в плитке или коробе.'],
- ['Датчики протечки','Под стиралку и мойку. Можно связать с электрокраном на вводе, тогда вода перекроется сама. Для IT-семьи это недорого и полезно.'],
- ['Ноль в выключателях','Проложите нулевой провод к каждому выключателю и ставьте глубокие подрозетники. Тогда позже можно поставить умные выключатели без переделки.'],
- ['Отдельные линии','Плита, духовка, стиралка, сушилка, кондиционер, ванная (УЗО) должны быть на своих автоматах. Сфотографируйте щиток и подпишите автоматы.'],
- ['Фото трасс','Перед шпаклёвкой сфотографируйте каждую стену с рулеткой. Так потом не попадёте сверлом в кабель или трубу.'],
- ['Уровень пола до ванной','Отметьте уровень готового пола лазером до начала ванной. Иначе порог 1 см не выйдет.'],
- ['Стояк','Где проходит шахта и стояк, станет понятно после демонтажа (на чертеже шахта 37 см справа от ванной). Если стояк старый, договоритесь о замене до плитки, потом будет поздно.'],
- ['Вытяжка','Вентканала нет. Вытяжка с рециркуляцией (угольный фильтр) лучше, чем дыра в стене в детскую.'],
- ['Газовый баллон','Баллон на кухне на высоком этаже небезопасен. При замене плиты лучше перейти на индукцию: линия 5×2,5 под неё уже заложена.'],
- ['Дренаж кондиционеров','Если в будущем будут кондиционеры в спальне и детской, сразу продумайте, куда пойдёт дренаж и трасса.'],
- ['Датчик дыма','Недорого, ставится в коридоре или у кухни.'],
- ['Сушилка','Нужна конденсационная или с тепловым насосом, выводить воздух не надо. Место в колонне 60×60, а не 60×40, как в проекте.'],
- ['Дверь в ванную','С решёткой или зазором внизу для притока воздуха к вентилятору.'],
- ['Деньги','Резерв 10% на сюрпризы: стояк, кривые стены, лишний самонивелир.'],
+ [['Роутер за счётчиками','Ruter iza brojila'],['Розетка и LAN в нише за счётчиками есть на плане. Металлический щиток и бетон глушат Wi-Fi, поэтому протяните Cat6 к потолку в центре коридора под точку доступа с PoE (или под второй роутер mesh). Тогда сигнал будет и в детской, и на лоджии.','Utičnica i LAN u niši iza brojila su na planu. Metalni ormarić i beton slabe Wi-Fi, zato povucite Cat6 do plafona na sredini hodnika za pristupnu tačku sa PoE (ili drugi mesh ruter). Tako će signal biti i u dečjoj sobi i na lođi.']],
+ [['Общий кран на воду','Glavni ventil za vodu'],['Ставим на входе в квартиру на ХВС и ГВС, сразу после стояка. Желательно с фильтром грубой очистки. Кран должен быть доступен: сделайте лючок в плитке или коробе.','Postavlja se na ulazu vode u stan, na hladnu i toplu vodu, odmah posle vertikale. Poželjno sa filterom. Ventil mora biti dostupan: napravite revizioni otvor u pločicama ili maski.']],
+ [['Датчики протечки','Senzori curenja'],['Под стиралку и мойку. Можно связать с электрокраном на вводе, тогда вода перекроется сама.','Ispod veš mašine i sudopere. Mogu se povezati sa elektro-ventilom na ulazu, pa se voda sama zatvori.']],
+ [['Ноль в выключателях','Nula u prekidačima'],['Проложите нулевой провод к каждому выключателю и ставьте глубокие подрозетники. Тогда позже можно поставить умные выключатели без переделки.','Dovedite nulu do svakog prekidača i stavite duboke dozne. Kasnije možete ugraditi pametne prekidače bez prepravki.']],
+ [['Отдельные линии','Posebni vodovi'],['Плита, духовка, стиралка, сушилка, кондиционер, ванная (УЗО) должны быть на своих автоматах. Сфотографируйте щиток и подпишите автоматы.','Ploča, rerna, veš mašina, sušilica, klima i kupatilo (FID) treba da imaju svoje osigurače. Fotografišite tablu i obeležite osigurače.']],
+ [['Фото трасс','Fotografije trasa'],['Перед шпаклёвкой сфотографируйте каждую стену с рулеткой. Так потом не попадёте сверлом в кабель или трубу.','Pre gletovanja fotografišite svaki zid sa metrom. Tako kasnije nećete probušiti kabl ili cev.']],
+ [['Уровень пола до ванной','Nivo poda pre kupatila'],['Отметьте уровень готового пола лазером до начала ванной. Иначе порог 1 см не выйдет.','Obeležite nivo gotovog poda laserom pre početka radova u kupatilu. Inače prag od 1 cm neće uspeti.']],
+ [['Стояк','Vertikala'],['Где проходит шахта и стояк, станет понятно после демонтажа (на чертеже шахта 37 см справа от ванной). Если стояк старый, договоритесь о замене до плитки.','Gde prolazi šaht i vertikala videće se posle demontaže (na crtežu šaht od 37 cm desno od kupatila). Ako je vertikala stara, dogovorite zamenu pre pločica.']],
+ [['Вытяжка','Aspirator'],['Вентканала нет. Вытяжка с рециркуляцией (угольный фильтр) лучше, чем дыра в стене в детскую.','Nema ventilacionog kanala. Aspirator sa recirkulacijom (ugljeni filter) je bolji od rupe u zidu prema dečjoj sobi.']],
+ [['Газовый баллон','Plinska boca'],['Баллон на кухне на высоком этаже небезопасен. При замене плиты лучше перейти на индукцию: линия 5×2,5 под неё уже заложена.','Plinska boca u kuhinji na visokom spratu nije bezbedna. Pri zameni šporeta bolje je preći na indukciju: vod 5×2,5 je već predviđen.']],
+ [['Дренаж кондиционеров','Odvod kondenzata klime'],['Если в будущем будут кондиционеры в спальне и детской, сразу продумайте, куда пойдёт дренаж и трасса.','Ako će kasnije biti klima u spavaćoj i dečjoj sobi, odmah predvidite trasu i odvod kondenzata.']],
+ [['Датчик дыма','Detektor dima'],['Недорого, ставится в коридоре или у кухни.','Jeftin je, postavlja se u hodniku ili kod kuhinje.']],
+ [['Сушилка','Sušilica'],['Нужна конденсационная или с тепловым насосом, выводить воздух не надо. Место в колонне 60×60, а не 60×40, как в проекте.','Potrebna je kondenzaciona ili sa toplotnom pumpom, bez izvoda vazduha. Prostor za kolonu je 60×60, a ne 60×40 kao u projektu.']],
+ [['Дверь в ванную','Vrata kupatila'],['С решёткой или зазором внизу для притока воздуха к вентилятору.','Sa rešetkom ili zazorom pri dnu za dotok vazduha ka ventilatoru.']],
+ [['Деньги','Novac'],['Резерв 10% на сюрпризы: стояк, кривые стены, лишний самонивелир.','Rezerva 10% za iznenađenja: vertikala, krivi zidovi, dodatna samonivelišuća masa.']],
 ];
 
 /* ---------- render checklists ---------- */
@@ -370,21 +472,22 @@ function renderLists(root,data,prefix,extraLabel){
     const card=document.createElement('div'); card.className='card';
     const gid=prefix+gi;
     const custom=S.custom[gid]||[];
-    const all=g.items.concat(custom.map(c=>[c.id,c.t,c.x||'',true]));
+    const all=g.items.concat(custom.map(c=>[c.id,c.t,'',true]));
     const done=all.filter(i=>S.chk[i[0]]).length;
-    card.innerHTML=`<h2>${esc(g.stage)} <span class="muted small">${done} / ${all.length}</span></h2>
+    card.innerHTML=`<h2>${esc(P(g.stage))} <span class="muted small">${done} / ${all.length}</span></h2>
       <div class="prog"><i style="width:${all.length?done/all.length*100:0}%"></i></div>`;
     const ul=document.createElement('ul'); ul.className='chk';
     all.forEach(([id,t,x,isC])=>{
       const li=document.createElement('li'); if(S.chk[id]) li.classList.add('done');
-      li.innerHTML=`<input type="checkbox" ${S.chk[id]?'checked':''}><span class="t">${esc(t)}</span>${x?`<span class="${extraLabel}">${esc(x)}</span>`:''}${isC?'<button class="del" title="Удалить">×</button>':''}`;
+      const txt=isC?t:P(t), ex=x?T(x):'';
+      li.innerHTML=`<label><input type="checkbox" ${S.chk[id]?'checked':''}><span class="t">${esc(txt)}</span></label>${ex?`<span class="${extraLabel}">${esc(ex)}</span>`:''}${isC?`<button class="del" title="${T('Удалить')}" aria-label="${T('Удалить')}">×</button>`:''}`;
       li.querySelector('input').onchange=e=>{S.chk[id]=e.target.checked; save(); renderAll()};
       if(isC) li.querySelector('.del').onclick=()=>{S.custom[gid]=(S.custom[gid]||[]).filter(c=>c.id!==id); delete S.chk[id]; save(); renderAll()};
       ul.appendChild(li);
     });
     card.appendChild(ul);
     const add=document.createElement('div'); add.className='add';
-    add.innerHTML=`<input type="text" placeholder="Добавить пункт…"><button class="b">Добавить</button>`;
+    add.innerHTML=`<input type="text" placeholder="${T('Добавить пункт…')}"><button class="b">${T('Добавить')}</button>`;
     const inp=add.querySelector('input');
     const go=()=>{const v=inp.value.trim(); if(!v) return; (S.custom[gid]=S.custom[gid]||[]).push({id:'c-'+Date.now(),t:v}); save(); renderAll()};
     add.querySelector('button').onclick=go; inp.onkeydown=e=>{if(e.key==='Enter') go()};
@@ -406,19 +509,19 @@ function updateKpi(){
 }
 function renderPeople(){
   const t=document.getElementById('people-t');
-  t.innerHTML='<tr><th style="width:24px"></th><th>Кто</th><th>Зачем</th><th>Имя / телефон</th><th>Заметки</th></tr>';
+  t.innerHTML=`<tr><th style="width:28px"></th><th>${T('Кто')}</th><th>${T('Зачем')}</th><th>${T('Имя / телефон')}</th><th>${T('Заметки')}</th></tr>`;
   PEOPLE.forEach(([id,who,why])=>{
     const p=S.people[id]||{};
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td><input type="checkbox" title="Связались" ${S.chk[id]?'checked':''}></td><td><b>${esc(who)}</b></td><td class="small">${esc(why)}</td>
-      <td><input type="text" data-k="c" value="${esc(p.c||'')}" placeholder="—"></td><td><input type="text" data-k="n" value="${esc(p.n||'')}" placeholder="—"></td>`;
+    tr.innerHTML=`<td class="ck"><input type="checkbox" style="width:22px;height:22px" title="${T('Связались')}" aria-label="${T('Связались')}" ${S.chk[id]?'checked':''}></td><td><b>${esc(P(who))}</b></td><td class="small">${esc(P(why))}</td>
+      <td><input type="text" data-k="c" value="${esc(p.c||'')}" placeholder="${T('Имя / телефон')}"></td><td><input type="text" data-k="n" value="${esc(p.n||'')}" placeholder="${T('Заметки')}"></td>`;
     tr.querySelector('input[type=checkbox]').onchange=e=>{S.chk[id]=e.target.checked; save()};
     tr.querySelectorAll('input[type=text]').forEach(i=>i.oninput=()=>{(S.people[id]=S.people[id]||{})[i.dataset.k]=i.value; save()});
     t.appendChild(tr);
   });
 }
 function renderNotes(){
-  document.getElementById('notes-body').innerHTML=NOTES.map(([h,t])=>`<div class="flag"><b>${esc(h)}.</b> ${esc(t)}</div>`).join('');
+  document.getElementById('notes-body').innerHTML=NOTES.map(([h,t])=>`<div class="flag"><b>${esc(P(h))}.</b> ${esc(P(t))}</div>`).join('');
 }
 function renderAll(){renderLists('tasks-body',TASKS,'tg','who'); renderLists('buy-body',BUY,'bg','price'); updateKpi()}
 
@@ -429,182 +532,163 @@ document.getElementById('exp').onclick=()=>{
 };
 document.getElementById('imp').onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
-  f.text().then(t=>{try{const o=JSON.parse(t); S=Object.assign({chk:{},custom:{},people:{},layers:{}},o); save(); renderAll(); renderPeople(); drawPlan()}catch(err){alert('Не получилось прочитать файл')}});
+  f.text().then(t=>{try{const o=JSON.parse(t); S=Object.assign({chk:{},custom:{},people:{},layers:{}},o); save(); renderEverything()}catch(err){alert(T('Не получилось прочитать файл'))}});
 };
-document.getElementById('reset').onclick=()=>{if(confirm('Сбросить все отметки и заметки?')){S={chk:{},custom:{},people:{},layers:{}}; save(); renderAll(); renderPeople(); drawPlan()}};
+document.getElementById('reset').onclick=()=>{if(confirm(T('Сбросить все отметки и заметки?'))){S={chk:{},custom:{},people:{},layers:{}}; save(); renderEverything()}};
 
 /* ---------- PLAN (units: cm) ---------- */
 const NS='http://www.w3.org/2000/svg';
 const LAYERS=[
- ['furn','Мебель и техника',true],['sock','Розетки',true],['sw','Выключатели',true],
- ['lan','LAN / ТВ',true],['spec','Силовые линии',true],['water','Вода и слив',true],['light','Свет',false],['dim','Размеры',true]
+ ['furn',['Мебель и техника','Nameštaj i aparati'],true],['sock',['Розетки','Utičnice'],true],['sw',['Выключатели','Prekidači'],true],
+ ['lan',['LAN / ТВ','LAN / TV'],true],['spec',['Силовые линии','Posebni vodovi'],true],['water',['Вода и слив','Voda i odvod'],true],['light',['Свет','Svetla'],false],['dim',['Размеры','Mere'],true]
 ];
-// sockets: [x,y,count,label,room]
+// sockets: [x,y,count,[ru,sr],room]
 const SOCK=[
- [240,8,4,'ТВ-зона: 4 розетки (+ LAN и антенна рядом)','big'],
- [8,290,2,'У дивана, на стене у окна, с USB','big'],
- [493,180,2,'Обеденный стол (на торце стены шахты)','big'],
- [684,305,1,'Холодильник, h=60 см за ним','kit'],
- [684,376,2,'Над столешницей, h=110 см','kit'],
- [684,480,2,'Над столешницей, h=110 см','kit'],
- [600,551,2,'Над столешницей, h=110 см','kit'],
- [532,551,1,'Посудомойка, в соседнем шкафу, h=30 см','kit'],
- [400,551,2,'Микроволновка / очиститель воздуха, h=110 см','kit'],
- [684,150,1,'Пылесос в прихожей','entry'],
- [551,95,1,'Роутер в нише за счётчиками','entry'],
- [300,592,1,'Коридор: пылесос или база робота','cor'],
- [8,410,3,'Лоджия, стол: 3 розетки','log'],
- [8,500,3,'Лоджия, стол: 3 розетки','log'],
- [20,622,2,'Спальня: у кровати слева','bed'],
- [20,812,2,'Спальня: у кровати справа','bed'],
- [257,840,2,'Спальня: комод или зеркало','bed'],
- [120,579,1,'Спальня: кондиционер (под потолком, на будущее)','bed'],
- [684,700,2,'Детская: у кровати (шторки!)','kid'],
- [585,872,2,'Детская: у стола','kid'],
- [484,780,1,'Детская: ночник','kid'],
- [600,579,1,'Детская: кондиционер (под потолком, на будущее)','kid'],
- [437,700,2,'Ванная: стиралка и сушилка, IP44, отдельная линия с УЗО','bath'],
- [437,775,1,'Ванная: у зеркала, IP44','bath'],
+ [240,8,4,['ТВ-зона: 4 розетки (+ LAN и антенна рядом)','TV zona: 4 utičnice (+ LAN i antena pored)'],'big'],
+ [8,290,2,['У дивана, на стене у окна, с USB','Kod sofe, na zidu kod prozora, sa USB'],'big'],
+ [493,180,2,['Обеденный стол (на торце стены шахты)','Trpezarijski sto (na čelu zida šahta)'],'big'],
+ [684,305,1,['Холодильник, h=60 см за ним','Frižider, h=60 cm iza njega'],'kit'],
+ [684,376,2,['Над столешницей, h=110 см','Iznad radne ploče, h=110 cm'],'kit'],
+ [684,480,2,['Над столешницей, h=110 см','Iznad radne ploče, h=110 cm'],'kit'],
+ [600,551,2,['Над столешницей, h=110 см','Iznad radne ploče, h=110 cm'],'kit'],
+ [532,551,1,['Посудомойка, в соседнем шкафу, h=30 см','Mašina za sudove, u susednom elementu, h=30 cm'],'kit'],
+ [400,551,2,['Микроволновка / очиститель воздуха, h=110 см','Mikrotalasna / prečišćivač vazduha, h=110 cm'],'kit'],
+ [684,150,1,['Пылесос в прихожей','Usisivač u predsoblju'],'entry'],
+ [551,95,1,['Роутер в нише за счётчиками','Ruter u niši iza brojila'],'entry'],
+ [300,592,1,['Коридор: пылесос или база робота','Hodnik: usisivač ili baza robota'],'cor'],
+ [8,410,3,['Лоджия, стол: 3 розетки','Lođa, sto: 3 utičnice'],'log'],
+ [8,500,3,['Лоджия, стол: 3 розетки','Lođa, sto: 3 utičnice'],'log'],
+ [20,622,2,['Спальня: у кровати слева','Spavaća: pored kreveta levo'],'bed'],
+ [20,812,2,['Спальня: у кровати справа','Spavaća: pored kreveta desno'],'bed'],
+ [257,840,2,['Спальня: комод или зеркало','Spavaća: komoda ili ogledalo'],'bed'],
+ [120,579,1,['Спальня: кондиционер (под потолком, на будущее)','Spavaća: klima (ispod plafona, za kasnije)'],'bed'],
+ [684,700,2,['Детская: у кровати (шторки!)','Dečja: pored kreveta (zaštita!)'],'kid'],
+ [585,872,2,['Детская: у стола','Dečja: kod stola'],'kid'],
+ [484,780,1,['Детская: ночник','Dečja: noćno svetlo'],'kid'],
+ [600,579,1,['Детская: кондиционер (под потолком, на будущее)','Dečja: klima (ispod plafona, za kasnije)'],'kid'],
+ [437,700,2,['Ванная: стиралка и сушилка, IP44, отдельная линия с УЗО','Kupatilo: veš mašina i sušilica, IP44, poseban vod sa FID'],'bath'],
+ [437,775,1,['Ванная: у зеркала, IP44','Kupatilo: kod ogledala, IP44'],'bath'],
 ];
-// switches: [x,y,label]
 const SW=[
- [655,8,'У входной двери: прихожая + коридор'],
- [536,165,'Из прихожей в комнату: люстра гостиной, свет над столом'],
- [625,566,'Кухня: потолочный свет и LED-подсветка'],
- [198,343,'Лоджия, со стороны комнаты (проходной)'],
- [180,368,'Лоджия, внутри (проходной)'],
- [231,668,'Спальня у двери (проходной)'],
- [20,720,'Спальня у кровати (проходной)'],
- [484,668,'Детская у двери, h=90 см (доступно ребёнку)'],
- [300,674,'Ванная, снаружи: свет + вентилятор (таймер)'],
- [265,580,'Коридор: свет'],
+ [655,8,['У входной двери: прихожая + коридор','Kod ulaznih vrata: predsoblje + hodnik']],
+ [536,165,['Из прихожей в комнату: люстра гостиной, свет над столом','Iz predsoblja u sobu: luster dnevne sobe, svetlo iznad stola']],
+ [625,566,['Кухня: потолочный свет и LED-подсветка','Kuhinja: plafonsko svetlo i LED traka']],
+ [198,343,['Лоджия, со стороны комнаты (проходной)','Lođa, sa strane sobe (naizmenični)']],
+ [180,368,['Лоджия, внутри (проходной)','Lođa, unutra (naizmenični)']],
+ [231,668,['Спальня у двери (проходной)','Spavaća kod vrata (naizmenični)']],
+ [20,720,['Спальня у кровати (проходной)','Spavaća kod kreveta (naizmenični)']],
+ [484,668,['Детская у двери, h=90 см (доступно ребёнку)','Dečja kod vrata, h=90 cm (dostupno detetu)']],
+ [300,674,['Ванная, снаружи: свет + вентилятор (таймер)','Kupatilo, spolja: svetlo + ventilator (tajmer)']],
+ [265,580,['Коридор: свет','Hodnik: svetlo']],
 ];
 const LAN=[
- [262,8,'LAN + ТВ-антенна у телевизора'],
- [551,75,'Узел LAN у роутера (сюда сходятся все кабели Cat6)'],
- [8,430,'LAN на рабочее место 1'],
- [8,520,'LAN на рабочее место 2'],
- [395,640,'Cat6 на потолок: точка доступа Wi-Fi (PoE)'],
+ [262,8,['LAN + ТВ-антенна у телевизора','LAN + TV antena kod televizora']],
+ [551,75,['Узел LAN у роутера (сюда сходятся все кабели Cat6)','LAN čvor kod rutera (ovde se skupljaju svi Cat6 kablovi)']],
+ [8,430,['LAN на рабочее место 1','LAN za radno mesto 1']],
+ [8,520,['LAN на рабочее место 2','LAN za radno mesto 2']],
+ [395,640,['Cat6 на потолок: точка доступа Wi-Fi (PoE)','Cat6 do plafona: Wi-Fi pristupna tačka (PoE)']],
 ];
 const SPEC=[
- [684,416,'Плита / варочная панель: 5×2,5 мм², отдельный автомат, клеммная коробка h=30 см'],
- [684,446,'Духовка: 3×2,5 мм², автомат 16 А'],
- [650,396,'Вытяжка: розетка над навесными шкафами, h=~200 см'],
- [8,460,'Кабель кондиционера в штробе (лоджия)'],
+ [684,416,['Плита / варочная панель: 5×2,5 мм², отдельный автомат, клеммная коробка h=30 см','Šporet / ploča: 5×2,5 mm², poseban osigurač, priključna kutija h=30 cm']],
+ [684,446,['Духовка: 3×2,5 мм², автомат 16 А','Rerna: 3×2,5 mm², osigurač 16 A']],
+ [650,396,['Вытяжка: розетка над навесными шкафами, h=~200 см','Aspirator: utičnica iznad gornjih elemenata, h=~200 cm']],
+ [8,460,['Кабель кондиционера в штробе (лоджия)','Kabl klime u šlicu (lođa)']],
 ];
 const WATER=[
- [470,551,'Мойка: ХВС + ГВС + слив Ø50, h=50 см'],
- [532,540,'Посудомойка: ХВС и слив через сифон мойки'],
- [446,700,'Общий кран ХВС/ГВС + фильтр, с доступом'],
- [443,715,'Стиралка: ХВС + слив'],
- [440,790,'Раковина: ХВС + ГВС + слив'],
- [412,876,'Инсталляция унитаза: Ø110 в стояк'],
- [327,872,'Линейный трап душа (низкий сифон)'],
- [285,790,'Душ: ХВС + ГВС (тропический + лейка)'],
+ [470,551,['Мойка: ХВС + ГВС + слив Ø50, h=50 см','Sudopera: hladna + topla + odvod Ø50, h=50 cm']],
+ [532,540,['Посудомойка: ХВС и слив через сифон мойки','Mašina za sudove: hladna voda i odvod preko sifona sudopere']],
+ [446,700,['Общий кран ХВС/ГВС + фильтр, с доступом','Glavni ventil hladna/topla + filter, dostupan']],
+ [443,715,['Стиралка: ХВС + слив','Veš mašina: hladna voda + odvod']],
+ [440,790,['Раковина: ХВС + ГВС + слив','Lavabo: hladna + topla + odvod']],
+ [412,876,['Инсталляция унитаза: Ø110 в стояк','Ugradni vodokotlić: Ø110 u vertikalu']],
+ [327,872,['Линейный трап душа (низкий сифон)','Linijski slivnik tuša (niski sifon)']],
+ [285,790,['Душ: ХВС + ГВС (тропический + лейка)','Tuš: hladna + topla (tuš glava + ručni)']],
 ];
 const LIGHT=[
- [240,180,'Люстра гостиной'],[420,330,'Свет над обеденным столом'],[600,420,'Кухня: потолок + LED под шкафами'],
- [615,75,'Прихожая'],[350,620,'Коридор'],[105,455,'Лоджия'],[138,730,'Спальня'],[584,730,'Детская'],[360,760,'Ванная IP44'],
+ [240,180,['Люстра гостиной','Luster dnevne sobe']],[420,330,['Свет над обеденным столом','Svetlo iznad trpezarijskog stola']],[600,420,['Кухня: потолок + LED под шкафами','Kuhinja: plafon + LED ispod elemenata']],
+ [615,75,['Прихожая','Predsoblje']],[350,620,['Коридор','Hodnik']],[105,455,['Лоджия','Lođa']],[138,730,['Спальня','Spavaća']],[584,730,['Детская','Dečja']],[360,760,['Ванная IP44','Kupatilo IP44']],
 ];
 
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); parent&&parent.appendChild(e); return e}
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const tip=document.getElementById('tip');
+let tipTimer=null;
 function hover(node,text){
   node.style.cursor='pointer';
-  const show=e=>{tip.textContent=text; tip.style.display='block'; const p=e.touches?e.touches[0]:e; tip.style.left=Math.min(p.clientX+12,innerWidth-270)+'px'; tip.style.top=(p.clientY+12)+'px'};
+  const show=e=>{tip.textContent=text; tip.style.display='block'; const p=e.touches?e.touches[0]:e; const w=tip.offsetWidth; tip.style.left=Math.max(8,Math.min(p.clientX+12,innerWidth-w-8))+'px'; tip.style.top=Math.min(p.clientY+14,innerHeight-tip.offsetHeight-8)+'px'};
   node.addEventListener('mousemove',show); node.addEventListener('mouseleave',()=>tip.style.display='none');
-  node.addEventListener('click',e=>{show(e); setTimeout(()=>tip.style.display='none',3500)});
+  node.addEventListener('click',e=>{show(e); clearTimeout(tipTimer); tipTimer=setTimeout(()=>tip.style.display='none',4000)});
 }
 function drawPlan(){
-  const svg=document.getElementById("planSvg"); svg.innerHTML='';
+  const svg=document.getElementById('planSvg'); svg.innerHTML='';
   const wall=css('--wall'), floor=css('--floor'), tile=css('--tile'), furn=css('--furn'), fi=css('--furn-ink'), ink=css('--ink'), muted=css('--muted');
-  // grid
   const g0=el('g',{},svg);
   el('rect',{x:0,y:0,width:690,height:880,fill:floor},g0);
   for(let x=0;x<=690;x+=50) el('line',{x1:x,y1:0,x2:x,y2:880,stroke:css('--line'),'stroke-width':0.6},g0);
   for(let y=0;y<=880;y+=50) el('line',{x1:0,y1:y,x2:690,y2:y,stroke:css('--line'),'stroke-width':0.6},g0);
-  // tile zones: kitchen floor (if fallback) and bathroom
   el('rect',{x:278,y:680,width:165,height:198,fill:tile},g0);
-  // walls (filled blocks)
   const W=(x,y,w,h)=>el('rect',{x,y,width:w,height:h,fill:wall},g0);
-  W(-25,-25,740,25); W(-25,880,740,25); W(-25,-25,25,930); W(690,-25,25,930); // outer
-  W(474,0,38,171); W(512,0,31,177); W(630,152,60,25);   // shaft + entry walls
-  W(0,557,250,16); W(337,557,353,16);                    // big room bottom wall (opening 250-337, по чертежу 87 см)
-  W(225,573,8,6); W(225,658,8,22); W(233,672,45,8);      // bedroom right wall top part (door 579-658)
-  W(263,680,15,198);                                     // bedroom/bath wall
-  W(278,672,29,8); W(370,672,108,8);                     // corridor bottom wall (bath door 307-370)
-  W(443,680,35,198); el('rect',{x:449,y:684,width:23,height:190,fill:css('--line'),stroke:wall,'stroke-width':1},g0); // shaft
-  W(472,573,6,9); W(472,660,6,20);                       // kids left wall (door 582-660)
-  // loggia glazed partition
+  W(-25,-25,740,25); W(-25,880,740,25); W(-25,-25,25,930); W(690,-25,25,930);
+  W(474,0,38,171); W(512,0,31,177); W(630,152,60,25);
+  W(0,557,250,16); W(337,557,353,16);
+  W(225,573,8,6); W(225,658,8,22); W(233,672,45,8);
+  W(263,680,15,198);
+  W(278,672,29,8); W(370,672,108,8);
+  W(443,680,35,198); el('rect',{x:449,y:684,width:23,height:190,fill:css('--line'),stroke:wall,'stroke-width':1},g0);
+  W(472,573,6,9); W(472,660,6,20);
   el('line',{x1:0,y1:351,x2:105,y2:351,stroke:muted,'stroke-width':5},g0);
   el('line',{x1:185,y1:351,x2:190,y2:351,stroke:muted,'stroke-width':5},g0);
   el('line',{x1:190,y1:351,x2:190,y2:557,stroke:muted,'stroke-width':5},g0);
-  // windows
   const Win=(x1,y1,x2,y2)=>el('line',{x1,y1,x2,y2,stroke:css('--water'),'stroke-width':6,'stroke-opacity':.55},g0);
   Win(-12,60,-12,342); Win(-12,360,-12,550); Win(73,892,162,892); Win(545,892,635,892);
-  // doors (arcs)
   const Door=(d)=>el('path',{d,fill:'none',stroke:muted,'stroke-width':1.5,'stroke-dasharray':'4 3'},g0);
-  Door('M565 0 A75 75 0 0 1 640 75 L640 0'); // entry
-  Door('M105 351 A80 80 0 0 1 185 431');      // loggia
-  Door('M229 579 A79 79 0 0 0 150 658 L229 658'); // bedroom
-  Door('M478 582 A78 78 0 0 1 556 660 L478 660'); // kids
-  Door('M307 680 A63 63 0 0 0 370 743 L370 680'); // bath
-  // room labels
-  const L=(x,y,t,s)=>{const e=el('text',{x,y,'font-size':s||16,fill:muted,'text-anchor':'middle','font-weight':600},g0); e.textContent=t};
-  L(240,120,'Гостиная'); L(330,460,'Столовая'); L(600,250,'Кухня'); L(615,40,'Прихожая',13);
-  L(120,470,'Лоджия',13); L(120,860,'Спальня 7,1 м²'); L(584,860,'Детская 5,8 м²');
-  L(350,625,'Коридор',12); L(326,770,'Ванная 3,2 м²',12); L(493,90,'шахта',11); L(460,860,'стояк',10);
+  Door('M565 0 A75 75 0 0 1 640 75 L640 0');
+  Door('M105 351 A80 80 0 0 1 185 431');
+  Door('M229 579 A79 79 0 0 0 150 658 L229 658');
+  Door('M478 582 A78 78 0 0 1 556 660 L478 660');
+  Door('M307 680 A63 63 0 0 0 370 743 L370 680');
+  const L=(x,y,t,s)=>{const e=el('text',{x,y,'font-size':s||16,fill:muted,'text-anchor':'middle','font-weight':600},g0); e.textContent=P(t)};
+  L(240,120,['Гостиная','Dnevna soba']); L(330,460,['Столовая','Trpezarija']); L(600,250,['Кухня','Kuhinja']); L(615,40,['Прихожая','Predsoblje'],13);
+  L(120,470,['Лоджия','Lođa'],13); L(120,860,['Спальня 7,1 м²','Spavaća 7,1 m²']); L(584,860,['Детская 5,8 м²','Dečja 5,8 m²']);
+  L(350,625,['Коридор','Hodnik'],12); L(326,770,['Ванная 3,2 м²','Kupatilo 3,2 m²'],12); L(493,90,['шахта','šaht'],11); L(460,860,['стояк','vertikala'],10);
 
   const layer=id=>{const g=el('g',{id:'L-'+id},svg); g.style.display=(S.layers[id]===undefined?LAYERS.find(l=>l[0]===id)[2]:S.layers[id])?'':'none'; return g};
 
-  // furniture
   const gf=layer('furn');
-  const F=(x,y,w,h,t,extra)=>{const r=el('rect',Object.assign({x,y,width:w,height:h,fill:furn,stroke:fi,'stroke-width':1,rx:3},extra||{}),gf); if(t){const e=el('text',{x:x+w/2,y:y+h/2+4,'font-size':Math.min(11,w/4.5),fill:fi,'text-anchor':'middle'},gf); e.textContent=t} return r};
-  // kitchen right run (x630-690)
-  F(630,291,60,60,'Холод.');
+  const F=(x,y,w,h,t,extra)=>{const r=el('rect',Object.assign({x,y,width:w,height:h,fill:furn,stroke:fi,'stroke-width':1,rx:3},extra||{}),gf); if(t){const e=el('text',{x:x+w/2,y:y+h/2+4,'font-size':Math.min(11,w/4.5),fill:fi,'text-anchor':'middle'},gf); e.textContent=P(t)} return r};
+  const FT=(x,y,t,s)=>{const e=el('text',{x,y,'font-size':s||10,fill:fi,'text-anchor':'middle'},gf); e.textContent=P(t)};
+  F(630,291,60,60,['Холод.','Frižider']);
   F(630,351,60,50,'');
-  F(630,401,60,60,'Плита');
+  F(630,401,60,60,['Плита','Ploča']);
   [[645,416],[675,416],[645,446],[675,446]].forEach(([cx,cy])=>el('circle',{cx,cy,r:9,fill:'none',stroke:fi},gf));
   F(630,461,60,36,'');
-  F(630,497,60,60,'угол');
-  F(555,497,75,60,'ящики');
-  F(510,497,45,60,'ПММ 45');
+  F(630,497,60,60,['угол','ugao']);
+  F(555,497,75,60,['ящики','fioke']);
+  F(510,497,45,60,['ПММ 45','MSS 45']);
   F(430,497,80,60,'');
-  el('rect',{x:445,y:507,width:50,height:38,rx:6,fill:'none',stroke:fi},gf); el('text',{x:470,y:530,'font-size':10,fill:fi,'text-anchor':'middle'},gf).textContent='мойка';
-  F(370,497,60,60,'ящики');
-  el('rect',{x:632,y:401,width:56,height:60,fill:'none',stroke:css('--spec'),'stroke-width':1.5,'stroke-dasharray':'5 3'},gf); // hood outline
-  el('path',{d:'M370 494 L627 494 L627 291',fill:'none',stroke:css('--light'),'stroke-width':2,'stroke-dasharray':'2 4'},gf); // LED strip
-  // dining table
-  el('circle',{cx:420,cy:330,r:50,fill:furn,stroke:fi},gf); el('text',{x:420,y:334,'font-size':10,fill:fi,'text-anchor':'middle'},gf).textContent='стол Ø100';
-  // living
-  F(50,230,220,90,'Диван'); F(110,150,100,50,'журн. стол'); F(160,0,180,40,'ТВ-тумба');
-  // loggia desk + radiator
-  F(0,370,60,170,'стол'); F(105,536,70,14,'',{fill:'none','stroke-dasharray':'3 2'});
-  el('text',{x:140,y:530,'font-size':9,fill:fi,'text-anchor':'middle'},gf).textContent='радиатор (перенос летом)';
-  // bedroom
-  F(14,640,200,160,'Кровать 160×200'); F(14,620,40,20,''); F(14,800,40,20,''); F(213,800,50,78,'комод');
-  // kids
-  F(600,680,90,190,'Кровать 90×190'); F(520,820,80,58,'стол');
-  // bath
-  F(383,685,60,60,'стирка'); F(398,755,45,50,'раков.'); F(395,826,44,52,'унитаз');
+  el('rect',{x:445,y:507,width:50,height:38,rx:6,fill:'none',stroke:fi},gf); FT(470,530,['мойка','sudopera']);
+  F(370,497,60,60,['ящики','fioke']);
+  el('rect',{x:632,y:401,width:56,height:60,fill:'none',stroke:css('--spec'),'stroke-width':1.5,'stroke-dasharray':'5 3'},gf);
+  el('path',{d:'M370 494 L627 494 L627 291',fill:'none',stroke:css('--light'),'stroke-width':2,'stroke-dasharray':'2 4'},gf);
+  el('circle',{cx:420,cy:330,r:50,fill:furn,stroke:fi},gf); FT(420,334,['стол Ø100','sto Ø100']);
+  F(50,230,220,90,['Диван','Sofa']); F(110,150,100,50,['журн. стол','stočić']); F(160,0,180,40,['ТВ-тумба','TV komoda']);
+  F(0,370,60,170,['стол','sto']); F(105,536,70,14,'',{fill:'none','stroke-dasharray':'3 2'});
+  FT(140,530,['радиатор (перенос летом)','radijator (premeštanje leti)'],9);
+  F(14,640,200,160,['Кровать 160×200','Krevet 160×200']); F(14,620,40,20,''); F(14,800,40,20,''); F(213,800,50,78,['комод','komoda']);
+  F(600,680,90,190,['Кровать 90×190','Krevet 90×190']); F(520,820,80,58,['стол','sto']);
+  F(383,685,60,60,['стирка','veš']); F(398,755,45,50,['раков.','lavabo']); F(395,826,44,52,['унитаз','WC']);
   el('rect',{x:381,y:816,width:62,height:10,fill:'none',stroke:fi,'stroke-dasharray':'3 2'},gf);
   el('rect',{x:280,y:782,width:94,height:96,fill:'none',stroke:css('--water'),'stroke-width':1.5},gf);
   el('line',{x1:374,y1:782,x2:374,y2:878,stroke:css('--accent'),'stroke-width':3},gf);
-  el('text',{x:327,y:830,'font-size':11,fill:fi,'text-anchor':'middle'},gf).textContent='Душ ~95×95';
-  el('text',{x:327,y:845,'font-size':9,fill:fi,'text-anchor':'middle'},gf).textContent='стекло 8 мм';
-  // meters
-  F(543,40,18,60,'',{fill:'none'}); el('text',{x:575,y:130,'font-size':9,fill:fi},gf).textContent='счётчики + ниша';
+  FT(327,830,['Душ ~95×95','Tuš ~95×95'],11); FT(327,845,['стекло 8 мм','staklo 8 mm'],9);
+  F(543,40,18,60,'',{fill:'none'}); const mt=el('text',{x:575,y:130,'font-size':9,fill:fi},gf); mt.textContent=P(['счётчики + ниша','brojila + niša']);
 
-  // dims
   const gd=layer('dim');
-  const D=(x1,y1,x2,y2,t,off)=>{el('line',{x1,y1,x2,y2,stroke:ink,'stroke-width':0.8,'marker-start':'url(#ar)','marker-end':'url(#ar)'},gd); const e=el('text',{x:(x1+x2)/2+(off||0),y:(y1+y2)/2-4,'font-size':11,fill:ink,'text-anchor':'middle'},gd); e.textContent=t};
   const defs=el('defs',{},svg); const m=el('marker',{id:'ar',viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},defs); el('path',{d:'M0 5 L10 0 L10 10 z',fill:ink},m);
-  D(0,-38,690,-38,'690 см'); D(705,291,705,557,'',0);
-  const t=el('text',{x:722,y:430,'font-size':11,fill:ink,transform:'rotate(90 722 430)','text-anchor':'middle'},gd); t.textContent='кухня у стены 266 см';
-  D(278,892,443,892,'162'); 
+  const D=(x1,y1,x2,y2,t)=>{el('line',{x1,y1,x2,y2,stroke:ink,'stroke-width':0.8,'marker-start':'url(#ar)','marker-end':'url(#ar)'},gd); if(t){const e=el('text',{x:(x1+x2)/2,y:(y1+y2)/2-4,'font-size':11,fill:ink,'text-anchor':'middle'},gd); e.textContent=t}};
+  D(0,-38,690,-38,'690 cm'); D(705,291,705,557,''); D(278,892,443,892,'162');
+  const t=el('text',{x:722,y:430,'font-size':11,fill:ink,transform:'rotate(90 722 430)','text-anchor':'middle'},gd); t.textContent=P(['кухня у стены 266 см','kuhinja uz zid 266 cm']);
 
-  // symbols
   const sym=(g,shape,x,y,color,label,text)=>{
     let n;
     if(shape==='c'){n=el('circle',{cx:x,cy:y,r:9,fill:color,stroke:'#fff','stroke-width':1.5},g)}
@@ -614,49 +698,97 @@ function drawPlan(){
     else if(shape==='w'){n=el('circle',{cx:x,cy:y,r:7,fill:'#fff',stroke:color,'stroke-width':3},g)}
     else if(shape==='l'){n=el('path',{d:`M${x-9} ${y} L${x+9} ${y} M${x} ${y-9} L${x} ${y+9} M${x-6} ${y-6} L${x+6} ${y+6} M${x+6} ${y-6} L${x-6} ${y+6}`,stroke:color,'stroke-width':2.5},g)}
     if(text){const e=el('text',{x,y:y+4,'font-size':10,'font-weight':700,fill:'#fff','text-anchor':'middle','pointer-events':'none'},g); e.textContent=text}
-    hover(n,label);
+    // bigger invisible touch target
+    const hit=el('circle',{cx:x,cy:y,r:16,fill:'transparent'},g); hover(hit,label); hover(n,label);
   };
-  const gs=layer('sock'); SOCK.forEach(([x,y,c,l])=>sym(gs,'c',x,y,css('--sock'),`${l} (${c} шт.)`,c));
-  const gw=layer('sw'); SW.forEach(([x,y,l])=>sym(gw,'s',x,y,css('--sw'),l));
-  const gl=layer('lan'); LAN.forEach(([x,y,l])=>sym(gl,'t',x,y,css('--lan'),l));
-  const gp=layer('spec'); SPEC.forEach(([x,y,l])=>sym(gp,'d',x,y,css('--spec'),l));
+  const pcs=LANG==='sr'?'kom.':'шт.';
+  const gs=layer('sock'); SOCK.forEach(([x,y,c,l])=>sym(gs,'c',x,y,css('--sock'),`${P(l)} (${c} ${pcs})`,c));
+  const gw=layer('sw'); SW.forEach(([x,y,l])=>sym(gw,'s',x,y,css('--sw'),P(l)));
+  const gl=layer('lan'); LAN.forEach(([x,y,l])=>sym(gl,'t',x,y,css('--lan'),P(l)));
+  const gp=layer('spec'); SPEC.forEach(([x,y,l])=>sym(gp,'d',x,y,css('--spec'),P(l)));
   const gwa=layer('water');
   el('path',{d:'M455 700 L455 600 L470 590 L470 557',fill:'none',stroke:css('--water'),'stroke-width':3,'stroke-dasharray':'8 4'},gwa);
   el('path',{d:'M462 690 L462 600 L480 590 L480 557',fill:'none',stroke:css('--drain'),'stroke-width':3,'stroke-dasharray':'8 4'},gwa);
-  WATER.forEach(([x,y,l])=>sym(gwa,'w',x,y,css('--water'),l));
-  const gli=layer('light'); LIGHT.forEach(([x,y,l])=>sym(gli,'l',x,y,css('--light'),l));
+  WATER.forEach(([x,y,l])=>sym(gwa,'w',x,y,css('--water'),P(l)));
+  const gli=layer('light'); LIGHT.forEach(([x,y,l])=>sym(gli,'l',x,y,css('--light'),P(l)));
 }
 function buildLayers(){
   const box=document.getElementById('layers'); box.innerHTML='';
   LAYERS.forEach(([id,name,def])=>{
     const on=S.layers[id]===undefined?def:S.layers[id];
-    const lb=document.createElement('label'); lb.innerHTML=`<input type="checkbox" ${on?'checked':''}> ${name}`;
+    const lb=document.createElement('label'); lb.innerHTML=`<input type="checkbox" ${on?'checked':''}> ${esc(P(name))}`;
     lb.querySelector('input').onchange=e=>{S.layers[id]=e.target.checked; save(); const g=document.getElementById('L-'+id); if(g) g.style.display=e.target.checked?'':'none'};
     box.appendChild(lb);
   });
   const lg=document.getElementById('legend');
   const sv=(inner)=>`<svg width="22" height="22" viewBox="-11 -11 22 22">${inner}</svg>`;
   lg.innerHTML=[
-    [sv(`<circle r="8" fill="var(--sock)"/><text y="4" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">2</text>`),'Розетки (цифра = сколько штук)'],
-    [sv(`<rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--sw)"/>`),'Выключатель'],
-    [sv(`<path d="M0 -9 L8 6 L-8 6 z" fill="var(--lan)"/>`),'LAN / ТВ / Wi-Fi'],
-    [sv(`<path d="M0 -9 L9 0 L0 9 L-9 0 z" fill="var(--spec)"/>`),'Отдельная силовая линия'],
-    [sv(`<circle r="6" fill="#fff" stroke="var(--water)" stroke-width="3"/>`),'Вывод воды / слива'],
-    [sv(`<path d="M-8 0 L8 0 M0 -8 L0 8 M-5 -5 L5 5 M5 -5 L-5 5" stroke="var(--light)" stroke-width="2.5"/>`),'Светильник'],
-    [sv(`<line x1="-10" y1="0" x2="10" y2="0" stroke="var(--water)" stroke-width="3" stroke-dasharray="5 3"/>`),'Вода на кухню в полу'],
-    [sv(`<line x1="-10" y1="0" x2="10" y2="0" stroke="var(--drain)" stroke-width="3" stroke-dasharray="5 3"/>`),'Слив Ø50 на кухню в полу'],
-  ].map(([i,t])=>`<span>${i}${t}</span>`).join('');
-  // counts
+    [sv(`<circle r="8" fill="var(--sock)"/><text y="4" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">2</text>`),['Розетки (цифра = сколько штук)','Utičnice (broj = koliko komada)']],
+    [sv(`<rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--sw)"/>`),['Выключатель','Prekidač']],
+    [sv(`<path d="M0 -9 L8 6 L-8 6 z" fill="var(--lan)"/>`),['LAN / ТВ / Wi-Fi','LAN / TV / Wi-Fi']],
+    [sv(`<path d="M0 -9 L9 0 L0 9 L-9 0 z" fill="var(--spec)"/>`),['Отдельная силовая линия','Poseban vod']],
+    [sv(`<circle r="6" fill="#fff" stroke="var(--water)" stroke-width="3"/>`),['Вывод воды / слива','Priključak vode / odvoda']],
+    [sv(`<path d="M-8 0 L8 0 M0 -8 L0 8 M-5 -5 L5 5 M5 -5 L-5 5" stroke="var(--light)" stroke-width="2.5"/>`),['Светильник','Svetiljka']],
+    [sv(`<line x1="-10" y1="0" x2="10" y2="0" stroke="var(--water)" stroke-width="3" stroke-dasharray="5 3"/>`),['Вода на кухню в полу','Voda do kuhinje kroz pod']],
+    [sv(`<line x1="-10" y1="0" x2="10" y2="0" stroke="var(--drain)" stroke-width="3" stroke-dasharray="5 3"/>`),['Слив Ø50 на кухню в полу','Odvod Ø50 do kuhinje kroz pod']],
+  ].map(([i,t])=>`<span>${i}${esc(P(t))}</span>`).join('');
   const sum=r=>SOCK.filter(s=>s[4]===r).reduce((a,s)=>a+s[2],0);
-  const rows=[['Гостиная и столовая','big'],['Кухня','kit'],['Прихожая','entry'],['Коридор','cor'],['Лоджия','log'],['Спальня','bed'],['Детская','kid'],['Ванная','bath']];
+  const rows=[[['Гостиная и столовая','Dnevna soba i trpezarija'],'big'],[['Кухня','Kuhinja'],'kit'],[['Прихожая','Predsoblje'],'entry'],[['Коридор','Hodnik'],'cor'],[['Лоджия','Lođa'],'log'],[['Спальня','Spavaća'],'bed'],[['Детская','Dečja'],'kid'],[['Ванная','Kupatilo'],'bath']];
   const total=SOCK.reduce((a,s)=>a+s[2],0);
-  document.getElementById('counts').innerHTML='<tr><th>Комната</th><th>Розеток</th></tr>'+rows.map(([n,r])=>`<tr><td>${n}</td><td>${sum(r)}</td></tr>`).join('')+
-    `<tr><td><b>Всего розеток</b></td><td><b>${total}</b></td></tr><tr><td>Выключателей (клавиш)</td><td>${SW.length}</td></tr><tr><td>LAN / ТВ точек</td><td>${LAN.length}</td></tr><tr><td>Силовых линий</td><td>${SPEC.length}</td></tr>`;
+  document.getElementById('counts').innerHTML=`<tr><th>${T('Комната')}</th><th>${T('Розеток')}</th></tr>`+rows.map(([n,r])=>`<tr><td>${esc(P(n))}</td><td>${sum(r)}</td></tr>`).join('')+
+    `<tr><td><b>${T('Всего розеток')}</b></td><td><b>${total}</b></td></tr><tr><td>${T('Выключателей (клавиш)')}</td><td>${SW.length}</td></tr><tr><td>${T('LAN / ТВ точек')}</td><td>${LAN.length}</td></tr><tr><td>${T('Силовых линий')}</td><td>${SPEC.length}</td></tr>`;
 }
 
-buildLayers(); drawPlan(); renderAll(); renderPeople(); renderNotes();
+const SRC=['Цены со значком ✓ сверены с публикациями 2026 года: <a href="https://biznis.kurir.rs/novcanik/10133216/cena-spc-podova-da-li-se-isplati-investicija" target="_blank" rel="noopener">SPC (Kurir, 10.2026)</a>, <a href="https://www.nekretnine.rs/news/projektovanje-doma/arhitektura-namestaj-i-dizajn/unutrasnja-vrata-cene-trendovi-smart-resenja-12478/" target="_blank" rel="noopener">двери (nekretnine.rs, 09.2026)</a>, <a href="https://biznis.kurir.rs/novcanik/10110167/cena-krecenja-po-kvadratu-u-beogradu-novom-sadu-i-nisu" target="_blank" rel="noopener">покраска (Kurir, 09.2026)</a>. Плитка 30 €/м² по вашему решению. Остальное оценка по смете проектировщика и рынку: магазины (eponuda и др.) не отдают цены автоматически, проверьте при покупке.',
+ 'Cene sa ✓ proverene u člancima iz 2026: <a href="https://biznis.kurir.rs/novcanik/10133216/cena-spc-podova-da-li-se-isplati-investicija" target="_blank" rel="noopener">SPC (Kurir, 10.2026)</a>, <a href="https://www.nekretnine.rs/news/projektovanje-doma/arhitektura-namestaj-i-dizajn/unutrasnja-vrata-cene-trendovi-smart-resenja-12478/" target="_blank" rel="noopener">vrata (nekretnine.rs, 09.2026)</a>, <a href="https://biznis.kurir.rs/novcanik/10110167/cena-krecenja-po-kvadratu-u-beogradu-novom-sadu-i-nisu" target="_blank" rel="noopener">krečenje (Kurir, 09.2026)</a>. Pločice 30 €/m² po vašoj odluci. Ostalo je procena po predračunu projektanta i tržištu: prodavnice (eponuda i dr.) ne daju cene automatski, proverite pri kupovini.'];
+/* ---------- Supabase sync ---------- */
+// Заполните после создания проекта в Supabase (Project Settings → API). anon key публичный, доступ ограничен политикой RLS.
+const SUPABASE_URL='';
+const SUPABASE_ANON_KEY='';
+let sb=null, user=null, pushTimer=null, lastRemote='';
+function syncMsg(t,extra){const e=document.getElementById('sync-status'); if(e) e.textContent=T(t)+(extra?' '+extra:'')}
+function pushRemote(){
+  if(!sb||!user) return;
+  clearTimeout(pushTimer);
+  pushTimer=setTimeout(async()=>{
+    const body=JSON.stringify(S); if(body===lastRemote) return;
+    const {error}=await sb.from('remont_state').upsert({id:'main',data:S,updated_at:new Date().toISOString(),updated_by:user.email});
+    if(error){syncMsg('Ошибка сервера',error.message)} else {lastRemote=body; syncMsg('Сохранено на сервере',new Date().toLocaleTimeString())}
+  },600);
+}
+async function pullRemote(){
+  if(!sb||!user) return;
+  const {data,error}=await sb.from('remont_state').select('data').eq('id','main').maybeSingle();
+  if(error){syncMsg('Ошибка сервера',error.message); return}
+  if(data&&data.data){S=Object.assign({chk:{},custom:{},people:{},layers:{}},data.data); lastRemote=JSON.stringify(S); try{localStorage.setItem(KEY,lastRemote)}catch(e){} renderEverything()}
+  else pushRemote();
+}
+function showAuth(){
+  document.getElementById('sync-login').hidden=!!user||!sb;
+  document.getElementById('sync-out').hidden=!user;
+  if(!sb) syncMsg('Сервер не настроен: отметки хранятся только в этом браузере.');
+  else if(user) syncMsg('Вход выполнен:',user.email);
+  else syncMsg('Войдите, чтобы отметки сохранялись на сервере и были видны на всех устройствах.');
+}
+async function initSync(){
+  if(!SUPABASE_URL||!SUPABASE_ANON_KEY||!window.supabase){showAuth(); return}
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data:{session}}=await sb.auth.getSession(); user=session?session.user:null; showAuth();
+  sb.auth.onAuthStateChange((_e,sess)=>{const was=user; user=sess?sess.user:null; showAuth(); if(user&&!was) pullRemote()});
+  if(user) pullRemote();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible') pullRemote()});
+}
+document.getElementById('sync-go').onclick=async()=>{
+  const em=document.getElementById('sync-email').value.trim(); if(!em||!sb) return;
+  const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
+  syncMsg(error?'Ошибка сервера':'Ссылка для входа отправлена на почту.',error?error.message:'');
+};
+document.getElementById('sync-logout').onclick=async()=>{if(sb){await sb.auth.signOut(); user=null; showAuth()}};
+
+function renderEverything(){setTimeout(()=>{try{showAuth()}catch(e){}},0); document.getElementById('buy-src').innerHTML=P(SRC); applyStatic(); buildLayers(); drawPlan(); renderAll(); renderPeople(); renderNotes()}
+renderEverything();
+initSync();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawPlan);
-document.getElementById('theme').addEventListener('click',()=>setTimeout(drawPlan,0));
 </script>
 </body>
 </html>
