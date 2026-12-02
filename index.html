@@ -84,6 +84,15 @@ details.lay summary::after{content:" ▾"}
 details.lay[open] summary::after{content:" ▴"}
 details.lay .layers{margin-top:8px}
 .tbtn svg{display:block}
+@media (min-width:900px){
+  #plan>.card:first-child{display:grid;grid-template-columns:auto minmax(260px,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:20px;align-items:start}
+  #plan>.card:first-child>*{grid-column:2}
+  #plan>.card:first-child>.plan-wrap{grid-column:1;grid-row:1/-1;height:calc(100vh - var(--hdr,110px) - 54px);min-height:420px;overflow:hidden}
+  #plan .plan-wrap svg#planSvg,#plan .plan-wrap.zoom svg#planSvg{height:100%;width:auto;max-width:none}
+  #plan #zoom{display:none}
+  #plan details.lay summary{display:none}
+  #plan h3{margin-top:12px}
+}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}}
 @media (max-width:600px){
   h1{font-size:18px}
@@ -290,6 +299,8 @@ document.getElementById('lang').onclick=()=>{
   LANG=LANG==='sr'?'ru':'sr'; try{localStorage.setItem('remont-lang',LANG)}catch(e){}
   renderEverything();
 };
+function setHdr(){const h=document.querySelector('header'); document.documentElement.style.setProperty('--hdr',h.getBoundingClientRect().height+'px'); if(matchMedia('(min-width:900px)').matches) document.querySelector('details.lay').open=true;}
+addEventListener('resize',setHdr); setHdr();
 document.getElementById('zoom').onclick=()=>{document.getElementById('planWrap').classList.toggle('zoom'); applyStatic()};
 
 /* ---------- tabs ---------- */
