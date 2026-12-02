@@ -471,8 +471,8 @@ const SW=[
  [655,8,'У входной двери: прихожая + коридор'],
  [536,165,'Из прихожей в комнату: люстра гостиной, свет над столом'],
  [625,566,'Кухня: потолочный свет и LED-подсветка'],
- [216,343,'Лоджия, со стороны комнаты (проходной)'],
- [200,368,'Лоджия, внутри (проходной)'],
+ [198,343,'Лоджия, со стороны комнаты (проходной)'],
+ [180,368,'Лоджия, внутри (проходной)'],
  [231,668,'Спальня у двери (проходной)'],
  [20,720,'Спальня у кровати (проходной)'],
  [484,668,'Детская у двери, h=90 см (доступно ребёнку)'],
@@ -530,30 +530,30 @@ function drawPlan(){
   const W=(x,y,w,h)=>el('rect',{x,y,width:w,height:h,fill:wall},g0);
   W(-25,-25,740,25); W(-25,880,740,25); W(-25,-25,25,930); W(690,-25,25,930); // outer
   W(474,0,38,171); W(512,0,31,177); W(630,152,60,25);   // shaft + entry walls
-  W(0,557,231,16); W(316,557,374,16);                    // big room bottom wall (opening 231-316)
+  W(0,557,250,16); W(337,557,353,16);                    // big room bottom wall (opening 250-337, по чертежу 87 см)
   W(225,573,8,6); W(225,658,8,22); W(233,672,45,8);      // bedroom right wall top part (door 579-658)
   W(263,680,15,198);                                     // bedroom/bath wall
   W(278,672,29,8); W(370,672,108,8);                     // corridor bottom wall (bath door 307-370)
   W(443,680,35,198); el('rect',{x:449,y:684,width:23,height:190,fill:css('--line'),stroke:wall,'stroke-width':1},g0); // shaft
   W(472,573,6,9); W(472,660,6,20);                       // kids left wall (door 582-660)
   // loggia glazed partition
-  el('line',{x1:0,y1:351,x2:123,y2:351,stroke:muted,'stroke-width':5},g0);
-  el('line',{x1:205,y1:351,x2:209,y2:351,stroke:muted,'stroke-width':5},g0);
-  el('line',{x1:209,y1:351,x2:209,y2:557,stroke:muted,'stroke-width':5},g0);
+  el('line',{x1:0,y1:351,x2:105,y2:351,stroke:muted,'stroke-width':5},g0);
+  el('line',{x1:185,y1:351,x2:190,y2:351,stroke:muted,'stroke-width':5},g0);
+  el('line',{x1:190,y1:351,x2:190,y2:557,stroke:muted,'stroke-width':5},g0);
   // windows
   const Win=(x1,y1,x2,y2)=>el('line',{x1,y1,x2,y2,stroke:css('--water'),'stroke-width':6,'stroke-opacity':.55},g0);
   Win(-12,60,-12,342); Win(-12,360,-12,550); Win(73,892,162,892); Win(545,892,635,892);
   // doors (arcs)
   const Door=(d)=>el('path',{d,fill:'none',stroke:muted,'stroke-width':1.5,'stroke-dasharray':'4 3'},g0);
   Door('M565 0 A75 75 0 0 1 640 75 L640 0'); // entry
-  Door('M123 351 A80 80 0 0 1 203 431');      // loggia
+  Door('M105 351 A80 80 0 0 1 185 431');      // loggia
   Door('M229 579 A79 79 0 0 0 150 658 L229 658'); // bedroom
   Door('M478 582 A78 78 0 0 1 556 660 L478 660'); // kids
   Door('M307 680 A63 63 0 0 0 370 743 L370 680'); // bath
   // room labels
   const L=(x,y,t,s)=>{const e=el('text',{x,y,'font-size':s||16,fill:muted,'text-anchor':'middle','font-weight':600},g0); e.textContent=t};
   L(240,120,'Гостиная'); L(330,460,'Столовая'); L(600,250,'Кухня'); L(615,40,'Прихожая',13);
-  L(130,470,'Лоджия',13); L(120,860,'Спальня 7,1 м²'); L(584,860,'Детская 5,8 м²');
+  L(120,470,'Лоджия',13); L(120,860,'Спальня 7,1 м²'); L(584,860,'Детская 5,8 м²');
   L(350,625,'Коридор',12); L(326,770,'Ванная 3,2 м²',12); L(493,90,'шахта',11); L(460,860,'стояк',10);
 
   const layer=id=>{const g=el('g',{id:'L-'+id},svg); g.style.display=(S.layers[id]===undefined?LAYERS.find(l=>l[0]===id)[2]:S.layers[id])?'':'none'; return g};
@@ -580,8 +580,8 @@ function drawPlan(){
   // living
   F(50,230,220,90,'Диван'); F(110,150,100,50,'журн. стол'); F(160,0,180,40,'ТВ-тумба');
   // loggia desk + radiator
-  F(0,370,60,170,'стол'); F(125,536,70,14,'',{fill:'none','stroke-dasharray':'3 2'});
-  el('text',{x:160,y:530,'font-size':9,fill:fi,'text-anchor':'middle'},gf).textContent='радиатор (перенос летом)';
+  F(0,370,60,170,'стол'); F(105,536,70,14,'',{fill:'none','stroke-dasharray':'3 2'});
+  el('text',{x:140,y:530,'font-size':9,fill:fi,'text-anchor':'middle'},gf).textContent='радиатор (перенос летом)';
   // bedroom
   F(14,640,200,160,'Кровать 160×200'); F(14,620,40,20,''); F(14,800,40,20,''); F(213,800,50,78,'комод');
   // kids
