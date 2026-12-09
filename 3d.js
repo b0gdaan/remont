@@ -65,7 +65,7 @@ function makeViewer(opts){
 function buildKitchen(){
   const v=makeViewer({fov:38,light:[420,520,360],tgt:[160,125,120],view:[0.95,1.1,700],lim:{th:[-0.2,1.75],ph:[0.2,1.5],rad:[300,1100]},labelH:11});
   const B=(...a)=>v.B(...a), Bp=v.Bp;
-  let VAR='A', K={};
+  let VAR='B', K={};
   function bodyA(s){
   const hinged=[];
 // Дверца на стене с мойкой: фронт в плоскости z..z+2, петли слева (L) или справа (R), ручка у свободного края
@@ -87,7 +87,7 @@ for(let c=0;c<4;c++)for(let r=0;r<2;r++){cx.fillStyle=gr[(c*2+r+c)%gr.length];cx
 cx.globalAlpha=0.18;cx.fillStyle=(r+c)%2?'#c9d6cf':'#4d5c56';cx.fillRect(c*32+6,r*128+10+c*9,8,40+r*20);cx.globalAlpha=1;}
 const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
 function tile(w,h,pos,rotY){const t=tex.clone();t.needsUpdate=true;t.repeat.set(w/30.2,h/60.2);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:t}));m.position.set(pos[0],pos[1],pos[2]);m.rotation.y=rotY;s.add(m);}
-tile(280,61,[140,91.8+30.5,0.2],0);tile(261.5,61,[0.2,91.8+30.5,130.75],Math.PI/2);
+tile(322,61,[161,91.8+30.5,0.2],0);tile(199.5,61,[0.2,91.8+30.5,99.75],Math.PI/2);
 // Пол кухни Star Black 45x45 (матовый гранит, чёрная звезда на светлом фоне)
 const fcv=document.createElement('canvas');fcv.width=256;fcv.height=256;const fx=fcv.getContext('2d');
 fx.fillStyle='#ebe5d8';fx.fillRect(0,0,256,256);fx.fillStyle='#3a3836';
@@ -105,42 +105,42 @@ function frontsB(z0,z1,t){const a=z0+0.4,b=z1-0.4,zc=(z0+z1)/2;
 if(t==='oven'){B(60,62,8.4,27.6,a,b,OAK);B(62,63.4,22,23.2,zc-7,zc+7,DARK);B(59,62,28.2,87.6,a,b,0x1c1c1c);B(62,62.3,36,72,a+5,b-5,0x0c0c0c,false);B(62,64.2,80,81.6,a+6,b-6,STEEL);B(62,62.3,83.5,86,a+5,a+18,0x333333,false);}
 else if(t==='pull'){B(60,62,8.4,87.6,a,b,OAK);B(62,63.4,82,83.2,zc-5,zc+5,DARK);}
 else{[[8.4,47.6],[48.2,67.6],[68.2,87.6]].forEach(([y0,y1])=>{B(60,62,y0,y1,a,b,OAK);B(62,63.4,y1-5,y1-3.8,zc-7,zc+7,DARK);});}}
-[[0,128,'door'],[128,140,'fill'],[200,280,'sink']].forEach(([x0,x1,t])=>{
+[[0,128,'door'],[128,140,'fill'],[140,180,'drw'],[180,260,'sink']].forEach(([x0,x1,t])=>{
 B(x0+0.2,x1-0.2,8,88,0,60,CARC);B(x0,x1,0,8,2,56,PL,false);
 if(x0===0){B(62.4,67.6,8.4,87.6,60,62,OAK);doorA(68,127.6,8.4,87.6,60,'R',false);}else frontsA(x0,x1,t);});
-B(140.5,199.5,6,87.5,2,57,0x8e9399);B(142,198,10,84,57,59.6,0xa9adb2,false);B(140,200,0,8,2,56,PL,false);
-// Высокий шкаф с холодильником у прохода: панели 1,8 + шкаф 60 (280–344)
+B(260.5,319.5,6,87.5,2,57,0x8e9399);B(262,318,10,84,57,59.6,0xa9adb2,false);B(260,320,0,8,2,56,PL,false);
+B(320,322,0,88,0,62,OAK);
 const lc=document.createElement('canvas');lc.width=128;lc.height=128;const lx=lc.getContext('2d');
 lx.fillStyle='#fff7ec';lx.beginPath();lx.arc(64,64,56,0,Math.PI*2);lx.fill();lx.strokeStyle='#5a3d22';lx.lineWidth=6;lx.stroke();
 lx.fillStyle='#5a3d22';lx.font='500 80px sans-serif';lx.textAlign='center';lx.textBaseline='middle';
 const ltex=new THREE.CanvasTexture(lc);
-const dw=new THREE.Group();dw.position.set(170,8.4,62);s.add(dw);
+const dw=new THREE.Group();dw.position.set(290,8.4,62);s.add(dw);
 Bp(dw,-29.6,29.6,0,79.2,-2,0,OAK);Bp(dw,-8,8,73.6,74.8,0,1.4,DARK);
 const lp=new THREE.Mesh(new THREE.PlaneGeometry(18,18),new THREE.MeshBasicMaterial({map:ltex,transparent:true}));lp.position.set(0,42,0.15);dw.add(lp);
 B(60,62,8,88,62,69.5,OAK);
-[[69.5,99.5,'pull'],[99.5,159.5,'oven'],[159.5,199.5,'drw'],[199.5,259.5,'drw']].forEach(([z0,z1,t])=>{B(0,60,8,88,z0+0.2,z1-0.2,CARC);B(2,56,0,8,z0,z1,PL,false);frontsB(z0,z1,t);});
+[[69.5,99.5,'pull'],[99.5,159.5,'oven'],[159.5,199.5,'drw']].forEach(([z0,z1,t])=>{B(0,60,8,88,z0+0.2,z1-0.2,CARC);B(2,56,0,8,z0,z1,PL,false);frontsB(z0,z1,t);});
 B(2,56,0,8,62,69.5,PL,false);
-B(0,200,88,91.8,0,63.5,CUT);B(200,281.8,88,91.8,0,63.5,TOP);B(0,63.5,88,91.8,63.5,99.5,CUT);B(0,63.5,88,91.8,99.5,261.5,TOP);
-B(208,272,91.8,92.2,8,50,0x3a3a3a);
-const fc=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.8,30,16),new THREE.MeshLambertMaterial({color:STEEL}));fc.position.set(240,107,6);s.add(fc);B(238.6,241.4,119,122,6,24,STEEL);
+B(0,180,88,91.8,0,63.5,CUT);B(180,323,88,91.8,0,63.5,TOP);B(0,63.5,88,91.8,63.5,99.5,CUT);B(0,63.5,88,91.8,99.5,199.5,TOP);
+B(188,252,91.8,92.2,8,50,0x3a3a3a);
+const fc=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.8,30,16),new THREE.MeshLambertMaterial({color:STEEL}));fc.position.set(220,107,6);s.add(fc);B(218.6,221.4,119,122,6,24,STEEL);
 B(4,56,91.8,92.4,103.5,155.5,0x151515);
 [[18,115.5],[42,115.5],[18,143.5],[42,143.5]].forEach(([x,z])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(8,8,0.4,28),new THREE.MeshLambertMaterial({color:0x4a4a4a}));c.position.set(x,92.6,z);s.add(c);});
-B(0,62,0,88,259.5,261.5,OAK);B(0,39,UB,UT,259.5,261.5,OAK);
-B(280,281.8,0,UT,0,62,OAK);B(342.2,344,0,UT,0,62,OAK);B(281.8,342.2,8,9.8,0,60,CARC);B(281.8,342.2,226.2,228,0,60,CARC);B(281.8,342.2,8,228,0,1.8,CARC);
-B(283,341,10,226,1.8,58,WHITE,false);[60,110,160].forEach(y=>B(284,340,y,y+0.6,3,57,0xdfe6ea,false));B(284,340,88,89.5,2,58,0xe8e8e8,false);
-B(281.8,342.2,0,8,2,56,PL,false);B(281.8,342.2,228,UT,0,62,OAK);
-const door=new THREE.Group();door.position.set(341.8,0,61);s.add(door);
-Bp(door,-59.6,-0.4,8.4,87.6,-1,1,OAK);Bp(door,-59.6,-0.4,88.2,227.6,-1,1,OAK);
-Bp(door,-56.5,-55.1,60,84,1,2.4,DARK);Bp(door,-56.5,-55.1,92,130,1,2.4,DARK);
-// Верхние шкафы, стена с мойкой: угол 68 | 60 | добор 12 | 60 над ПММ | 80 над мойкой (2 дверцы) | холодильник
-[[0,68],[68,128],[140,200],[200,280]].forEach(([x0,x1])=>B(x0+0.2,x1-0.2,UB,UT,0,37,CARC));
-B(128,140,UB,UT,35,39,OAK);B(38,67.6,UB+0.4,UT-0.4,37,39,OAK);
-doorA(68.4,127.6,UB+0.4,UT-0.4,37,'R',true);doorA(140.4,199.6,UB+0.4,UT-0.4,37,'L',true);
-doorA(200.4,239.7,UB+0.4,UT-0.4,37,'L',true);doorA(240.3,279.6,UB+0.4,UT-0.4,37,'R',true);
-// Верхние шкафы, стена с плитой: угол | 30 + добор 1,5 | вытяжка 60 | 40 | 60 | панель
+B(0,1.8,8,228,199.7,259.3,CARC);B(0,60,8,9.8,199.7,259.3,CARC);B(0,60,226.2,228,199.7,259.3,CARC);
+B(1.8,58,10,226,201.3,257.7,WHITE,false);
+[60,110,160].forEach(y=>B(10,57,y,y+0.6,202,257,0xdfe6ea,false));B(10,57,88,89.5,201.5,257.5,0xe8e8e8,false);
+B(2,56,0,8,199.5,259.5,PL,false);B(0,62,0,UT,259.5,261.5,OAK);B(0,62,228,UT,199.5,259.5,OAK);
+const door=new THREE.Group();door.position.set(61,0,259.1);s.add(door);
+Bp(door,-1,1,8.4,87.6,-59.2,-0.4,OAK);Bp(door,-1,1,88.2,227.6,-59.2,-0.4,OAK);
+Bp(door,1,2.4,60,84,-56.5,-55.1,DARK);Bp(door,1,2.4,92,130,-56.5,-55.1,DARK);
+// Верхние шкафы, стена с мойкой: угол 68 | 60 | добор 12 | 40 | 80 (2 дверцы) | 60 | панель 2
+[[0,68],[68,128],[140,180],[180,260],[260,320]].forEach(([x0,x1])=>B(x0+0.2,x1-0.2,UB,UT,0,37,CARC));
+B(128,140,UB,UT,35,39,OAK);B(320,322,UB,UT,0,39,OAK);B(38,67.6,UB+0.4,UT-0.4,37,39,OAK);
+doorA(68.4,127.6,UB+0.4,UT-0.4,37,'R',true);doorA(140.4,179.6,UB+0.4,UT-0.4,37,'L',true);
+doorA(180.4,219.7,UB+0.4,UT-0.4,37,'L',true);doorA(220.3,259.6,UB+0.4,UT-0.4,37,'R',true);doorA(260.4,319.6,UB+0.4,UT-0.4,37,'R',true);
+// Верхние шкафы, стена с плитой: угол | 30 + добор 1,5 | вытяжка 60 | 40
 B(0,37,UB,UT,37,68,CARC);B(37,39,UB+0.4,UT-0.4,38,67.6,OAK);
-B(0,37,UB,UT,68.2,97.8,CARC);B(37,39,UB,UT,98,99.5,OAK);B(0,37,UB,UT,159.7,199.3,CARC);B(0,37,UB,UT,199.7,259.3,CARC);
-doorB(68.4,97.6,UB+0.4,UT-0.4,37,'z1',true);doorB(159.9,199.1,UB+0.4,UT-0.4,37,'z1',true);doorB(199.9,259.1,UB+0.4,UT-0.4,37,'z1',true);
+B(0,37,UB,UT,68.2,97.8,CARC);B(37,39,UB,UT,98,99.5,OAK);B(0,37,UB,UT,159.7,199.3,CARC);
+doorB(68.4,97.6,UB+0.4,UT-0.4,37,'z1',true);doorB(159.9,199.1,UB+0.4,UT-0.4,37,'z1',true);
 // Верхний шкаф 60x37x80 над плитой со встроенной вытяжкой (UNDERVERK 60 + угольный фильтр)
 const HZ0=99.5,HZ1=159.5,HZ=(HZ0+HZ1)/2;
 B(0,1,UB,UT,HZ0+0.2,HZ1-0.2,CARC);B(1,37,UT-1.8,UT,HZ0+0.2,HZ1-0.2,CARC);
@@ -191,8 +191,8 @@ Bp(hd,-1,1,UB+0.4,UT-0.4,-59.2,0,OAK);Bp(hd,1,2.4,UB+5,UB+17,-55.2,-53.8,DARK);
   }
   build();
   const FIN=[
-    [['Фасады: белые (оба варианта). Столешница пока дуб KARLBY','Fronte: bele (obe varijante). Radna ploča za sada hrast KARLBY'],''],
-    [['Фартук: плитка Life Verde 30 × 60 вертикально, глянец, 2 190 RSD/м²; на 61 см ровно 1 ряд, 22 плитки = 3 коробки по 1,44 м²','Zaštita zida: pločice Life Verde 30 × 60 vertikalno, sjaj, 2.190 RSD/m²; za 61 cm tačno 1 red, 22 pločice = 3 kutije po 1,44 m²'],'~9 500 RSD'],
+    [['Фасады белые. Столешница пока дуб KARLBY','Fronte bele. Radna ploča za sada hrast KARLBY'],''],
+    [['Фартук: плитка Life Verde 30 × 60 вертикально, глянец, 2 190 RSD/м²; на 61 см ровно 1 ряд, 21 плитка = 3 коробки по 1,44 м²','Zaštita zida: pločice Life Verde 30 × 60 vertikalno, sjaj, 2.190 RSD/m²; za 61 cm tačno 1 red, 21 pločica = 3 kutije po 1,44 m²'],'~9 500 RSD'],
     [['Пол кухни: керамогранит Star Black 45 × 45, мат, 2 130 RSD/м²; кладётся до установки кухни под всю зону; площадь ещё не измерена (около 7 коробок по 1,62 м²)','Pod kuhinje: granitna keramika Star Black 45 × 45, mat, 2.130 RSD/m²; postavlja se pre montaže kuhinje ispod cele zone; površina još nije izmerena (oko 7 kutija po 1,62 m²)'],'~24 000 RSD'],
     [['На границе плитки и кварцвинила нужен порог-профиль: плитка с клеем толще на 5–8 мм','Na prelazu pločica i SPC vinila treba prelazna lajsna: pločice sa lepkom su deblje 5–8 mm'],''],
   ];
@@ -200,8 +200,8 @@ Bp(hd,-1,1,UB+0.4,UT-0.4,-59.2,0,OAK);Bp(hd,1,2.4,UB+5,UB+17,-55.2,-53.8,DARK);
     title:['Кухня — 3D','Kuhinja — 3D'],
     sub:()=>VAR==='A'?tr(['Угловая кухня IKEA METOD по порядку работы холодильник → мойка → нарезка → плита. Холодильник в высоком шкафу в конце стены с мойкой, у прохода в коридор. Вытяжка UNDERVERK встроена в верхний шкаф над плитой (угольный фильтр, без гофры). Фасады белые, фартук Life Verde, пол Star Black. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см: перед заказом нужен обмер, первой проверить стену с мойкой (раскладка занимает 344 см).',
          'Ugaona IKEA METOD kuhinja po redosledu rada frižider → sudopera → seckanje → ploča. Frižider je u visokom elementu na kraju zida sa sudoperom, kod prolaza ka hodniku. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče (ugljeni filter, bez creva). Fronte bele, zaštita zida Life Verde, pod Star Black. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm: pre porudžbine treba izmeriti, prvo zid sa sudoperom (raspored zauzima 344 cm).'])
-      :tr(['Вариант Б: мойка → нарезка → плита, холодильник справа в конце, в высоком шкафу на стене с плитой у прихожей. Мойка остаётся на нынешнем месте у воды. Вытяжка UNDERVERK встроена в верхний шкаф над плитой. Фасады белые, фартук Life Verde, пол Star Black. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см, перед заказом нужен обмер.',
-         'Varijanta B: sudopera → seckanje → ploča, frižider desno na kraju, u visokom elementu na zidu sa šporetom kod predsoblja. Sudopera ostaje na sadašnjem mestu kod vode. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče. Fronte bele, zaštita zida Life Verde, pod Star Black. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm, pre porudžbine treba izmeriti.']),
+      :tr(['Угловая кухня IKEA METOD: мойка → нарезка → плита → холодильник. Холодильник в высоком шкафу в конце стены с плитой, у прихожей. Мойка остаётся на нынешнем месте у воды. Вытяжка UNDERVERK встроена в верхний шкаф над плитой. Фасады белые, фартук Life Verde, пол Star Black. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см, перед заказом нужен обмер.',
+         'Ugaona IKEA METOD kuhinja: sudopera → seckanje → ploča → frižider. Frižider je u visokom elementu na kraju zida sa šporetom, kod predsoblja. Sudopera ostaje na sadašnjem mestu kod vode. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče. Fronte bele, zaštita zida Life Verde, pod Star Black. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm, pre porudžbine treba izmeriti.']),
     views:[[['Сбоку','Sa strane'],[0.12,1.3,660]],[['Угол','Ugao'],[0.95,1.1,700]],[['Спереди','Spreda'],[1.48,1.38,660]],[['Сверху','Odozgo'],[0.75,0.28,760]]],
     toggles:[
       [['Открыть шкаф с вытяжкой','Otvori element sa aspiratorom'],['Закрыть шкаф с вытяжкой','Zatvori element sa aspiratorom'],()=>st.hood,x=>{st.hood=x;apply()}],
