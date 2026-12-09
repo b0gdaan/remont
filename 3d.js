@@ -80,14 +80,13 @@ else{g.position.set(x,0,z1);Bp(g,0,2,y0,y1,-w,0,OAK);Bp(g,2,3.4,hy[0],hy[1],-w+4
 const WALL=0xe9e6e0,FLOOR=0xcbc3b4,OAK=0xf3efe4,CARC=0xe9e7e2,TOP=0x4b3123,CUT=0x6a4632,DARK=0xc9a04a,STEEL=0xb8bcc1,PL=0x6d5a48,WHITE=0xfafafa,DUCT=0xc4c8cc;
 const UB=152.8,UT=252.8; // верхние шкафы 100 см, до потолка (258)
 B(-4,360,0,262,-4,0,WALL,false);B(-4,0,0,262,0,290,WALL,false);B(-4,360,-2,0,-4,290,FLOOR,false);
-// Плитка фартука Life Verde 30x60, положена вертикально: одна плитка = 30 (ш) x 60 (в) см, на фартук 61 см ровно 1 ряд
-const cv=document.createElement('canvas');cv.width=128;cv.height=256;const cx=cv.getContext('2d');
-cx.fillStyle='#55625c';cx.fillRect(0,0,128,256);
-const gr=['#7f948b','#8fa39a','#6f857d','#9bb0a5','#7a8f88','#88a097','#6c8079','#93a89e'];
-for(let c=0;c<4;c++)for(let r=0;r<2;r++){cx.fillStyle=gr[(c*2+r+c)%gr.length];cx.fillRect(c*32+2,r*128+2,28,124);
-cx.globalAlpha=0.18;cx.fillStyle=(r+c)%2?'#c9d6cf':'#4d5c56';cx.fillRect(c*32+6,r*128+10+c*9,8,40+r*20);cx.globalAlpha=1;}
+// Плитка фартука Fabresa Biselado Duck Egg 10x20 (глянец, фаска), кирпичиком со смещением; 6 рядов = 61 см
+const cv=document.createElement('canvas');cv.width=256;cv.height=128;const cx=cv.getContext('2d');
+cx.fillStyle='#e4e6e2';cx.fillRect(0,0,256,128);
+function bt(x,y){const g=cx.createLinearGradient(0,y,0,y+60);g.addColorStop(0,'#d6e8e3');g.addColorStop(0.12,'#b4d1ca');g.addColorStop(0.88,'#a9c9c1');g.addColorStop(1,'#93b5ad');cx.fillStyle=g;cx.fillRect(x+2,y+2,124,60);}
+[0,128].forEach(x=>bt(x,0));[-64,64,192].forEach(x=>bt(x,64));
 const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
-function tile(w,h,pos,rotY){const t=tex.clone();t.needsUpdate=true;t.repeat.set(w/30.2,h/60.2);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:t}));m.position.set(pos[0],pos[1],pos[2]);m.rotation.y=rotY;s.add(m);}
+function tile(w,h,pos,rotY){const t=tex.clone();t.needsUpdate=true;t.repeat.set(w/40.4,h/20.4);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:t}));m.position.set(pos[0],pos[1],pos[2]);m.rotation.y=rotY;s.add(m);}
 tile(322,61,[161,91.8+30.5,0.2],0);tile(199.5,61,[0.2,91.8+30.5,99.75],Math.PI/2);
 // Пол кухни Star Black 45x45 (матовый гранит, чёрная звезда на светлом фоне)
 const fcv=document.createElement('canvas');fcv.width=256;fcv.height=256;const fx=fcv.getContext('2d');
@@ -201,7 +200,7 @@ const e=new THREE.LineSegments(new THREE.EdgesGeometry(pg),lm);e.position.copy(m
   build();
   const FIN=[
     [['Фасады белые филёнчатые BODBYN, ручки цвета латуни, столешница тёмный орех PINNARP (шпон). Ламинат под тёмное дерево дешевле на ~80 тыс. RSD','Fronte bele sa ramom BODBYN, ručke boje mesinga, radna ploča tamni orah PINNARP (furnir). Laminat u boji tamnog drveta je jeftiniji za ~80.000 RSD'],''],
-    [['Фартук: плитка Life Verde 30 × 60 вертикально, глянец, 2 190 RSD/м²; на 61 см ровно 1 ряд, 21 плитка = 3 коробки по 1,44 м²','Zaštita zida: pločice Life Verde 30 × 60 vertikalno, sjaj, 2.190 RSD/m²; za 61 cm tačno 1 red, 21 pločica = 3 kutije po 1,44 m²'],'~9 500 RSD'],
+    [['Фартук: плитка Fabresa Biselado Duck Egg 10 × 20, глянец с фаской, светлый серо-зелёный, кирпичиком со смещением; 61 см = 6 рядов, 4 коробки по 1 м², 2 434 RSD/м²','Zaštita zida: pločice Fabresa Biselado Duck Egg 10 × 20, sjaj sa fazom, svetla sivo-zelena, slog cigle sa pomakom; 61 cm = 6 redova, 4 kutije po 1 m², 2.434 RSD/m²'],'~9 700 RSD'],
     [['Пол кухни: керамогранит Star Black 45 × 45, мат, 2 130 RSD/м²; кладётся до установки кухни под всю зону; площадь ещё не измерена (около 7 коробок по 1,62 м²)','Pod kuhinje: granitna keramika Star Black 45 × 45, mat, 2.130 RSD/m²; postavlja se pre montaže kuhinje ispod cele zone; površina još nije izmerena (oko 7 kutija po 1,62 m²)'],'~24 000 RSD'],
     [['На границе плитки и кварцвинила нужен порог-профиль: плитка с клеем толще на 5–8 мм','Na prelazu pločica i SPC vinila treba prelazna lajsna: pločice sa lepkom su deblje 5–8 mm'],''],
   ];
@@ -262,10 +261,10 @@ const e=new THREE.LineSegments(new THREE.EdgesGeometry(pg),lm);e.position.copy(m
   ];
   return {v,ikea:IKEA,
     title:['Кухня — 3D','Kuhinja — 3D'],
-    sub:()=>VAR==='A'?tr(['Угловая кухня IKEA METOD по порядку работы холодильник → мойка → нарезка → плита. Холодильник в высоком шкафу в конце стены с мойкой, у прохода в коридор. Вытяжка UNDERVERK встроена в верхний шкаф над плитой (угольный фильтр, без гофры). Фасады белые, фартук Life Verde, пол Star Black. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см: перед заказом нужен обмер, первой проверить стену с мойкой (раскладка занимает 344 см).',
-         'Ugaona IKEA METOD kuhinja po redosledu rada frižider → sudopera → seckanje → ploča. Frižider je u visokom elementu na kraju zida sa sudoperom, kod prolaza ka hodniku. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče (ugljeni filter, bez creva). Fronte bele, zaštita zida Life Verde, pod Star Black. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm: pre porudžbine treba izmeriti, prvo zid sa sudoperom (raspored zauzima 344 cm).'])
-      :tr(['Угловая кухня IKEA METOD: мойка → нарезка → плита → холодильник. Холодильник в высоком шкафу в конце стены с плитой, у прихожей. Мойка остаётся на нынешнем месте у воды. Вытяжка UNDERVERK встроена в верхний шкаф над плитой. Дизайн по фото: белые филёнчатые фасады BODBYN, ручки цвета латуни, столешница тёмный орех PINNARP, верхние шкафы 100 см до потолка. Фартук Life Verde, пол Star Black. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см, перед заказом нужен обмер.',
-         'Ugaona IKEA METOD kuhinja: sudopera → seckanje → ploča → frižider. Frižider je u visokom elementu na kraju zida sa šporetom, kod predsoblja. Sudopera ostaje na sadašnjem mestu kod vode. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče. Dizajn po fotografiji: bele fronte sa ramom BODBYN, ručke boje mesinga, radna ploča tamni orah PINNARP, gornji elementi 100 cm do plafona. Zaštita zida Life Verde, pod Star Black. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm, pre porudžbine treba izmeriti.']),
+    sub:()=>VAR==='A'?tr(['Угловая кухня IKEA METOD по порядку работы холодильник → мойка → нарезка → плита. Холодильник в высоком шкафу в конце стены с мойкой, у прохода в коридор. Вытяжка UNDERVERK встроена в верхний шкаф над плитой (угольный фильтр, без гофры). Фасады белые, фартук Biselado Duck Egg 10 × 20, пол Star Black. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см: перед заказом нужен обмер, первой проверить стену с мойкой (раскладка занимает 344 см).',
+         'Ugaona IKEA METOD kuhinja po redosledu rada frižider → sudopera → seckanje → ploča. Frižider je u visokom elementu na kraju zida sa sudoperom, kod prolaza ka hodniku. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče (ugljeni filter, bez creva). Fronte bele, zaštita zida Biselado Duck Egg 10 × 20, pod Star Black. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm: pre porudžbine treba izmeriti, prvo zid sa sudoperom (raspored zauzima 344 cm).'])
+      :tr(['Угловая кухня IKEA METOD: мойка → нарезка → плита → холодильник. Холодильник в высоком шкафу в конце стены с плитой, у прихожей. Мойка остаётся на нынешнем месте у воды. Вытяжка UNDERVERK встроена в верхний шкаф над плитой. Дизайн по фото: белые филёнчатые фасады BODBYN, ручки цвета латуни, столешница тёмный орех PINNARP, верхние шкафы 100 см до потолка. Фартук Biselado Duck Egg 10 × 20, пол Star Black. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см, перед заказом нужен обмер.',
+         'Ugaona IKEA METOD kuhinja: sudopera → seckanje → ploča → frižider. Frižider je u visokom elementu na kraju zida sa šporetom, kod predsoblja. Sudopera ostaje na sadašnjem mestu kod vode. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče. Dizajn po fotografiji: bele fronte sa ramom BODBYN, ručke boje mesinga, radna ploča tamni orah PINNARP, gornji elementi 100 cm do plafona. Zaštita zida Biselado Duck Egg 10 × 20, pod Star Black. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm, pre porudžbine treba izmeriti.']),
     views:[[['Сбоку','Sa strane'],[0.12,1.3,660]],[['Угол','Ugao'],[0.95,1.1,700]],[['Спереди','Spreda'],[1.48,1.38,660]],[['Сверху','Odozgo'],[0.75,0.28,760]]],
     toggles:[
       [['Открыть шкаф с вытяжкой','Otvori element sa aspiratorom'],['Закрыть шкаф с вытяжкой','Zatvori element sa aspiratorom'],()=>st.hood,x=>{st.hood=x;apply()}],
@@ -273,7 +272,7 @@ const e=new THREE.LineSegments(new THREE.EdgesGeometry(pg),lm);e.position.copy(m
       [['Открыть холодильник','Otvori frižider'],['Закрыть холодильник','Zatvori frižider'],()=>st.fridge,x=>{st.fridge=x;apply()}],
       [['Открыть все дверцы','Otvori sva vrata'],['Закрыть все дверцы','Zatvori sva vrata'],()=>st.all,x=>{st.all=st.hood=st.fridge=st.dw=x;apply()}],
     ],
-    legend:[['#f3efe4',['Фасады белые филёнчатые BODBYN','Bele fronte sa ramom BODBYN']],['#c9a04a',['Ручки цвета латуни','Ručke boje mesinga']],['#4b3123',['Столешница тёмный орех PINNARP','Radna ploča tamni orah PINNARP']],['#6a4632',['Зона нарезки','Zona za seckanje']],['#7f948b',['Фартук Life Verde 30 × 60 вертикально','Zaštita zida Life Verde 30 × 60 vertikalno']],['#3a3836',['Пол Star Black 45 × 45','Pod Star Black 45 × 45']],['#b8bcc1',['Встроенная вытяжка (снизу видна только панель)','Ugrađeni aspirator (odozdo se vidi samo panel)']],['#1c1c1c',['Духовка','Rerna']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#f3efe4',['Фасады белые филёнчатые BODBYN','Bele fronte sa ramom BODBYN']],['#c9a04a',['Ручки цвета латуни','Ručke boje mesinga']],['#4b3123',['Столешница тёмный орех PINNARP','Radna ploča tamni orah PINNARP']],['#6a4632',['Зона нарезки','Zona za seckanje']],['#b4d1ca',['Фартук Biselado Duck Egg 10 × 20','Zaštita zida Biselado Duck Egg 10 × 20']],['#3a3836',['Пол Star Black 45 × 45','Pod Star Black 45 × 45']],['#b8bcc1',['Встроенная вытяжка (снизу видна только панель)','Ugrađeni aspirator (odozdo se vidi samo panel)']],['#1c1c1c',['Духовка','Rerna']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     rows:()=>(VAR==='A'?[
       [['Стена с мойкой, низ (от угла к проходу): угловой 128 (дверца 60) · добор 12 · посудомойка 60 · мойка 80 (центр ~240 от угла) · панель 1,8 · пенал с холодильником 60 · панель 1,8','Zid sa sudoperom, dole (od ugla ka prolazu): ugaoni 128 (vrata 60) · dopuna 12 · mašina za sudove 60 · sudopera 80 (centar ~240 od ugla) · panel 1,8 · visoki element sa frižiderom 60 · panel 1,8'],'344'],
       [['Стена с плитой, низ (от угла к прихожей): угол 62 · добор 7,5 · выдвижной 30 · плита с духовкой 60 · ящики 40 · ящики 60 · панель 2 (стена 266)','Zid sa šporetom, dole (od ugla ka predsoblju): ugao 62 · dopuna 7,5 · izvlačni 30 · ploča sa rernom 60 · fioke 40 · fioke 60 · panel 2 (zid 266)'],'261,5'],
@@ -308,9 +307,13 @@ function buildBath(){
   function build(){
     v.clear(); s=v.root;
   const cx=W-CAB,mid=W-CAB/2,sb=sinkBox();
-  B(0,W,-2,0,0,L,FLOOR);
-  B(-8,0,0,H,0,L,WALL,{op:0.25});B(W,W+8,0,H,0,L,TILE,{op:0.25});B(-8,W+8,0,H,L,L+8,TILE,{op:0.25});
-  B(-8,27,0,H,-8,0,WALL,{op:0.25});B(98,W+8,0,H,-8,0,WALL,{op:0.25});B(27,98,205,H,-8,0,WALL,{op:0.25});
+  // плитка: пол Kenarwood Oak 60x120, стены Ikon Paper 60x120, в душе акцент Ikon Aural Sage 60x120
+  const OAKT=0xb68b5c,PAPER=0xece6da,SAGE=0x9fb29a,SEAM=0x8a6a48;
+  B(0,W,-2,0,0,L,OAKT);
+  for(let z=60;z<L;z+=60)B(0,W,0,0.15,z-0.3,z+0.3,SEAM,{edge:false});B(119.7,120.3,0,0.15,0,L,SEAM,{edge:false});
+  B(-8,0,0,H,0,L,PAPER,{op:0.45});B(W,W+8,0,H,0,L,PAPER,{op:0.45});B(-8,W+8,0,H,L,L+8,PAPER,{op:0.45});
+  B(-8,27,0,H,-8,0,PAPER,{op:0.45});B(98,W+8,0,H,-8,0,PAPER,{op:0.45});B(27,98,205,H,-8,0,PAPER,{op:0.45});
+  B(cx,W,0,H,L-0.6,L,SAGE,{op:0.85});B(W-0.6,W,0,H,122,L,SAGE,{op:0.85});
   door=new THREE.Group();door.position.set(28,0,0);s.add(door);
   Bp(door,0,66,0,203,-4,-0.5,0xffffff);Bp(door,56,62,95,100,-0.5,2,DARK);door.rotation.y=doorOpen?-Math.PI/2:0;
   // шкафчик с вентилями справа от унитаза (в углу у двери), дверца-ревизия
@@ -428,8 +431,8 @@ function ikeaHTML(G){
   const T=x=>Array.isArray(x)?tr(x):x;
   const mk=x=>x==='✓п'?'✓'+(sr?'p':'п'):x;
   let all=0,app=0,h='<h3>'+tr(['Элементы IKEA с ценами','IKEA elementi sa cenama'])+'</h3>'+
-   '<p class="small muted">'+tr(['Цены с ikea.rs, декабрь 2026, в RSD. Плитка Life Verde и пол Star Black не из IKEA и в сумму не входят. ✓ — цена прочитана на ikea.rs; ✓п — цена из плана кухни 08.12; ≈ — оценка (размера или цены на сайте нет, BODBYN считали как VEDDINGE × 1,3). Позиции с ≈ уточнить в планировщике IKEA.',
-     'Cene sa ikea.rs, decembar 2026, u RSD. Pločice Life Verde i pod Star Black nisu iz IKEA i nisu u zbiru. ✓ — cena pročitana na ikea.rs; ✓p — cena iz plana kuhinje 08.12; ≈ — procena (dimenzija ili cena nije na sajtu, BODBYN je računat kao VEDDINGE × 1,3). Stavke sa ≈ proveriti u IKEA planeru.'])+'</p>';
+   '<p class="small muted">'+tr(['Цены с ikea.rs, декабрь 2026, в RSD. Плитка фартука Biselado и пол Star Black не из IKEA и в сумму не входят. ✓ — цена прочитана на ikea.rs; ✓п — цена из плана кухни 08.12; ≈ — оценка (размера или цены на сайте нет, BODBYN считали как VEDDINGE × 1,3). Позиции с ≈ уточнить в планировщике IKEA.',
+     'Cene sa ikea.rs, decembar 2026, u RSD. Pločice Biselado i pod Star Black nisu iz IKEA i nisu u zbiru. ✓ — cena pročitana na ikea.rs; ✓p — cena iz plana kuhinje 08.12; ≈ — procena (dimenzija ili cena nije na sajtu, BODBYN je računat kao VEDDINGE × 1,3). Stavke sa ≈ proveriti u IKEA planeru.'])+'</p>';
   G.forEach(([g,items],gi)=>{let sum=0;
     h+='<h4>'+tr(g)+'</h4><table class="c small"><tr><th>'+tr(['Где · название IKEA','Gde · IKEA naziv'])+'</th><th class="r">'+tr(['Шт × цена','Kom × cena'])+'</th><th class="r">'+tr(['Сумма','Iznos'])+'</th><th></th></tr>';
     items.forEach(([w,nm,url,sz,q,pr,m])=>{const s=q*pr; sum+=s; const t=T(nm);
@@ -439,7 +442,7 @@ function ikeaHTML(G){
   const eur=x=>n(Math.round(x/117));
   h+='<p class="ikea-sum"><b>'+tr(['Всего','Ukupno'])+': ~'+n(all)+' RSD</b> (≈ '+eur(all)+' €)</p><ul class="small">'+
    '<li>'+tr(['Без техники (мебель, столешница, мойка, монтаж)','Bez aparata (nameštaj, radna ploča, sudopera, montaža)'])+': ~'+n(all-app)+' RSD (≈ '+eur(all-app)+' €)</li>'+
-   '<li>'+tr(['Не входит: плитка фартука (~9 500) и пола (~24 000), электрика, подключение воды и слива.','Nije uračunato: pločice zaštite zida (~9.500) i poda (~24.000), struja, priključak vode i odvoda.'])+'</li>'+
+   '<li>'+tr(['Не входит: плитка фартука (~9 700) и пола (~24 000), электрика, подключение воды и слива.','Nije uračunato: pločice zaštite zida (~9.700) i poda (~24.000), struja, priključak vode i odvoda.'])+'</li>'+
    '<li>'+tr(['Самое дорогое в отделке: столешница из шпона ореха (~110 тыс.). Ламинат под тёмное дерево сэкономит ~80 тыс.','Najskuplje u završnoj obradi: radna ploča od furnira oraha (~110.000). Laminat u boji tamnog drveta štedi ~80.000.'])+'</li>'+
    '<li>'+tr(['Точный список даст планировщик IKEA (бесплатно в магазине или онлайн).','Tačan spisak daje IKEA planer (besplatno u robnoj kući ili onlajn).'])+'</li></ul>';
   return h;
