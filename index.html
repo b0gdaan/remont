@@ -97,9 +97,14 @@ details.lay .layers{margin-top:8px}
   #plan h3{margin-top:12px}
 }
 @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.v3d{width:100%;height:min(68vh,560px);min-height:360px;touch-action:none;border-radius:10px;overflow:hidden;background:var(--bg);border:1px solid var(--line);cursor:grab}
+.v3d canvas{display:block}
+.m3d .legend{margin:4px 0 0}
+.m3d td.num{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
 @media (max-width:600px){
   h1{font-size:18px}
-  nav{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+  nav{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+  .v3d{height:62vh;min-height:320px}
   nav button{padding:8px 4px;font-size:14px;text-align:center}
   .price,.who{margin-left:32px;width:100%;white-space:normal}
   .plan-wrap{max-height:75vh}
@@ -114,6 +119,7 @@ details.lay .layers{margin-top:8px}
   #people-t td.ck{float:right;width:auto}
 }
 </style>
+<script src="3d.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
@@ -126,6 +132,7 @@ details.lay .layers{margin-top:8px}
   <nav id="tabs">
     <button data-s="overview" class="on" data-t>Обзор</button>
     <button data-s="plan" data-t>План</button>
+    <button data-s="m3d">3D</button>
     <button data-s="tasks" data-t>Работы</button>
     <button data-s="buy" data-t>Покупки</button>
     <button data-s="people" data-t>Контакты</button>
@@ -211,6 +218,7 @@ details.lay .layers{margin-top:8px}
   </div>
 </section>
 
+<section id="m3d"><div id="m3d-body"></div></section>
 <section id="tasks"><div id="tasks-body"></div></section>
 <section id="buy">
   <div id="buy-body"></div>
@@ -310,6 +318,7 @@ document.getElementById('zoom').onclick=()=>{document.getElementById('planWrap')
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
+  if(b.dataset.s==='m3d'&&window.m3dStart) m3dStart();
   try{localStorage.setItem(KEY+'-tab',b.dataset.s)}catch(e){}
   window.scrollTo(0,0);
 });
@@ -799,7 +808,7 @@ document.getElementById('sync-go').onclick=async()=>{
 };
 document.getElementById('sync-logout').onclick=async()=>{if(sb){await sb.auth.signOut(); user=null; showAuth()}};
 
-function renderEverything(){setTimeout(()=>{try{showAuth()}catch(e){}},0); document.getElementById('buy-src').innerHTML=P(SRC); applyStatic(); buildLayers(); drawPlan(); renderAll(); renderPeople(); renderNotes()}
+function renderEverything(){setTimeout(()=>{try{showAuth()}catch(e){}},0); document.getElementById('buy-src').innerHTML=P(SRC); applyStatic(); buildLayers(); drawPlan(); renderAll(); renderPeople(); renderNotes(); if(window.m3dLang) m3dLang()}
 renderEverything();
 initSync();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawPlan);
