@@ -313,7 +313,7 @@ function buildBath(){
   for(let z=60;z<L;z+=60)B(0,W,0,0.15,z-0.3,z+0.3,SEAM,{edge:false});B(119.7,120.3,0,0.15,0,L,SEAM,{edge:false});
   B(-8,0,0,H,0,L,PAPER,{op:0.45});B(W,W+8,0,H,0,L,PAPER,{op:0.45});B(-8,W+8,0,H,L,L+8,PAPER,{op:0.45});
   B(-8,27,0,H,-8,0,PAPER,{op:0.45});B(98,W+8,0,H,-8,0,PAPER,{op:0.45});B(27,98,205,H,-8,0,PAPER,{op:0.45});
-  B(cx,W,0,H,L-0.6,L,SAGE,{op:0.85});B(W-0.6,W,0,H,122,L,SAGE,{op:0.85});
+  B(cx,W,0,H,L-0.6,L,SAGE,{op:0.5});B(W-0.6,W,0,H,122,L,SAGE,{op:0.5});
   door=new THREE.Group();door.position.set(28,0,0);s.add(door);
   Bp(door,0,66,0,203,-4,-0.5,0xffffff);Bp(door,56,62,95,100,-0.5,2,DARK);door.rotation.y=doorOpen?-Math.PI/2:0;
   // шкафчик с вентилями справа от унитаза (в углу у двери), дверца-ревизия
@@ -398,7 +398,7 @@ function buildBath(){
       [['Открыть дверь','Otvori vrata'],['Закрыть дверь','Zatvori vrata'],()=>doorOpen,x=>{doorOpen=x;build()}],
       [['Открыть душ','Otvori tuš'],['Закрыть душ','Zatvori tuš'],()=>showerOpen,x=>{showerOpen=x;build()}],
     ],
-    legend:[['#9fd0f0',['Стекло кабины','Staklo kabine']],['#c8a24a',['Профиль «брашированное золото»','Profil „brušeno zlato”']],['#f3f1ed',['Техника и сантехника','Aparati i sanitarije']],['#c99d6e',['Шкафы','Ormarići']],['#7aa6c9',['Шкафчик с вентилями','Ormarić sa ventilima']],['#2b7bd6',['Вода','Voda']],['#777777',['Слив','Odvod']],['#ffcc33',['Розетки','Utičnice']],['#d9b98a',['Табурет BEKVÄM','Stolica BEKVÄM']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#b68b5c',['Пол Kenarwood Oak','Pod Kenarwood Oak']],['#ece6da',['Стены Ikon Paper','Zidovi Ikon Paper']],['#9fb29a',['Душ Ikon Aural Sage','Tuš Ikon Aural Sage']],['#9fd0f0',['Стекло кабины','Staklo kabine']],['#c8a24a',['Профиль «брашированное золото»','Profil „brušeno zlato”']],['#f3f1ed',['Техника и сантехника','Aparati i sanitarije']],['#c99d6e',['Шкафы','Ormarići']],['#7aa6c9',['Шкафчик с вентилями','Ormarić sa ventilima']],['#2b7bd6',['Вода','Voda']],['#777777',['Слив','Odvod']],['#ffcc33',['Розетки','Utičnice']],['#d9b98a',['Табурет BEKVÄM','Stolica BEKVÄM']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     head:[['Высоты от чистового пола и покупки IKEA','Visine od završnog poda i kupovina u IKEA'],['Что','Šta'],['см / цена','cm / cena']],
     rows:()=>[
       [['Раковина подвесная 60 × 45 без тумбы, верх борта (низ чаши не ниже 60)','Viseći lavabo 60 × 45 bez ormarića, gornja ivica (dno ≥ 60)'],'85'],
@@ -420,6 +420,10 @@ function buildBath(){
       [['IKEA: ENHET Ormarić s ogledalom i vratima, bela, 60x17x75 cm (над раковиной)','IKEA: ENHET Ormarić s ogledalom i vratima, bela, 60x17x75 cm (iznad lavaboa)'],'10.999 RSD'],
       [['IKEA: ENHET Zidni ormarić i police, bela, 60x30x75 cm, открытый (над стиралкой)','IKEA: ENHET Zidni ormarić i police, bela, 60x30x75 cm, otvoren (iznad veš mašine)'],'5.400 RSD'],
       [['IKEA для ванной итого','IKEA za kupatilo ukupno'],'18.898 RSD'],
+      [['Плитка пол: Kenarwood Oak 60 × 120 (Izida, мат, R9), весь пол вкл. душ, 3,3 м² + 15% ≈ 3,8 м² × 1.959','Pločice pod: Kenarwood Oak 60 × 120 (Izida, mat, R9), ceo pod uklj. tuš, 3,3 m² + 15% ≈ 3,8 m² × 1.959'],'~8.500 RSD'],
+      [['Плитка стены: Ikon Paper 60 × 120 (Argenta, мат), все стены кроме душа, 12,3 м² + 15% → 7 уп. × 2,16 м² × 3.490','Pločice zidovi: Ikon Paper 60 × 120 (Argenta, mat), svi zidovi osim tuša, 12,3 m² + 15% → 7 kut. × 2,16 m² × 3.490'],'52.770 RSD'],
+      [['Плитка душ: Ikon Aural Sage 60 × 120 (Argenta, мат), 2 стены душа до потолка, 4,5 м² + 15% → 4 уп. × 1,44 м² × 3.450','Pločice tuš: Ikon Aural Sage 60 × 120 (Argenta, mat), 2 zida tuša do plafona, 4,5 m² + 15% → 4 kut. × 1,44 m² × 3.450'],'19.870 RSD'],
+      [['Плитка ванной итого (стены вертикально: 2 × 120 + полоса ~10 под потолком; Ikon только на стены)','Pločice za kupatilo ukupno (zidovi vertikalno: 2 × 120 + traka ~10 ispod plafona; Ikon samo za zidove)'],'~81.100 RSD'],
     ],
     relabel(){v.drawDims(); v.upd();}};
 }
