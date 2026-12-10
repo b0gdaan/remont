@@ -299,9 +299,9 @@ const e=new THREE.LineSegments(new THREE.EdgesGeometry(pg),lm);e.position.copy(m
 /* ---------- bathroom ---------- */
 function buildBath(){
   const v=makeViewer({fov:42,light:[300,500,-200],tgt:[81,90,101],view:[1.5708,0.6,500],lim:{ph:[0.02,1.5],rad:[200,900]},labelH:8.5,aspect:0.9});
-  const W=162,L=202,H=250,TC=50,SW=60,SD=45;
-  let CAB=100,SINK='L',doorOpen=false,showerOpen=false,door,sl,s;
-  function sinkBox(){return SINK==='L'?{x0:0,x1:SD,z0:72,z1:72+SW}:{x0:W-SD,x1:W,z0:122-SW,z1:122};}
+  const W=162,L=202,H=250,TC=40,SD=45; let SW=50;
+  let CAB=100,SINK='R',doorOpen=false,showerOpen=false,door,sl,s;
+  function sinkBox(){return {x0:W-SD,x1:W,z0:121-SW,z1:121};}
   const B=(...a)=>v.B(...a), Bp=v.Bp;
   const WALL=0xe9e6e0,TILE=0xdedbd3,FLOOR=0xbdb7ab,WHITE=0xf3f1ed,OAK=0xc99d6e,GOLD=0xc8a24a,GLASS=0x9fd0f0,DARK=0x2a2a2a,ST=0xd9b98a,CHR=0xbbbbbb;
   function build(){
@@ -317,19 +317,19 @@ function buildBath(){
   door=new THREE.Group();door.position.set(28,0,0);s.add(door);
   Bp(door,0,66,0,203,-4,-0.5,0xffffff);Bp(door,56,62,95,100,-0.5,2,DARK);door.rotation.y=doorOpen?-Math.PI/2:0;
   // шкафчик с вентилями справа от унитаза (в углу у двери), дверца-ревизия
-  B(142,W,0,100,0,24,0x7aa6c9);B(141.5,142,20,90,3,21,0x5d87a8);
+  B(142,W,0,100,0,20,0x7aa6c9);B(141.5,142,20,90,2,18,0x5d87a8);
   // унитаз напольный (компакт), вынос ~62 см
   B(112,145,0,38,TC-12,TC+12,WHITE);B(100,145,38,42,TC-18,TC+18,WHITE);B(102,145,42,44,TC-17,TC+17,0xffffff);
   B(145,W,40,82,TC-19,TC+19,WHITE);B(145,W,82,84,TC-20,TC+20,0xffffff);B(152,156,84,85,TC-4,TC+4,CHR);
   B(160,W,12,18,TC+20,TC+24,0x2b7bd6);B(158,W,15,21,TC-6,TC+6,0x777777,{edge:false});
-  // полотенцесушитель 40x100 на правой стене между унитазом и кабиной
-  for(let i=0;i<8;i++)B(153,159,55+i*13,58+i*13,78,116,0xf2f2f2);B(153,159,50,150,77,80,0xf2f2f2);B(153,159,50,150,114,117,0xf2f2f2);
+  // полотенцесушитель 40x80 над бачком
+  for(let i=0;i<6;i++)B(153,159,104+i*13,107+i*13,TC-19,TC+19,0xf2f2f2);B(153,159,100,180,TC-20,TC-17,0xf2f2f2);B(153,159,100,180,TC+17,TC+20,0xf2f2f2);
   // раковина, сифон, смеситель, зеркальный шкаф, табурет
   const L_=SINK==='L';
   if(L_){B(0,SD,68,82,sb.z0,sb.z1,WHITE);B(0,SD+2,82,86,sb.z0-1,sb.z1+1,WHITE);B(1,6,55,68,sb.z0+27,sb.z0+33,CHR);
     B(8,12,86,100,sb.z0+28,sb.z0+32,CHR);B(8,24,98,100,sb.z0+29,sb.z0+31,CHR);B(0,17,120,195,sb.z0,sb.z1,OAK);B(17,17.5,122,193,sb.z0+1,sb.z1-1,0xcfe3ee);}
   else{B(W-SD,W,68,82,sb.z0,sb.z1,WHITE);B(W-SD-2,W,82,86,sb.z0-1,sb.z1+1,WHITE);B(W-6,W-1,55,68,sb.z0+27,sb.z0+33,CHR);
-    B(W-12,W-8,86,100,sb.z0+28,sb.z0+32,CHR);B(W-24,W-8,98,100,sb.z0+29,sb.z0+31,CHR);B(W-17,W,120,195,sb.z0,sb.z1,OAK);B(W-17.5,W-17,122,193,sb.z0+1,sb.z1-1,0xcfe3ee);}
+    B(W-12,W-8,86,100,sb.z0+28,sb.z0+32,CHR);B(W-24,W-8,98,100,sb.z0+29,sb.z0+31,CHR);B(W-17,W,120,195,62,121,OAK);B(W-17.5,W-17,122,193,63,120,0xcfe3ee);B(161,W,100,110,61,68,0xffcc33);}
   const sx0=L_?1:W-40,sz0=sb.z0+(SW-43)/2;
   [[sx0,sx0+3],[sx0+36,sx0+39]].forEach(([a,b])=>[[sz0,sz0+3],[sz0+40,sz0+43]].forEach(([c,d])=>B(a,b,0,50,c,d,ST)));
   B(sx0,sx0+39,47,50,sz0,sz0+43,ST);B(sx0,sx0+39,22,25,sz0,sz0+43,ST);
@@ -345,7 +345,7 @@ function buildBath(){
   // стиралка + сушилка + шкаф над ними
   B(1,61,0,85,142,L,WHITE);const d1=new THREE.Mesh(new THREE.CylinderGeometry(17,17,1,32),new THREE.MeshLambertMaterial({color:0x445566}));d1.rotation.x=Math.PI/2;d1.position.set(31,45,141.5);s.add(d1);
   B(1,61,85,87,142,L,0x999999);B(1,61,87,172,142,L,WHITE);const d2=d1.clone();d2.position.set(31,125,141.5);s.add(d2);
-  B(1,61,176,251,172,L,OAK);
+  B(1,61,173,248,172,L,OAK);
   // подключения стиралки и сушилки: розетки IP44 на левой стене, кран + сифон с 2 входами на нижней стене
   B(0,1.5,115,125,133,141,0xffcc33);B(40,48,78,88,200.5,L,0x2b7bd6);B(50,60,74,92,200.5,L,0x777777);
   B(52,54,92,140,200,201,0x999999,{edge:false});
@@ -359,38 +359,41 @@ function buildBath(){
     v.dim([0,176,138],[cx,176,138],()=>tr(['ниша ','niša '])+cx,[0,4,0]);
     v.dim([-4,0,199],[-4,172,199],'172',Y);
     v.dim([96,1,0],[96,1,TC],()=>tr(['ось унитаза ','osa WC '])+TC,X);
-    v.dim([138,100,0],[138,100,24],()=>tr(['вентили ','ventili '])+'24',X);
+    v.dim([138,100,0],[138,100,20],()=>tr(['вентили ','ventili '])+'20',X);
     v.dim([2,0,137],[2,120,137],()=>tr(['розетки ','utičnice '])+'120',[0,0,-4]);
     v.dim([64,0,199],[64,80,199],()=>tr(['кран+сифон ','ventil+sifon '])+'80',[4,0,0]);
     const sxF=SINK==='L'?SD+4:W-SD-4;
-    v.dim([sxF,1,sb.z0],[sxF,1,sb.z1],()=>tr(['раковина ','lavabo '])+'60',X);
+    v.dim([sxF,1,sb.z0],[sxF,1,sb.z1],()=>tr(['раковина ','lavabo '])+SW,X);
     v.dim([sxF,0,sb.z1+3],[sxF,86,sb.z1+3],'85',[0,0,4]);
-    v.dim([166,50,97],[166,150,97],()=>tr(['сушитель ','sušač '])+'50–150',[0,0,4]);
+    v.dim([166,100,TC],[166,180,TC],()=>tr(['сушитель ','sušač '])+'100–180',[0,0,4]);
     v.dim([166,0,206],[166,H,206],()=>'~250'+CM(),[0,0,4]);
     v.drawDims(); v.upd();
   }
   function checks(){
-    const out=[],sb=sinkBox(),niche=W-CAB;
-    out.push([[`Ниша под стиралку: ${niche} см по старой плитке, ~${niche-3} после новой плитки, ~${niche+2} если снять старую штукатурку (+5) и положить плитку.`,`Niša za veš mašinu: ${niche} cm preko stare keramike, ~${niche-3} posle nove keramike, ~${niche+2} ako se skine stari malter (+5) i postavi keramika.`],niche-3>=61?'ok':(niche+2>=61?'warn':'bad')]);
-    out.push([['Табурет 43 × 39 под раковиной 60 × 45: по ширине запас 17, по глубине 6 см под плоский сифон.','Stolica 43 × 39 ispod lavaboa 60 × 45: po širini rezerva 17, po dubini 6 cm za ravan sifon.'],'ok']);
-    if(SINK==='L') out.push([['Дверь открывается вдоль левой стены до ~66 см, раковина начинается с 72 и не мешает.','Vrata se otvaraju uz levi zid do ~66 cm, lavabo počinje na 72 i ne smeta.'],'ok']);
+    const out=[],sb=sinkBox(),niche=W-CAB,gap=sb.z0-(TC+18),cl=gap>=14?'ok':(gap>=9?'warn':'bad');
+    out.push([[`Правая стена до кабины 122 см: шкафчик с вентилями 20 + унитаз (ось ${TC}, чаша до ${TC+18}) + зазор ${gap} + раковина ${SW}.`,`Desni zid do kabine 122 cm: ormarić sa ventilima 20 + WC šolja (osa ${TC}, šolja do ${TC+18}) + razmak ${gap} + lavabo ${SW}.`],cl]);
+    out.push([[`Между краем унитаза и раковиной ${gap} см (${sb.z0-TC} от оси). Комфортно от 15, допустимо от ~10.`,`Između ivice WC šolje i lavaboa ${gap} cm (${sb.z0-TC} od ose). Udobno od 15, prihvatljivo od ~10.`],cl]);
+    out.push([[`Ниша под стиралку: ${niche} см по старой плитке, ~${niche-3} после новой плитки, ~${niche+2} если снять старую штукатурку (+5).`,`Niša za veš mašinu: ${niche} cm preko stare keramike, ~${niche-3} posle nove keramike, ~${niche+2} ako se skine stari malter (+5).`],niche-3>=61?'ok':(niche+2>=61?'warn':'bad')]);
+    out.push([[`Табурет 43 × 39 под раковиной ${SW} × 45: по ширине запас ${SW-43}, по глубине 6 см под плоский сифон.`,`Stolica 43 × 39 ispod lavaboa ${SW} × 45: po širini rezerva ${SW-43}, po dubini 6 cm za ravan sifon.`],'ok']);
     const arc=Math.round(28+Math.sqrt(66*66-TC*TC));
-    out.push([[`Створка двери проходит в ~${100-arc} см от носа напольного унитаза (вынос ~62, ось в 50 см от стены с дверью).`,`Krilo vrata prolazi na ~${100-arc} cm od prednjeg dela podne WC šolje (dubina ~62, osa 50 cm od zida sa vratima).`],'ok']);
-    out.push([['Полотенцесушитель 40 × 100 на правой стене между унитазом и кабиной (77–117): до унитаза ~9 см, до кабины ~5.','Sušač peškira 40 × 100 na desnom zidu između WC šolje i kabine (77–117): do šolje ~9 cm, do kabine ~5.'],'ok']);
-    out.push([['Подключение колонны: двойная розетка IP44 на левой стене (120), кран холодной воды и сифон с двумя входами (слив стиралки + конденсат сушилки) на нижней стене за машиной (80).','Priključci kolone: dvostruka utičnica IP44 na levom zidu (120), ventil hladne vode i sifon sa dva ulaza (odvod veš mašine + kondenzat sušilice) na zadnjem zidu iza mašine (80).'],'ok']);
-    if(SINK==='R'){const gap=sb.z0-(TC+18); out.push([[`Раковина на правой стене: край в ${gap} см от края чаши унитаза (${sb.z0-TC} см от оси). Нужно не меньше 15–20, сидеть будет тесно, локоть упирается в раковину.`,`Lavabo na desnom zidu: ivica je ${gap} cm od ivice WC šolje (${sb.z0-TC} cm od ose). Treba bar 15–20, biće tesno za sedenje, lakat udara u lavabo.`],'bad']);}
-    else out.push([[`Раковина на левой стене: перед ней ~${W-SD} см свободно, у унитаза свободно по бокам.`,`Lavabo na levom zidu: ispred njega ~${W-SD} cm slobodno, pored WC šolje slobodno sa obe strane.`],'ok']);
-    out.push([SINK==='L'?['Вода и слив к раковине идут по левой стене вместе со стиралкой (в стяжке или штробе).','Voda i odvod za lavabo idu levim zidom zajedno sa veš mašinom (u košuljici ili šlicu).']:['Вода и слив раковины рядом со стояком, короткие.','Voda i odvod lavaboa su blizu vertikale, kratki.'],SINK==='L'?'warn':'ok']);
+    out.push([[`Створка двери проходит в ~${100-arc} см от носа унитаза (вынос ~62).`,`Krilo vrata prolazi na ~${100-arc} cm od prednjeg dela WC šolje (dubina ~62).`],'ok']);
+    out.push([['Ось унитаза 40 от стены с дверью (норма ≥ 38–40); шкафчик с вентилями 20 × 20 вплотную к бачку, дверца открывается в свободный угол.','Osa WC šolje 40 od zida sa vratima (norma ≥ 38–40); ormarić sa ventilima 20 × 20 uz vodokotlić, vratanca se otvaraju u slobodan ugao.'],'ok']);
+    out.push([['Раковина заканчивается в 1 см от профиля кабины, зеркальный шкаф ENHET 60 в 2 см от полотенцесушителя.','Lavabo se završava 1 cm od profila kabine, ormarić sa ogledalom ENHET 60 je 2 cm od sušača.'],'ok']);
+    out.push([['Вход в кабину (~45 см) слева от неподвижного стекла, перед ним свободно ~50 × 45.','Ulaz u kabinu (~45 cm) levo od fiksnog stakla, ispred slobodno ~50 × 45.'],'ok']);
+    out.push([['Полотенцесушитель 40 × 80 над бачком (100–180): крышку бачка снять можно; вода и слив раковины рядом со стояком.','Sušač 40 × 80 iznad vodokotlića (100–180): poklopac vodokotlića može da se skine; voda i odvod lavaboa blizu vertikale.'],'ok']);
+    out.push([['Колонна 172 + полка ENHET 173–248, потолок после подъёма пола ~250. Тропическая лейка ~210, стекло 195.','Kolona 172 + polica ENHET 173–248, plafon posle podizanja poda ~250. Tuš „kiša” ~210, staklo 195.'],'ok']);
+    out.push([['Подключение колонны: двойная розетка IP44 на левой стене (120), кран холодной воды и сифон с двумя входами на нижней стене за машиной (80).','Priključci kolone: dvostruka utičnica IP44 na levom zidu (120), ventil hladne vode i sifon sa dva ulaza na zadnjem zidu iza mašine (80).'],'ok']);
+    out.push([['Розетка у зеркала на правой стене (64 от двери, h 105), ~57 см от кабины: IP44 и УЗО обязательны.','Utičnica kod ogledala na desnom zidu (64 od vrata, h 105), ~57 cm od kabine: IP44 i FID obavezni.'],'warn']);
     return out;
   }
   build();
   return {v,
     title:['Ванная 162 × 202 — 3D','Kupatilo 162 × 202 — 3D'],
-    sub:()=>tr(['Расстановка по эскизу Бояны: дверь сверху, напольный унитаз на правой стене (там трубы), ось в 50 см от стены с дверью, справа от него в углу шкафчик с вентилями. Полотенцесушитель между унитазом и кабиной. Кабина в дальнем правом углу, ниша под стиралку и сушилку в дальнем левом. Если стоять в двери лицом в ванную, «правая» стена будет слева от вас. Ниже можно переключить ширину кабины и стену для раковины 60. Размеры черновые, до снятия старой плитки.',
-         'Raspored po Bojaninoj skici: vrata gore, podna WC šolja na desnom zidu (tamo su cevi), osa 50 cm od zida sa vratima, desno od nje u uglu ormarić sa ventilima. Sušač peškira između šolje i kabine. Kabina u dalekom desnom uglu, niša za veš mašinu i sušilicu u dalekom levom. Kada stojite na vratima licem ka kupatilu, „desni” zid vam je s leve strane. Ispod možete promeniti širinu kabine i zid za lavabo 60. Dimenzije su okvirne, pre skidanja stare keramike.']),
+    sub:()=>tr(['Расстановка по эскизу Бояны: дверь сверху, напольный унитаз на правой стене (там трубы), ось в 40 см от стены с дверью, справа от него в углу шкафчик с вентилями 20 см, полотенцесушитель над бачком, дальше на той же стене раковина. Кабина в дальнем правом углу, ниша под стиралку и сушилку в дальнем левом. Если стоять в двери лицом в ванную, «правая» стена будет слева от вас. Ниже можно переключить ширину кабины и раковины (50/55/60). Размеры черновые, до снятия старой плитки.',
+         'Raspored po Bojaninoj skici: vrata gore, podna WC šolja na desnom zidu (tamo su cevi), osa 40 cm od zida sa vratima, desno od nje u uglu ormarić sa ventilima 20 cm, sušač peškira iznad vodokotlića, dalje na istom zidu lavabo. Kabina u dalekom desnom uglu, niša za veš mašinu i sušilicu u dalekom levom. Kada stojite na vratima licem ka kupatilu, „desni” zid vam je s leve strane. Ispod možete promeniti širinu kabine i lavaboa (50/55/60). Dimenzije su okvirne, pre skidanja stare keramike.']),
     options:[
       [['Кабина:','Kabina:'],[[['90 × 80','90 × 80'],()=>CAB===90,()=>{CAB=90;build()}],[['100 × 80','100 × 80'],()=>CAB===100,()=>{CAB=100;build()}]]],
-      [['Раковина 60:','Lavabo 60:'],[[['на левой стене','na levom zidu'],()=>SINK==='L',()=>{SINK='L';build()}],[['на правой стене','na desnom zidu'],()=>SINK==='R',()=>{SINK='R';build()}]]],
+      [['Раковина на правой стене:','Lavabo na desnom zidu:'],[50,55,60].map(w=>[[String(w),String(w)],()=>SW===w,()=>{SW=w;build()}])],
     ],
     checks,
     views:[[['Как на эскизе','Kao na skici'],[1.5708,0.6,500]],[['Стою в двери','Stojim na vratima'],[-1.5708,1.15,420]],[['Угол','Ugao'],[0.9,0.8,500]],[['Сверху','Odozgo'],[1.5708,0.02,540]]],
@@ -401,15 +404,15 @@ function buildBath(){
     legend:[['#b68b5c',['Пол Kenarwood Oak','Pod Kenarwood Oak']],['#ece6da',['Стены Ikon Paper','Zidovi Ikon Paper']],['#9fb29a',['Душ Ikon Aural Sage','Tuš Ikon Aural Sage']],['#9fd0f0',['Стекло кабины','Staklo kabine']],['#c8a24a',['Профиль «брашированное золото»','Profil „brušeno zlato”']],['#f3f1ed',['Техника и сантехника','Aparati i sanitarije']],['#c99d6e',['Шкафы','Ormarići']],['#7aa6c9',['Шкафчик с вентилями','Ormarić sa ventilima']],['#2b7bd6',['Вода','Voda']],['#777777',['Слив','Odvod']],['#ffcc33',['Розетки','Utičnice']],['#d9b98a',['Табурет BEKVÄM','Stolica BEKVÄM']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     head:[['Высоты от чистового пола и покупки IKEA','Visine od završnog poda i kupovina u IKEA'],['Что','Šta'],['см / цена','cm / cena']],
     rows:()=>[
-      [['Раковина подвесная 60 × 45 без тумбы, верх борта (низ чаши не ниже 60)','Viseći lavabo 60 × 45 bez ormarića, gornja ivica (dno ≥ 60)'],'85'],
+      [['Раковина подвесная 50 × 45 (до 60) на правой стене у кабины, без тумбы, верх борта (низ чаши не ниже 60)','Viseći lavabo 50 × 45 (do 60) na desnom zidu kod kabine, bez ormarića, gornja ivica (dno ≥ 60)'],'85'],
       [['Под раковиной табурет IKEA BEKVÄM 43 × 39 × 50, сифон плоский к стене','Ispod lavaboa stolica IKEA BEKVÄM 43 × 39 × 50, ravan sifon uz zid'],'50'],
       [['Выход канализации и краны раковины, по бокам от табурета','Odvod i ventili lavaboa, sa strane stolice'],'55–60'],
       [['Зеркальный шкаф IKEA ENHET 60 × 17 × 75 над раковиной','Ormarić sa ogledalom IKEA ENHET 60 × 17 × 75 iznad lavaboa'],'120–195'],
-      [['Шкафчик с вентилями справа от унитаза (угол у двери), 24 × 20: общий кран и краны полотенцесушителя; дверца-ревизия 20–90','Ormarić sa ventilima desno od WC šolje (ugao kod vrata), 24 × 20: glavni ventil i ventili sušača; revizioni otvor 20–90'],'0–100'],
+      [['Шкафчик с вентилями справа от унитаза (угол у двери), 20 × 20: общий кран и краны полотенцесушителя; дверца-ревизия 20–90','Ormarić sa ventilima desno od WC šolje (ugao kod vrata), 20 × 20: glavni ventil i ventili sušača; revizioni otvor 20–90'],'0–100'],
       [['Унитаз напольный компакт (бачок на унитазе), вынос ~62; кран бачка и выпуск в правую стену','Podna WC šolja kompakt (vodokotlić na šolji), dubina ~62; ventil vodokotlića i odvod u desni zid'],'15 / 18'],
-      [['Сиденье унитаза / верх бачка; ось в 50 см от стены с дверью','Sedište WC šolje / vrh vodokotlića; osa 50 cm od zida sa vratima'],'40–42 / ~84'],
-      [['Полотенцесушитель 40 × 100 на правой стене между унитазом и кабиной','Sušač peškira 40 × 100 na desnom zidu između šolje i kabine'],'50–150'],
-      [['Открытая полка IKEA ENHET 60 × 30 × 75 над стиралкой и сушилкой','Otvorena polica IKEA ENHET 60 × 30 × 75 iznad veš mašine i sušilice'],'176–251'],
+      [['Сиденье унитаза / верх бачка; ось в 40 см от стены с дверью','Sedište WC šolje / vrh vodokotlića; osa 40 cm od zida sa vratima'],'40–42 / ~84'],
+      [['Полотенцесушитель 40 × 80 над бачком унитаза','Sušač peškira 40 × 80 iznad vodokotlića'],'100–180'],
+      [['Открытая полка IKEA ENHET 60 × 30 × 75 над стиралкой и сушилкой','Otvorena polica IKEA ENHET 60 × 30 × 75 iznad veš mašine i sušilice'],'173–248'],
       [['Смеситель душа / тропическая лейка','Baterija za tuš / tuš glava „kiša”'],'100–110 / ~210'],
       [['Стиралка + сушилка колонной с крепежом (85 + 85)','Veš mašina + sušilica u koloni sa nosačem (85 + 85)'],'~172'],
       [['Розетки стиралки и сушилки, IP44, двойная, на левой стене у колонны','Dvostruka utičnica IP44 za veš mašinu i sušilicu, na levom zidu kod kolone'],'120'],

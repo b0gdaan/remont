@@ -423,7 +423,7 @@ const BUY=[
   ['b-ppr',['Трубы ППР, фитинги, канализация Ø50 и Ø110','PPR cevi, fitinzi, kanalizacija Ø50 i Ø110'],'150–250 €'],
   ['b-drain',['Низкий линейный трап 60–70 см','Niski linijski slivnik 60–70 cm'],'100–180 €'],
   ['b-wc2',['Напольный унитаз-компакт (бачок на унитазе), вынос до ~62 см','Podna WC šolja kompakt (vodokotlić na šolji), dubina do ~62 cm'],'100–150 €'],
-  ['b-sink2',['Раковина подвесная 60 × 45 без тумбы','Viseći lavabo 60 × 45 bez ormarića'],'50–100 €'],
+  ['b-sink2',['Раковина подвесная 50 × 45 (или 55/60) без тумбы, на правой стене','Viseći lavabo 50 × 45 (ili 55/60) bez ormarića, na desnom zidu'],'50–100 €'],
   ['b-ikea-bath',['IKEA для ванной: зеркальный шкаф ENHET, открытая полка ENHET, табурет BEKVÄM (18 898 дин.)','IKEA za kupatilo: ENHET ormarić sa ogledalom, ENHET otvorena polica, BEKVÄM stolica (18.898 din.)'],'~161 €'],
   ['b-shower',['Душевой комплект (тропический душ + лейка), ~20 000 дин.','Tuš set (tuš glava + ručni tuš), ~20.000 din.'],'~170 €'],
   ['b-tap',['Смеситель для раковины, ~6 000 дин.','Baterija za lavabo, ~6.000 din.'],'~50 €'],
@@ -597,7 +597,7 @@ const SOCK=[
  [484,780,1,['Детская: ночник','Dečja: noćno svetlo'],'kid'],
  [600,579,1,['Детская: кондиционер (под потолком, на будущее)','Dečja: klima (ispod plafona, za kasnije)'],'kid'],
  [286,818,2,['Ванная: стиралка и сушилка, двойная IP44 на левой стене, h=120, отдельная линия с УЗО','Kupatilo: veš mašina i sušilica, dvostruka IP44 na levom zidu, h=120, poseban vod sa FID'],'bath'],
- [286,742,1,['Ванная: у зеркала над раковиной, IP44','Kupatilo: kod ogledala iznad lavaboa, IP44'],'bath'],
+ [436,758,1,['Ванная: у зеркала над раковиной, на правой стене, IP44','Kupatilo: kod ogledala iznad lavaboa, na desnom zidu, IP44'],'bath'],
 ];
 const SW=[
  [655,8,['У входной двери: прихожая + коридор','Kod ulaznih vrata: predsoblje + hodnik']],
@@ -627,10 +627,10 @@ const SPEC=[
 const WATER=[
  [470,551,['Мойка: ХВС + ГВС + слив Ø50, h=50 см','Sudopera: hladna + topla + odvod Ø50, h=50 cm']],
  [415,536,['Посудомойка: ХВС и слив через сифон мойки','Mašina za sudove: hladna voda i odvod preko sifona sudopere']],
- [431,692,['Шкафчик с вентилями в углу у двери: общий кран ХВС/ГВС + фильтр, краны полотенцесушителя','Ormarić sa ventilima u uglu kod vrata: glavni ventil hladna/topla + filter, ventili sušača peškira']],
+ [433,690,['Шкафчик с вентилями в углу у двери: общий кран ХВС/ГВС + фильтр, краны полотенцесушителя','Ormarić sa ventilima u uglu kod vrata: glavni ventil hladna/topla + filter, ventili sušača peškira']],
  [309,868,['Стиралка: кран ХВС и сифон с 2 входами (стиралка + конденсат сушилки) на нижней стене за машиной, h≈80','Veš mašina: ventil hladne vode i sifon sa 2 ulaza (veš mašina + kondenzat sušilice) na donjem zidu iza mašine, h≈80']],
- [286,782,['Раковина: ХВС + ГВС + слив, h 55–60, на левой стене','Lavabo: hladna + topla + odvod, h 55–60, na levom zidu']],
- [436,730,['Напольный унитаз: кран бачка h≈15 и выпуск Ø110 в правую стену h≈18','Podna WC šolja: ventil vodokotlića h≈15 i odvod Ø110 u desni zid h≈18']],
+ [436,790,['Раковина: ХВС + ГВС + слив, h 55–60, на правой стене','Lavabo: hladna + topla + odvod, h 55–60, na desnom zidu']],
+ [436,720,['Напольный унитаз (ось в 40 см от двери): кран бачка h≈15 и выпуск Ø110 в правую стену h≈18','Podna WC šolja (osa 40 cm od vrata): ventil vodokotlića h≈15 i odvod Ø110 u desni zid h≈18']],
  [400,862,['Линейный трап 70 в душе у правой стены','Linijski slivnik 70 u tušu uz desni zid']],
  [436,828,['Душ: ХВС + ГВС, смеситель h 100–110, тропический ~210','Tuš: hladna + topla, baterija h 100–110, tuš glava ~210']],
 ];
@@ -680,7 +680,7 @@ function drawPlan(){
   const L=(x,y,t,s)=>{const e=el('text',{x,y,'font-size':s||16,fill:muted,'text-anchor':'middle','font-weight':600},g0); e.textContent=P(t)};
   L(240,120,['Гостиная','Dnevna soba']); L(330,460,['Столовая','Trpezarija']); L(600,250,['Кухня','Kuhinja']); L(615,40,['Прихожая','Predsoblje'],13);
   L(120,470,['Лоджия','Lođa'],13); L(120,860,['Спальня 7,1 м²','Spavaća 7,1 m²']); L(584,860,['Детская 5,8 м²','Dečja 5,8 m²']);
-  L(350,625,['Коридор','Hodnik'],12); L(372,778,['Ванная 3,2 м²','Kupatilo 3,2 m²'],11); L(493,90,['шахта','šaht'],11); L(460,860,['стояк','vertikala'],10);
+  L(350,625,['Коридор','Hodnik'],12); L(335,785,['Ванная 3,2 м²','Kupatilo 3,2 m²'],11); L(493,90,['шахта','šaht'],11); L(460,860,['стояк','vertikala'],10);
 
   const layer=id=>{const g=el('g',{id:'L-'+id},svg); g.style.display=(S.layers[id]===undefined?LAYERS.find(l=>l[0]===id)[2]:S.layers[id])?'':'none'; return g};
 
@@ -707,8 +707,8 @@ function drawPlan(){
   FT(140,530,['радиатор (перенос летом)','radijator (premeštanje leti)'],9);
   F(14,640,200,160,['Кровать 160×200','Krevet 160×200']); F(14,620,40,20,''); F(14,800,40,20,''); F(213,800,50,78,['комод','komoda']);
   F(600,680,90,190,['Кровать 90×190','Krevet 90×190']); F(520,820,80,58,['стол','sto']);
-  F(279,818,60,60,['стир.+суш.','veš+suš.']); F(278,752,45,60,['раков.','lavabo']); F(381,712,62,36,['унитаз','WC']);
-  F(419,680,24,20,'',{fill:'none'}); F(439,757,4,40,'',{fill:css('--spec')});
+  F(279,818,60,60,['стир.+суш.','veš+suš.']); F(398,751,45,50,['раков.','lavabo']); F(381,702,62,36,['унитаз','WC']);
+  F(423,680,20,20,'',{fill:'none'}); F(440,704,3,32,'',{fill:css('--spec')});
   el('rect',{x:340,y:798,width:103,height:80,fill:'none',stroke:css('--water'),'stroke-width':1.5},gf);
   el('line',{x1:340,y1:798,x2:443,y2:798,stroke:css('--accent'),'stroke-width':3},gf); el('line',{x1:340,y1:798,x2:340,y2:878,stroke:css('--accent'),'stroke-width':3},gf);
   FT(391,825,['Кабина 100×80','Kabina 100×80'],10); FT(391,840,['Copen Atlas Pro','Copen Atlas Pro'],8);
