@@ -588,9 +588,9 @@ const SOCK=[
  [300,592,1,['Коридор: пылесос или база робота','Hodnik: usisivač ili baza robota'],'cor'],
  [8,410,3,['Лоджия, стол: 3 розетки','Lođa, sto: 3 utičnice'],'log'],
  [8,500,3,['Лоджия, стол: 3 розетки','Lođa, sto: 3 utičnice'],'log'],
- [20,622,2,['Спальня: у кровати слева','Spavaća: pored kreveta levo'],'bed'],
- [20,812,2,['Спальня: у кровати справа','Spavaća: pored kreveta desno'],'bed'],
- [257,840,2,['Спальня: комод или зеркало','Spavaća: komoda ili ogledalo'],'bed'],
+ [256,686,2,['Спальня: над изголовьем со стороны шкафа, h=100','Spavaća: iznad uzglavlja sa strane ormana, h=100'],'bed'],
+ [256,838,2,['Спальня: над изголовьем со стороны окна, h=100','Spavaća: iznad uzglavlja sa strane prozora, h=100'],'bed'],
+ [10,800,2,['Спальня: у откидного столика','Spavaća: kod sklopivog stočića'],'bed'],
  [120,579,1,['Спальня: кондиционер (под потолком, на будущее)','Spavaća: klima (ispod plafona, za kasnije)'],'bed'],
  [684,700,2,['Детская: у кровати (шторки!)','Dečja: pored kreveta (zaštita!)'],'kid'],
  [585,872,2,['Детская: у стола','Dečja: kod stola'],'kid'],
@@ -606,7 +606,7 @@ const SW=[
  [198,343,['Лоджия, со стороны комнаты (проходной)','Lođa, sa strane sobe (naizmenični)']],
  [180,368,['Лоджия, внутри (проходной)','Lođa, unutra (naizmenični)']],
  [231,668,['Спальня у двери (проходной)','Spavaća kod vrata (naizmenični)']],
- [20,720,['Спальня у кровати (проходной)','Spavaća kod kreveta (naizmenični)']],
+ [256,712,['Спальня у изголовья (проходной)','Spavaća kod uzglavlja (naizmenični)']],
  [484,668,['Детская у двери, h=90 см (доступно ребёнку)','Dečja kod vrata, h=90 cm (dostupno detetu)']],
  [300,674,['Ванная, снаружи: свет + вентилятор (таймер)','Kupatilo, spolja: svetlo + ventilator (tajmer)']],
  [265,580,['Коридор: свет','Hodnik: svetlo']],
@@ -679,7 +679,7 @@ function drawPlan(){
   Door('M375 680 A70 70 0 0 1 305 750 L305 680');
   const L=(x,y,t,s)=>{const e=el('text',{x,y,'font-size':s||16,fill:muted,'text-anchor':'middle','font-weight':600},g0); e.textContent=P(t)};
   L(240,120,['Гостиная','Dnevna soba']); L(330,460,['Столовая','Trpezarija']); L(600,250,['Кухня','Kuhinja']); L(615,40,['Прихожая','Predsoblje'],13);
-  L(120,470,['Лоджия','Lođa'],13); L(120,860,['Спальня 7,1 м²','Spavaća 7,1 m²']); L(584,860,['Детская 5,8 м²','Dečja 5,8 m²']);
+  L(120,470,['Лоджия','Lođa'],13); L(72,662,['Спальня 7,1 м²','Spavaća 7,1 m²'],13); L(584,860,['Детская 5,8 м²','Dečja 5,8 m²']);
   L(350,625,['Коридор','Hodnik'],12); L(335,785,['Ванная 3,2 м²','Kupatilo 3,2 m²'],11); L(493,90,['шахта','šaht'],11); L(460,860,['стояк','vertikala'],10);
 
   const layer=id=>{const g=el('g',{id:'L-'+id},svg); g.style.display=(S.layers[id]===undefined?LAYERS.find(l=>l[0]===id)[2]:S.layers[id])?'':'none'; return g};
@@ -705,7 +705,8 @@ function drawPlan(){
   F(50,230,220,90,['Диван','Sofa']); F(110,150,100,50,['журн. стол','stočić']); F(160,0,180,40,['ТВ-тумба','TV komoda']);
   F(0,370,60,170,['стол','sto']); F(105,536,70,14,'',{fill:'none','stroke-dasharray':'3 2'});
   FT(140,530,['радиатор (перенос летом)','radijator (premeštanje leti)'],9);
-  F(14,640,200,160,['Кровать 160×200','Krevet 160×200']); F(14,620,40,20,''); F(14,800,40,20,''); F(213,800,50,78,['комод','komoda']);
+  F(0,573,150,60,['шкаф 150×60','orman 150×60']); F(55,680,208,166,['Кровать 160×200','Krevet 160×200']); F(257,680,6,166,'');
+  F(0,813,6,65,'',{fill:css('--lan')}); FT(36,868,['столик','stočić'],9); F(78,873,80,7,'',{fill:'none','stroke-dasharray':'3 2'}); FT(118,866,['радиатор','radijator'],9);
   F(600,680,90,190,['Кровать 90×190','Krevet 90×190']); F(520,820,80,58,['стол','sto']);
   F(279,818,60,60,['стир.+суш.','veš+suš.']); F(398,751,45,50,['раков.','lavabo']); F(381,702,62,36,['унитаз','WC']);
   F(423,680,20,20,'',{fill:'none'}); F(440,704,3,32,'',{fill:css('--spec')});

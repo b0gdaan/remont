@@ -1,4 +1,4 @@
-/* 3D models: kitchen and bathroom, with dimension labels, RU/SR.
+/* 3D models: kitchen, bathroom and bedroom, with dimension labels, RU/SR.
    Generated from 3d.src.js: scene code comes from remont/kuhnya/kuhinja-3d.html and remont/vannaya/vannaya-3d.html */
 (function(){
 const tr=p=>((typeof LANG!=='undefined'&&LANG==='sr')?p[1]:p[0]);
@@ -432,6 +432,88 @@ function buildBath(){
 }
 
 /* ---------- UI ---------- */
+/* ---------- bedroom ---------- */
+function buildBedroom(){
+  const v=makeViewer({fov:42,light:[300,520,-150],tgt:[125,40,160],view:[1.5708,0.42,640],lim:{ph:[0.02,1.5],rad:[220,1000]},labelH:9,aspect:0.95});
+  const B=(...a)=>v.B(...a);
+  const WALL=0xe9e6e0,FLOOR=0xcbbd9f,WARD=0xf1efe9,BED=0xb9a48a,MAT=0xf6f3ec,PIL=0xffffff,RAD=0xdcdcd6,GLASS=0x9fd0f0,TAB=0x8fb3d9,SOCK=0xffcc33,DOOR=0xd8cfc0;
+  const RX=263, RL=307, UPX=225, UPZ=107, WD=60, WL=150, BLEN=208;
+  let BW=160, doorOpen=false;
+  const frame=()=>BW+6, bz0=UPZ, bz1=()=>UPZ+frame(), bx0=RX-BLEN;
+  function build(){
+    v.clear();
+    // floor (L-shape)
+    B(0,UPX,-1,0,0,UPZ,FLOOR,false); B(0,RX,-1,0,UPZ,RL,FLOOR,false);
+    // walls
+    B(-12,0,0,258,-16,RL+18,WALL);                     // left
+    B(-12,UPX+8,0,258,-16,0,WALL);                     // top (to loggia)
+    B(UPX,UPX+8,0,210,0,6,WALL,{op:.45}); B(UPX,UPX+8,0,210,85,UPZ,WALL,{op:.45}); B(UPX+8,RX+15,0,110,99,UPZ,WALL,{op:.45});
+    B(RX,RX+15,0,110,UPZ,RL,WALL,{op:.45});            // to bathroom (cut at 110)
+    B(-12,RX+15,0,90,RL,RL+18,WALL,{op:.45});          // window wall (cut under the sill)
+    B(73,162,89,91,RL+2,RL+16,GLASS);                  // window opening
+    B(78,158,12,68,RL-6,RL+8,RAD);                     // old radiator in niche
+    for(let x=84;x<156;x+=8) B(x,x+3,14,66,RL-7,RL-6,0xc8c8c0,false);
+    // door 79
+    if(doorOpen) B(UPX+4-79,UPX+4,0,203,83,87,DOOR); else B(UPX+2,UPX+6,0,203,6,85,DOOR);
+    // wardrobe
+    B(0,WL,0,236,0,WD,WARD); B(WL/3,WL/3+0.5,4,232,WD,WD+0.6,0x999999,false); B(2*WL/3,2*WL/3+0.5,4,232,WD,WD+0.6,0x999999,false);
+    // fold-down table on left wall (folded)
+    B(0,4,45,77,240,305,TAB);
+    // bed, head to the bathroom wall
+    const f=frame();
+    B(bx0,RX,0,28,bz0,bz0+f,BED); B(RX-6,RX,0,95,bz0,bz0+f,BED);
+    B(bx0+3,RX-6,28,48,bz0+3,bz0+f-3,MAT);
+    const pw=Math.min(70,(f-12)/2); B(RX-50,RX-8,48,58,bz0+5,bz0+5+pw,PIL); B(RX-50,RX-8,48,58,bz0+f-5-pw,bz0+f-5,PIL);
+    // sockets at the headboard
+    [bz0+6,bz0+f-14].forEach(z=>B(RX-1,RX,100,110,z,z+8,SOCK,false));
+    // dims
+    const X=[4,0,0],Z=[0,0,4],Y=[4,0,0];
+    v.dim([0,0,RL+34],[RX,0,RL+34],()=>RX+CM(),Z);
+    v.dim([-28,0,0],[-28,0,RL],()=>RL+CM(),X);
+    v.dim([0,240,WD+4],[WL,240,WD+4],()=>tr(['шкаф ','orman '])+WL,Z);
+    v.dim([WL+6,240,0],[WL+6,240,WD],String(WD),X);
+    v.dim([bx0,60,bz1()+4],[RX,60,bz1()+4],String(BLEN),Z);
+    v.dim([bx0-4,60,bz0],[bx0-4,60,bz1()],String(f),X);
+    v.dim([0,3,190],[bx0,3,190],()=>tr(['проход ','prolaz '])+bx0,Z);
+    v.dim([110,3,WD],[110,3,bz0],()=>tr(['проход ','prolaz '])+(bz0-WD),X);
+    const bp=RL-bz1(); if(bp>0) v.dim([215,3,bz1()],[215,3,RL],()=>tr(['до окна ','do prozora '])+bp,X);
+    v.dim([UPX+10,215,6],[UPX+10,215,85],()=>tr(['дверь ','vrata '])+'79',X);
+    v.drawDims(); v.upd();
+  }
+  function checks(){
+    const out=[], f=frame(), bp=RL-UPZ-f, rp=bp-6;
+    out.push([[`Шкаф ${WL} × ${WD} у стены к лоджии кончается до двери: створка проходит в ~4 см от угла шкафа.`,`Orman ${WL} × ${WD} uz zid prema lođi završava se pre vrata: krilo prolazi ~4 cm od ugla ormana.`],'ok']);
+    out.push([[`Изголовье у стены ванной, сбоку от входа проход ${bx0} см вдоль левой стены, к шкафу ${UPZ-WD} см.`,`Uzglavlje uz zid kupatila, pored ulaza prolaz ${bx0} cm uz levi zid, do ormana ${UPZ-WD} cm.`],'ok']);
+    if(bp<0) out.push([[`Кровать ${BW} × 200 не влезает: не хватает ${-bp} см до стены с окном.`,`Krevet ${BW} × 200 ne staje: fali ${-bp} cm do zida sa prozorom.`],'bad']);
+    else if(rp<25) out.push([[`Кровать ${BW} × 200 встаёт почти вплотную к окну: до стены ${bp} см, до радиатора ~${Math.max(0,rp)}. Ходить с этой стороны нельзя, радиатор закрыт.`,`Krevet ${BW} × 200 staje skoro uz prozor: do zida ${bp} cm, do radijatora ~${Math.max(0,rp)}. Sa te strane se ne može prolaziti, radijator je zaklonjen.`],'bad']);
+    else out.push([[`Кровать ${BW} × 200 влезает: со стороны окна ${bp} см до стены и ~${rp} до радиатора. Узко, но лечь и заправить можно.`,`Krevet ${BW} × 200 staje: sa strane prozora ${bp} cm do zida i ~${rp} do radijatora. Usko, ali može da se legne i namesti krevet.`],'warn']);
+    out.push([['Откидной столик у окна на левой стене: в разложенном виде ~50 см, проход 55 у ног кровати это позволяет.','Sklopivi stočić kod prozora na levom zidu: rasklopljen ~50 cm, prolaz od 55 kod nogu kreveta to dozvoljava.'],'ok']);
+    return out;
+  }
+  build();
+  return {v,
+    title:['Спальня — 3D','Spavaća soba — 3D'],
+    sub:()=>tr(['Самая большая кровать, которая нормально встаёт, 160 × 200. Изголовье у стены ванной, шкаф 150 × 60 у стены к лоджии слева от двери, откидной столик на левой стене у окна, старый радиатор в нише под окном. Комод убран. Размеры с плана ±5 см, перед покупкой перемерить, особенно от стены ванной до стены с окном.',
+      'Najveći krevet koji normalno staje je 160 × 200. Uzglavlje uz zid kupatila, orman 150 × 60 uz zid prema lođi levo od vrata, sklopivi stočić na levom zidu kod prozora, stari radijator u niši ispod prozora. Komoda je uklonjena. Dimenzije sa plana ±5 cm, pre kupovine izmeriti, posebno od zida kupatila do zida sa prozorom.']),
+    options:[[['Кровать:','Krevet:'],[160,180,200].map(w=>[[w+' × 200',w+' × 200'],()=>BW===w,()=>{BW=w;build()}])]],
+    checks,
+    views:[[['Как на плане','Kao na planu'],[1.5708,0.42,640]],[['Сверху','Odozgo'],[1.5708,0.02,680]],[['От двери','Od vrata'],[-0.35,1.05,470]],[['Угол','Ugao'],[0.75,0.85,560]]],
+    toggles:[[['Открыть дверь','Otvori vrata'],['Закрыть дверь','Zatvori vrata'],()=>doorOpen,x=>{doorOpen=x;build()}]],
+    legend:[['#b9a48a',['Кровать','Krevet']],['#f1efe9',['Шкаф','Orman']],['#8fb3d9',['Откидной столик (сложен)','Sklopivi stočić (sklopljen)']],['#dcdcd6',['Радиатор в нише','Radijator u niši']],['#ffcc33',['Розетки над изголовьем по бокам, h=100','Utičnice iznad uzglavlja sa strane, h=100']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    rows:()=>[
+      [['Комната: от стены к лоджии до окна / от левой стены до ванной','Soba: od zida prema lođi do prozora / od levog zida do kupatila'],'307 / 263'],
+      [['Верхняя часть у двери уже: до двери','Gornji deo kod vrata je uži: do vrata'],'225'],
+      [['Кровать 160 × 200, с каркасом','Krevet 160 × 200, sa okvirom'],'166 × 208'],
+      [['Проход вдоль левой стены (у ног)','Prolaz uz levi zid (kod nogu)'],'55'],
+      [['Проход перед шкафом','Prolaz ispred ormana'],'47'],
+      [['Со стороны окна до стены / до радиатора','Sa strane prozora do zida / do radijatora'],'34 / ~28'],
+      [['Кровать 180 × 200: со стороны окна','Krevet 180 × 200: sa strane prozora'],'14'],
+      [['Кровать 200 × 200','Krevet 200 × 200'],tr(['не влезает','ne staje'])],
+      [['Шкаф у стены к лоджии, до двери (распашные дверцы 50 или купе)','Orman uz zid prema lođi, do vrata (krilna vrata 50 ili klizna)'],'150 × 60 × 236'],
+    ],
+    relabel(){v.drawDims(); v.upd();}};
+}
+
 function ikeaHTML(G){
   const sr=typeof LANG!=='undefined'&&LANG==='sr';
   const n=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,sr?'.':' ');
@@ -489,7 +571,7 @@ function start(){
   const root=document.getElementById('m3d-body');
   const load=document.createElement('p'); load.className='muted'; load.textContent=tr(['Загружаю 3D…','Učitavam 3D…']); root.appendChild(load);
   const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-  sc.onload=()=>{load.remove(); const k=buildKitchen(), b=buildBath(); models=[k,b]; card(root,k); card(root,b); models.forEach(m=>m.v.resize());};
+  sc.onload=()=>{load.remove(); const k=buildKitchen(), b=buildBath(), r=buildBedroom(); models=[k,b,r]; card(root,k); card(root,b); card(root,r); models.forEach(m=>m.v.resize());};
   sc.onerror=()=>{load.textContent=tr(['Не удалось загрузить 3D. Проверьте интернет и обновите страницу.','3D nije učitan. Proverite internet i osvežite stranicu.'])};
   document.head.appendChild(sc);
 }
