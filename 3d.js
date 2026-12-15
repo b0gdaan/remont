@@ -437,7 +437,7 @@ function buildBedroom(){
   const v=makeViewer({fov:42,light:[300,520,-150],tgt:[125,40,160],view:[1.5708,0.42,640],lim:{ph:[0.02,1.5],rad:[220,1000]},labelH:9,aspect:0.95});
   const B=(...a)=>v.B(...a);
   const WALL=0xe9e6e0,FLOOR=0xcbbd9f,WARD=0xf1efe9,BED=0xb9a48a,MAT=0xf6f3ec,PIL=0xffffff,RAD=0xdcdcd6,GLASS=0x9fd0f0,TAB=0x8fb3d9,SOCK=0xffcc33,DOOR=0xd8cfc0;
-  const RX=263, RL=307, UPX=225, UPZ=107, WD=60, WL=150, BLEN=208;
+  const RX=249, RL=305, UPX=211, UPZ=105, WD=60, WL=130, BLEN=208;   // по чертежу IDR
   let BW=160, doorOpen=false;
   const frame=()=>BW+6, bz0=UPZ, bz1=()=>UPZ+frame(), bx0=RX-BLEN;
   function build(){
@@ -450,9 +450,9 @@ function buildBedroom(){
     B(UPX,UPX+8,0,210,0,6,WALL,{op:.45}); B(UPX,UPX+8,0,210,85,UPZ,WALL,{op:.45}); B(UPX+8,RX+15,0,110,99,UPZ,WALL,{op:.45});
     B(RX,RX+15,0,110,UPZ,RL,WALL,{op:.45});            // to bathroom (cut at 110)
     B(-12,RX+15,0,90,RL,RL+18,WALL,{op:.45});          // window wall (cut under the sill)
-    B(73,162,89,91,RL+2,RL+16,GLASS);                  // window opening
-    B(78,158,12,68,RL-6,RL+8,RAD);                     // old radiator in niche
-    for(let x=84;x<156;x+=8) B(x,x+3,14,66,RL-7,RL-6,0xc8c8c0,false);
+    B(58,147,89,91,RL+2,RL+16,GLASS);                  // window opening
+    B(63,143,12,68,RL-6,RL+8,RAD);                     // old radiator in niche
+    for(let x=69;x<141;x+=8) B(x,x+3,14,66,RL-7,RL-6,0xc8c8c0,false);
     // door 79
     if(doorOpen) B(UPX+4-79,UPX+4,0,203,6,10,DOOR); else B(UPX+2,UPX+6,0,203,6,85,DOOR);
     // wardrobe
@@ -482,34 +482,34 @@ function buildBedroom(){
   }
   function checks(){
     const out=[], f=frame(), bp=RL-UPZ-f, rp=bp-6;
-    out.push([[`Дверь перевешена: петли со стороны шкафа, открывается внутрь. Открытая ложится вдоль стены к лоджии и встаёт ровно в торец шкафа ${WL} см: нужен ограничитель, чтобы ручка не била в шкаф (или шкаф 140). До кровати створка не достаёт ~22 см, проходы не меняются.`,`Vrata su preokrenuta: šarke sa strane ormana, otvaraju se unutra. Otvoreno krilo legne uz zid prema lođi i dođe tačno do bočne strane ormana od ${WL} cm: treba graničnik da kvaka ne udara u orman (ili orman 140). Do kreveta krilo ne dolazi ~22 cm, prolazi se ne menjaju.`],'warn']);
+    out.push([[`Дверь на петлях со стороны шкафа, открывается внутрь. От левой стены до двери ${UPX} см, створка 79, поэтому шкаф максимум ~130: открытая дверь ложится вдоль стены и не доходит до шкафа ${UPX+4-79-WL} см. Шкаф 150 не влезает: дверь будет упираться в него и открываться только примерно наполовину.`,`Vrata sa šarkama sa strane ormana, otvaraju se unutra. Od levog zida do vrata ${UPX} cm, krilo 79, zato je orman najviše ~130: otvorena vrata legnu uz zid i ne dolaze do ormana ${UPX+4-79-WL} cm. Orman 150 ne staje: vrata bi udarala u njega i otvarala se samo otprilike do pola.`],'warn']);
     out.push([[`Изголовье у стены ванной, сбоку от входа проход ${bx0} см вдоль левой стены, к шкафу ${UPZ-WD} см.`,`Uzglavlje uz zid kupatila, pored ulaza prolaz ${bx0} cm uz levi zid, do ormana ${UPZ-WD} cm.`],'ok']);
     if(bp<0) out.push([[`Кровать ${BW} × 200 не влезает: не хватает ${-bp} см до стены с окном.`,`Krevet ${BW} × 200 ne staje: fali ${-bp} cm do zida sa prozorom.`],'bad']);
     else if(rp<25) out.push([[`Кровать ${BW} × 200 встаёт почти вплотную к окну: до стены ${bp} см, до радиатора ~${Math.max(0,rp)}. Ходить с этой стороны нельзя, радиатор закрыт.`,`Krevet ${BW} × 200 staje skoro uz prozor: do zida ${bp} cm, do radijatora ~${Math.max(0,rp)}. Sa te strane se ne može prolaziti, radijator je zaklonjen.`],'bad']);
     else out.push([[`Кровать ${BW} × 200 влезает: со стороны окна ${bp} см до стены и ~${rp} до радиатора. Узко, но лечь и заправить можно.`,`Krevet ${BW} × 200 staje: sa strane prozora ${bp} cm do zida i ~${rp} do radijatora. Usko, ali može da se legne i namesti krevet.`],'warn']);
-    out.push([['Откидной столик у окна на левой стене: в разложенном виде ~50 см, проход 55 у ног кровати это позволяет.','Sklopivi stočić kod prozora na levom zidu: rasklopljen ~50 cm, prolaz od 55 kod nogu kreveta to dozvoljava.'],'ok']);
+    out.push([[`Откидной столик у окна на левой стене: проход у ног кровати всего ${bx0} см, поэтому столик не глубже ~35 см и складывать после работы.`,`Sklopivi stočić kod prozora na levom zidu: prolaz kod nogu kreveta je samo ${bx0} cm, zato stočić najviše ~35 cm dubine i sklapati ga posle rada.`],'warn']);
     return out;
   }
   build();
   return {v,
     title:['Спальня — 3D','Spavaća soba — 3D'],
-    sub:()=>tr(['Самая большая кровать, которая нормально встаёт, 160 × 200. Изголовье у стены ванной, шкаф 150 × 60 у стены к лоджии слева от двери, дверь на петлях со стороны шкафа, откидной столик на левой стене у окна, старый радиатор в нише под окном. Комод убран. Размеры с плана ±5 см, перед покупкой перемерить, особенно от стены ванной до стены с окном.',
-      'Najveći krevet koji normalno staje je 160 × 200. Uzglavlje uz zid kupatila, orman 150 × 60 uz zid prema lođi levo od vrata, vrata sa šarkama sa strane ormana, sklopivi stočić na levom zidu kod prozora, stari radijator u niši ispod prozora. Komoda je uklonjena. Dimenzije sa plana ±5 cm, pre kupovine izmeriti, posebno od zida kupatila do zida sa prozorom.']),
+    sub:()=>tr(['Самая большая кровать, которая нормально встаёт, 160 × 200. Изголовье у стены ванной, шкаф 130 × 60 у стены к лоджии слева от двери, дверь на петлях со стороны шкафа, откидной столик на левой стене у окна, старый радиатор в нише под окном. Комод убран. Размеры по чертежу IDR (комната 249 × 305), перед покупкой перемерить, особенно от стены ванной до стены с окном.',
+      'Najveći krevet koji normalno staje je 160 × 200. Uzglavlje uz zid kupatila, orman 130 × 60 uz zid prema lođi levo od vrata, vrata sa šarkama sa strane ormana, sklopivi stočić na levom zidu kod prozora, stari radijator u niši ispod prozora. Komoda je uklonjena. Dimenzije po IDR crtežu (soba 249 × 305), pre kupovine izmeriti, posebno od zida kupatila do zida sa prozorom.']),
     options:[[['Кровать:','Krevet:'],[160,180,200].map(w=>[[w+' × 200',w+' × 200'],()=>BW===w,()=>{BW=w;build()}])]],
     checks,
     views:[[['Как на плане','Kao na planu'],[1.5708,0.42,640]],[['Сверху','Odozgo'],[1.5708,0.02,680]],[['От двери','Od vrata'],[-0.35,1.05,470]],[['Угол','Ugao'],[0.75,0.85,560]]],
     toggles:[[['Открыть дверь','Otvori vrata'],['Закрыть дверь','Zatvori vrata'],()=>doorOpen,x=>{doorOpen=x;build()}]],
     legend:[['#b9a48a',['Кровать','Krevet']],['#f1efe9',['Шкаф','Orman']],['#8fb3d9',['Откидной столик (сложен)','Sklopivi stočić (sklopljen)']],['#dcdcd6',['Радиатор в нише','Radijator u niši']],['#ffcc33',['Розетки над изголовьем по бокам, h=100','Utičnice iznad uzglavlja sa strane, h=100']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     rows:()=>[
-      [['Комната: от стены к лоджии до окна / от левой стены до ванной','Soba: od zida prema lođi do prozora / od levog zida do kupatila'],'307 / 263'],
-      [['Верхняя часть у двери уже: до двери','Gornji deo kod vrata je uži: do vrata'],'225'],
+      [['Комната: от стены к лоджии до окна / от левой стены до ванной','Soba: od zida prema lođi do prozora / od levog zida do kupatila'],'305 / 249'],
+      [['Верхняя часть у двери уже: до двери','Gornji deo kod vrata je uži: do vrata'],'211'],
       [['Кровать 160 × 200, с каркасом','Krevet 160 × 200, sa okvirom'],'166 × 208'],
-      [['Проход вдоль левой стены (у ног)','Prolaz uz levi zid (kod nogu)'],'55'],
-      [['Проход перед шкафом','Prolaz ispred ormana'],'47'],
+      [['Проход вдоль левой стены (у ног)','Prolaz uz levi zid (kod nogu)'],'41'],
+      [['Проход перед шкафом','Prolaz ispred ormana'],'45'],
       [['Со стороны окна до стены / до радиатора','Sa strane prozora do zida / do radijatora'],'34 / ~28'],
       [['Кровать 180 × 200: со стороны окна','Krevet 180 × 200: sa strane prozora'],'14'],
       [['Кровать 200 × 200','Krevet 200 × 200'],tr(['не влезает','ne staje'])],
-      [['Шкаф у стены к лоджии, до двери (распашные дверцы 50 или купе)','Orman uz zid prema lođi, do vrata (krilna vrata 50 ili klizna)'],'150 × 60 × 236'],
+      [['Шкаф у стены к лоджии, до двери (распашные дверцы 50 или купе)','Orman uz zid prema lođi, do vrata (krilna vrata 50 ili klizna)'],'130 × 60 × 236'],
     ],
     relabel(){v.drawDims(); v.upd();}};
 }
