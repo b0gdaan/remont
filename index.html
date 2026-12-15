@@ -125,7 +125,7 @@ details.lay .layers{margin-top:8px}
   #people-t td.ck{float:right;width:auto}
 }
 </style>
-<script src="3d.js?v=20261215e"></script>
+<script src="3d.js?v=20261215f"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
@@ -588,6 +588,11 @@ const SOCK=[
  [300,592,1,['Коридор: пылесос или база робота','Hodnik: usisivač ili baza robota'],'cor'],
  [40,372,3,['Рабочая комната: под столом на стене, 3 розетки, h=30','Radna soba: ispod stola na zidu, 3 utičnice, h=30'],'log'],
  [140,372,3,['Рабочая комната: под столом на стене, 3 розетки, h=30','Radna soba: ispod stola na zidu, 3 utičnice, h=30'],'log'],
+ [14,392,3,['Рабочая комната: над столом, 3 розетки, h=90','Radna soba: iznad stola, 3 utičnice, h=90'],'log'],
+ [166,392,3,['Рабочая комната: над столом, 3 розетки, h=90','Radna soba: iznad stola, 3 utičnice, h=90'],'log'],
+ [8,508,2,['Рабочая комната: у мини-комода, h=30','Radna soba: kod mini komode, h=30'],'log'],
+ [40,343,2,['Со стороны гостиной: у проигрывателя, h=116','Sa strane dnevne sobe: kod gramofona, h=116'],'big'],
+ [110,343,1,['Со стороны гостиной: проектор, h=196','Sa strane dnevne sobe: projektor, h=196'],'big'],
  [256,686,2,['Спальня: над изголовьем со стороны шкафа, h=100','Spavaća: iznad uzglavlja sa strane ormana, h=100'],'bed'],
  [256,838,2,['Спальня: над изголовьем со стороны окна, h=100','Spavaća: iznad uzglavlja sa strane prozora, h=100'],'bed'],
  [10,800,2,['Спальня: у откидного столика','Spavaća: kod sklopivog stočića'],'bed'],
@@ -702,6 +707,8 @@ function drawPlan(){
   F(0,331,183,20,['полки до потолка','police do plafona']); F(0,291,183,40,['стол 183×40','sto 183×40']);
   el('path',{d:'M0 364 L170 364 L170 404 A40 40 0 0 1 130 444 L0 444 Z',fill:furn,stroke:fi},gf); FT(85,418,['стол 170×80','sto 170×80']);
   el('rect',{x:0,y:364,width:183,height:20,fill:'none',stroke:fi,'stroke-dasharray':'3 2'},gf);
+  el('rect',{x:48,y:446,width:120,height:100,rx:4,fill:'none',stroke:fi,'stroke-dasharray':'4 3'},gf); FT(150,458,['коврик','tepih'],8);
+  F(2,454,40,40,['комод','komoda']);
   el('circle',{cx:88,cy:484,r:25,fill:furn,stroke:fi},gf); FT(88,488,['кресло','fotelja'],9);
   el('line',{x1:186,y1:364,x2:186,y2:557,stroke:muted,'stroke-width':2,'stroke-dasharray':'2 4'},gf); FT(186,360,['штора','zavesa'],9);
   el('line',{x1:30,y1:544,x2:130,y2:544,stroke:ink,'stroke-width':3},gf); FT(60,538,['турник','vratilo'],9); F(105,536,70,14,'',{fill:'none','stroke-dasharray':'3 2'});

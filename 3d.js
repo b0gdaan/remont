@@ -577,8 +577,13 @@ function buildLoggia(){
     // minimal wall-mounted pull-up bar on the opposite wall (to the bedroom)
     [30,130].forEach(x=>{B(x-3,x+3,200,226,D-2,D,BLK); B(x-1.5,x+1.5,214,218,D-52,D-2,BLK,false);});
     {const g=new THREE.CylinderGeometry(1.6,1.6,112,12); g.rotateZ(Math.PI/2); const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:BLK})); m.position.set(80,216,D-52); v.root.add(m);}
-    // sockets under the desk + LAN
-    [40,140].forEach(x=>B(x,x+12,30,38,0,1,SOCK,false)); B(90,96,30,38,0,1,0x7a4fd0,false);
+    // rug under the chair, mini chest of drawers left of the chair with a backpack on top
+    B(48,168,0,1,82,182,0x8d8f93,false);
+    B(2,42,0,60,90,130,0xf1efe9); [14,30,46].forEach(y=>B(4,40,y,y+0.6,130,130.4,0x999999,false)); [9,25,41].forEach(y=>B(20,24,y,y+1.5,130,131.5,BLK,false));
+    B(8,36,60,100,98,120,0x46536b); B(11,33,64,86,120,123,0x3c475c,false); B(16,28,100,104,106,112,0x46536b,false);
+    // sockets: under the desk, above the desk, by the chest; LAN
+    [40,140].forEach(x=>B(x,x+12,30,38,0,1,SOCK,false)); [12,160].forEach(x=>B(x,x+12,86,94,0,1,SOCK,false)); B(0,1,30,38,138,146,SOCK,false); B(90,96,30,38,0,1,0x7a4fd0,false);
+    [[20,116],[98,196]].forEach(([x,y])=>B(x,x+8,y,y+8,-T-1,-T,SOCK,false));
     // curtain on a ceiling track along the open side
     B(W+3,W+5,H-4,H-2,0,D,0x999999,false);
     if(cur) B(W+2,W+5,2,H-6,0,D,CUR,{op:.8}); else B(W+1,W+7,2,H-6,D-18,D-2,CUR,{op:.55});
@@ -605,6 +610,7 @@ function buildLoggia(){
       'Staklene pregrade se uklanjaju, ostaje donji deo zida od 13 cm prema velikoj sobi. Na njemu orman sa policama do plafona: sa strane sobe knjige, cveće, gramofon sa pločama (110), projektor (190) i sto-daska od 40 cm celom dužinom (183) na ugaonim nosačima, sa strane radne sobe police iznad stola. Sto 170 × 80 bez nogu: čvrsto se kači na taj zid na dva čelična ugaona nosača na krajevima (u sredini slobodno za noge) i bočno na zid sa prozorom, ugao sa strane ulaza je zaobljen (R 40). Police su lagane: daske na tankim tamnim nosačima, dubina 20. Ulaz je sa strane trpezarije, tamo zavesa na plafonskoj šini. Fotelja kao na fotografiji. Na zidu prema spavaćoj sobi minimalističko zidno vratilo. Dimenzije po IDR crtežu: lođa 183 × 194, zid 13, parapet prozora lođe 80, plafon 258.']),
     checks:()=>[
       [['За столом остаётся 114 см: кресло на колёсах отъезжает свободно, до старого радиатора ~60.','Iza stola ostaje 114 cm: fotelja na točkićima se slobodno pomera, do starog radijatora ~60.'],'ok'],
+      [['Мини-комод 40 × 40 стоит слева от кресла, между ним и креслом ~20 см, ящики выдвигаются в проход.','Mini komoda 40 × 40 je levo od fotelje, između nje i fotelje ~20 cm, fioke se izvlače u prolaz.'],'ok'],
       [['Турник на 216 см, над радиатором и за креслом: с потолком 258 над перекладиной ~42 см, для подтягиваний хватает (подбородок над перекладиной), ноги поджать.','Vratilo na 216 cm, iznad radijatora i iza fotelje: sa plafonom 258 iznad šipke ~42 cm, dovoljno za zgibove (brada iznad šipke), noge saviti.'],'ok'],
       [['Полки над столом начинаются с 140 см, монитор на кронштейне (до ~130) под ними помещается.','Police iznad stola počinju od 140 cm, monitor na nosaču (do ~130) staje ispod njih.'],'ok'],
       [['Со стороны комнаты полки 20 + стол 40 = 60 см от стены. Диван, ТВ и журнальный столик из гостиной убраны, перед столом место для стульев.','Sa strane sobe police 20 + sto 40 = 60 cm od zida. Sofa, TV i stočić su uklonjeni iz dnevne sobe, ispred stola ima mesta za stolice.'],'ok'],
@@ -612,7 +618,7 @@ function buildLoggia(){
     ],
     views:[[['Угол','Ugao'],[0.8,0.9,500]],[['Со стороны рабочей комнаты','Sa strane radne sobe'],[1.5708,0.75,520]],[['Со стороны большой комнаты','Sa strane velike sobe'],[-1.5708,1.1,520]],[['Сверху','Odozgo'],[1.5708,0.02,560]]],
     toggles:[[['Задёрнуть штору','Navuci zavesu'],['Открыть штору','Razvuci zavesu'],()=>cur,x=>{cur=x;build()}]],
-    legend:[['#f4f2ee',['Полки и стол','Police i sto']],['#2a2a2a',['Стойки полок, угольники, турник','Nosači polica, ugaoni nosači, vratilo']],['#c9a77c',['Стол-доска со стороны комнаты','Sto-daska sa strane sobe']],['#5a3b28',['Проигрыватель пластинок','Gramofon']],['#dcdcdc',['Проектор','Projektor']],['#8a4a2a',['Кресло','Fotelja']],['#eee6d6',['Штора','Zavesa']],['#dcdcd6',['Старый радиатор (перенос летом)','Stari radijator (premeštanje leti)']],['#ffcc33',['Розетки под столом, h=30','Utičnice ispod stola, h=30']],['#7a4fd0',['LAN','LAN']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#f4f2ee',['Полки и стол','Police i sto']],['#2a2a2a',['Стойки полок, угольники, турник','Nosači polica, ugaoni nosači, vratilo']],['#c9a77c',['Стол-доска со стороны комнаты','Sto-daska sa strane sobe']],['#5a3b28',['Проигрыватель пластинок','Gramofon']],['#dcdcdc',['Проектор','Projektor']],['#8a4a2a',['Кресло','Fotelja']],['#eee6d6',['Штора','Zavesa']],['#dcdcd6',['Старый радиатор (перенос летом)','Stari radijator (premeštanje leti)']],['#ffcc33',['Розетки','Utičnice']],['#8d8f93',['Коврик под кресло','Tepih ispod fotelje']],['#46536b',['Рюкзак на мини-комоде','Ranac na mini komodi']],['#7a4fd0',['LAN','LAN']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     rows:()=>[
       [['Бывшая лоджия внутри (по IDR)','Bivša lođa iznutra (po IDR)'],'183 × 194'],
       [['Стена к большой комнате, остаётся нижняя часть','Zid prema velikoj sobi, ostaje donji deo'],'13'],
@@ -623,7 +629,10 @@ function buildLoggia(){
       [['Подоконник окон лоджии (по IDR)','Parapet prozora lođe (po IDR)'],'80'],
       [['Полки над столом: глубина / от пола до потолка','Police iznad stola: dubina / od poda do plafona'],'20 / 140–258'],
       [['Стол на 2 стальных угольниках по краям (вынос ~60) + крепление к стене с окном, без ножек, скругление угла у входа R 40, высота','Sto na 2 čelična ugaona nosača na krajevima (~60) + kačenje na zid sa prozorom, bez nogu, zaobljen ugao kod ulaza R 40, visina'],'170 × 80, h 75'],
-      [['Розетки под столом 2 × 3 + LAN, h=30','Utičnice ispod stola 2 × 3 + LAN, h=30'],'30'],
+      [['Розетки рабочего места: под столом 2 × 3 (h 30, ПК, зарядки) + над столом 2 × 3 (h 90, лампа, телефон) + у комода 2 (h 30) + LAN','Utičnice radnog mesta: ispod stola 2 × 3 (h 30, PC, punjači) + iznad stola 2 × 3 (h 90, lampa, telefon) + kod komode 2 (h 30) + LAN'],'14'],
+      [['Розетки со стороны комнаты: у проигрывателя 2 (h 116), у проектора 1 (h 196), у стола-доски 2','Utičnice sa strane sobe: kod gramofona 2 (h 116), kod projektora 1 (h 196), kod stola-daske 2'],'5'],
+      [['Мини-комод слева от кресла (рюкзак сверху): ширина × глубина × высота','Mini komoda levo od fotelje (ranac odozgo): širina × dubina × visina'],'40 × 40 × 60'],
+      [['Коврик под кресло (чтобы не скрипело и не царапало пол)','Tepih ispod fotelje (da ne škripi i ne grebe pod)'],'120 × 100'],
       [['Турник настенный минималистичный на стене к спальне: ширина 112, вынос 50, высота (крепить в бетон анкерами)','Zidno vratilo, minimalističko, na zidu prema spavaćoj sobi: širina 112, odmak 50, visina (anker u beton)'],'216'],
       [['Штора на потолочном карнизе вдоль открытой стороны','Zavesa na plafonskoj šini duž otvorene strane'],'194'],
     ],
