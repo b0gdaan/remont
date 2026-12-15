@@ -125,7 +125,7 @@ details.lay .layers{margin-top:8px}
   #people-t td.ck{float:right;width:auto}
 }
 </style>
-<script src="3d.js?v=20261215g"></script>
+<script src="3d.js?v=20261215h"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
@@ -589,8 +589,8 @@ const SOCK=[
  [118,372,2,['Рабочая комната: у мини-ПК на полке над столом, h=195','Radna soba: kod mini PC na polici iznad stola, h=195'],'log'],
  [14,392,3,['Рабочая комната: над столом, 3 розетки, h=90','Radna soba: iznad stola, 3 utičnice, h=90'],'log'],
  [166,392,3,['Рабочая комната: над столом, 3 розетки, h=90','Radna soba: iznad stola, 3 utičnice, h=90'],'log'],
- [8,482,1,['Рабочая комната: база робота-пылесоса под комодом, h=8','Radna soba: baza robot usisivača ispod komode, h=8'],'log'],
- [8,506,2,['Рабочая комната: над мини-комодом, h=75','Radna soba: iznad mini komode, h=75'],'log'],
+[8,542,1,['Рабочая комната: база робота-пылесоса под комодом, h=8','Radna soba: baza robot usisivača ispod komode, h=8'],'log'],
+ [8,516,2,['Рабочая комната: над мини-комодом, h=70','Radna soba: iznad mini komode, h=70'],'log'],
  [40,343,2,['Со стороны гостиной: у проигрывателя, h=116','Sa strane dnevne sobe: kod gramofona, h=116'],'big'],
  [110,343,1,['Со стороны гостиной: проектор, h=196','Sa strane dnevne sobe: projektor, h=196'],'big'],
  [256,686,2,['Спальня: над изголовьем со стороны шкафа, h=100','Spavaća: iznad uzglavlja sa strane ormana, h=100'],'bed'],
@@ -708,10 +708,10 @@ function drawPlan(){
   el('path',{d:'M0 364 L170 364 L170 404 A40 40 0 0 1 130 444 L0 444 Z',fill:furn,stroke:fi},gf); FT(85,418,['стол 170×80','sto 170×80']);
   el('rect',{x:0,y:364,width:183,height:20,fill:'none',stroke:fi,'stroke-dasharray':'3 2'},gf);
   el('rect',{x:58,y:446,width:120,height:100,rx:4,fill:'none',stroke:fi,'stroke-dasharray':'4 3'},gf); FT(150,458,['коврик','tepih'],8);
-  F(0,454,50,50,['комод+робот','komoda+robot']);
+  F(0,507,50,50,['комод+робот','komoda+robot']);
   el('circle',{cx:100,cy:484,r:25,fill:furn,stroke:fi},gf); FT(100,488,['кресло','fotelja'],9);
   el('line',{x1:186,y1:364,x2:186,y2:557,stroke:muted,'stroke-width':2,'stroke-dasharray':'2 4'},gf); FT(186,360,['штора','zavesa'],9);
-  el('line',{x1:30,y1:544,x2:130,y2:544,stroke:ink,'stroke-width':3},gf); FT(60,538,['турник','vratilo'],9); F(105,536,70,14,'',{fill:'none','stroke-dasharray':'3 2'});
+  el('line',{x1:30,y1:544,x2:130,y2:544,stroke:ink,'stroke-width':3},gf); FT(90,538,['турник','vratilo'],9); F(105,536,70,14,'',{fill:'none','stroke-dasharray':'3 2'});
   FT(140,530,['радиатор (перенос летом)','radijator (premeštanje leti)'],9);
   F(0,573,150,60,['шкаф 150×60','orman 150×60']); F(55,680,208,166,['Кровать 160×200','Krevet 160×200']); F(257,680,6,166,'');
   F(0,813,6,65,'',{fill:css('--lan')}); FT(36,868,['столик','stočić'],9); F(78,873,80,7,'',{fill:'none','stroke-dasharray':'3 2'}); FT(118,866,['радиатор','radijator'],9);
