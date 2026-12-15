@@ -574,8 +574,8 @@ const LAYERS=[
 ];
 // sockets: [x,y,count,[ru,sr],room]
 const SOCK=[
- [240,8,4,['ТВ-зона: 4 розетки (+ LAN и антенна рядом)','TV zona: 4 utičnice (+ LAN i antena pored)'],'big'],
- [8,290,2,['У дивана, на стене у окна, с USB','Kod sofe, na zidu kod prozora, sa USB'],'big'],
+ [240,8,4,['Гостиная, верхняя стена: 4 розетки (+ LAN и антенна рядом)','Dnevna soba, gornji zid: 4 utičnice (+ LAN i antena pored)'],'big'],
+ [8,300,2,['У стола со стороны комнаты, на стене у окна, с USB','Kod stola sa strane sobe, na zidu kod prozora, sa USB'],'big'],
  [493,180,2,['Обеденный стол (на торце стены шахты)','Trpezarijski sto (na čelu zida šahta)'],'big'],
  [684,305,1,['Холодильник, h=60 см за ним','Frižider, h=60 cm iza njega'],'kit'],
  [684,376,2,['Над столешницей, h=110 см','Iznad radne ploče, h=110 cm'],'kit'],
@@ -612,10 +612,10 @@ const SW=[
  [265,580,['Коридор: свет','Hodnik: svetlo']],
 ];
 const LAN=[
- [262,8,['LAN + ТВ-антенна у телевизора','LAN + TV antena kod televizora']],
+ [262,8,['LAN + ТВ-антенна на верхней стене гостиной','LAN + TV antena na gornjem zidu dnevne sobe']],
  [551,75,['Узел LAN у роутера (сюда сходятся все кабели Cat6)','LAN čvor kod rutera (ovde se skupljaju svi Cat6 kablovi)']],
  [90,372,['LAN на рабочее место, под столом','LAN za radno mesto, ispod stola']],
- [62,318,['LAN у микростолика (сторона большой комнаты)','LAN kod mini stola (strana velike sobe)']],
+ [120,318,['LAN у стола со стороны большой комнаты','LAN kod stola sa strane velike sobe']],
  [395,640,['Cat6 на потолок: точка доступа Wi-Fi (PoE)','Cat6 do plafona: Wi-Fi pristupna tačka (PoE)']],
 ];
 const SPEC=[
@@ -699,8 +699,7 @@ function drawPlan(){
   el('rect',{x:632,y:397.5,width:56,height:60,fill:'none',stroke:css('--spec'),'stroke-width':1.5,'stroke-dasharray':'5 3'},gf);
   el('path',{d:'M368 494 L627 494 L627 358',fill:'none',stroke:css('--light'),'stroke-width':2,'stroke-dasharray':'2 4'},gf);
   el('circle',{cx:420,cy:330,r:50,fill:furn,stroke:fi},gf); FT(420,334,['стол Ø100','sto Ø100']);
-  F(50,230,220,90,['Диван','Sofa']); F(110,150,100,50,['журн. стол','stočić']); F(160,0,180,40,['ТВ-тумба','TV komoda']);
-  F(0,326,183,25,['полки до потолка','police do plafona']); F(0,286,50,40,['мини-стол','mini sto']);
+  F(0,326,183,25,['полки до потолка','police do plafona']); F(0,286,183,40,['стол 183×40','sto 183×40']);
   el('path',{d:'M0 364 L170 364 L170 404 A40 40 0 0 1 130 444 L0 444 Z',fill:furn,stroke:fi},gf); FT(85,418,['стол 170×80','sto 170×80']);
   el('rect',{x:0,y:364,width:183,height:25,fill:'none',stroke:fi,'stroke-dasharray':'3 2'},gf);
   el('circle',{cx:88,cy:484,r:25,fill:furn,stroke:fi},gf); FT(88,488,['кресло','fotelja'],9);

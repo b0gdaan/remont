@@ -529,7 +529,7 @@ function buildLoggia(){
   function build(){
     v.clear();
     B(-12,W+60,-1,0,-110,D,FLOOR,false);
-    B(-12,0,0,90,-110,D+16,WALL); B(-12,-4,90,240,0,D,GLASS,{op:.35}); B(-12,0,240,H,0,D,WALL); B(-12,0,90,H,-110,0,WALL);   // outer wall with loggia windows
+    B(-12,0,0,80,-110,D+16,WALL); B(-12,-4,80,240,0,D,GLASS,{op:.35}); B(-12,0,240,H,0,D,WALL); B(-12,0,80,H,-110,0,WALL);   // outer wall with loggia windows
     B(-12,W+60,0,H,D,D+16,WALL,{op:.3});                             // wall to the bedroom (see-through)
     B(105,175,15,75,D-12,D,RAD); for(let x=110;x<172;x+=8) B(x,x+3,17,73,D-13,D-12,0xc8c8c0,false);   // old radiator (move in summer)
     // the half wall that stays + shelving to the ceiling
@@ -541,7 +541,7 @@ function buildLoggia(){
     let k=0;
     [38,76,152,190].forEach((y,li)=>sx.forEach(([a,b],ci)=>{if((li+ci)%3===2){B(a+18,a+28,y+2,y+14,-T-LD+5,-T-5,POT); const g=new THREE.Mesh(new THREE.SphereGeometry(9,12,8),new THREE.MeshLambertMaterial({color:PLANT})); g.position.set(a+23,y+22,-T-LD/2); v.root.add(g); return;}
       let x=a+4; while(x<b-8){const w=3+((k*7)%4), h=24+((k*5)%10); B(x,x+w,y+2,y+2+h,-T-LD+3,-T-3,books[k%books.length],false); x+=w+0.6; k++;}}));
-    B(0,52,DH-3,DH,-T-LD-40,-T-LD,OAK); B(2,4,DH-30,DH-3,-T-LD-6,-T-LD-2,SH,false);             // micro desk board
+    B(0,W,DH-3,DH,-T-LD-40,-T-LD,OAK); [20,92,163].forEach(x=>B(x-1,x+1,DH-25,DH-3,-T-LD-30,-T-LD,SH,false));   // desk board along the whole shelving
     // work room side: shelves above the desk
     shelfUnit(0,W,0,SD,140,H,[140,180,220,H-2],3);
     [[150,182,6],[190,222,6],[230,256,4]].forEach(([y0,y1,n],i)=>{for(let j=0;j<n;j++){const x=10+j*28+i*12; if(x+20<W) B(x,x+(j%2?4:18),y0-8,y0-8+(j%2?26:14),4,SD-3,books[(i*3+j)%books.length],false);}});
@@ -579,7 +579,7 @@ function buildLoggia(){
     v.dim([W+12,0,-T],[W+12,0,0],String(T),X,0.5);
     v.dim([W+8,0,30],[W+8,DH,30],String(DH),Y);
     v.dim([W+8,140,10],[W+8,H,10],()=>tr(['полки над столом ','police iznad stola '])+'140–258',Y);
-    v.dim([-6,DH,-T-LD-40],[52,DH,-T-LD-40],()=>tr(['микростолик ','mini sto '])+'52 × 40',Z);
+    v.dim([0,DH,-T-LD-46],[W,DH,-T-LD-46],()=>tr(['стол со стороны комнаты ','sto sa strane sobe '])+W+' × 40',Z);
     v.dim([DL,0,DD],[DL,0,D],()=>tr(['за столом ','iza stola '])+(D-DD),X);
     v.dim([150,0,D-52],[150,216,D-52],()=>tr(['турник ','vratilo '])+'216',Y);
     v.drawDims(); v.upd();
@@ -587,23 +587,24 @@ function buildLoggia(){
   build();
   return {v,
     title:['Рабочая комната (бывшая лоджия) — 3D','Radna soba (bivša lođa) — 3D'],
-    sub:()=>tr(['Остеклённые перегородки убираем, остаётся нижняя часть стены 13 см к большой комнате. На ней шкаф с полками до потолка: со стороны комнаты книги, цветы и откидная доска-микростолик, со стороны рабочей комнаты полки над столом. Стол 170 × 80 крепится к этой стене, у свободного края две ножки, угол со стороны входа скруглён (R 40). Вход со стороны столовой, там штора на потолочном карнизе. Кресло как на фото. На стене к спальне минималистичный настенный турник. Размеры лоджии по чертежу IDR: 183 × 194, потолок 258.',
-      'Staklene pregrade se uklanjaju, ostaje donji deo zida od 13 cm prema velikoj sobi. Na njemu orman sa policama do plafona: sa strane sobe knjige, cveće i sklopiva daska za mini sto, sa strane radne sobe police iznad stola. Sto 170 × 80 se kači na taj zid, na slobodnom kraju dve noge, ugao sa strane ulaza je zaobljen (R 40). Ulaz je sa strane trpezarije, tamo zavesa na plafonskoj šini. Fotelja kao na fotografiji. Na zidu prema spavaćoj sobi minimalističko zidno vratilo. Dimenzije lođe po IDR crtežu: 183 × 194, plafon 258.']),
+    sub:()=>tr(['Остеклённые перегородки убираем, остаётся нижняя часть стены 13 см к большой комнате. На ней шкаф с полками до потолка: со стороны комнаты книги, цветы и стол-доска 40 см во всю длину (183), со стороны рабочей комнаты полки над столом. Стол 170 × 80 крепится к этой стене, у свободного края две ножки, угол со стороны входа скруглён (R 40). Вход со стороны столовой, там штора на потолочном карнизе. Кресло как на фото. На стене к спальне минималистичный настенный турник. Размеры по чертежу IDR: лоджия 183 × 194, стена 13, подоконник окон лоджии 80, потолок 258.',
+      'Staklene pregrade se uklanjaju, ostaje donji deo zida od 13 cm prema velikoj sobi. Na njemu orman sa policama do plafona: sa strane sobe knjige, cveće i sto-daska od 40 cm celom dužinom (183), sa strane radne sobe police iznad stola. Sto 170 × 80 se kači na taj zid, na slobodnom kraju dve noge, ugao sa strane ulaza je zaobljen (R 40). Ulaz je sa strane trpezarije, tamo zavesa na plafonskoj šini. Fotelja kao na fotografiji. Na zidu prema spavaćoj sobi minimalističko zidno vratilo. Dimenzije po IDR crtežu: lođa 183 × 194, zid 13, parapet prozora lođe 80, plafon 258.']),
     checks:()=>[
       [['За столом остаётся 114 см: кресло на колёсах отъезжает свободно, до старого радиатора ~60.','Iza stola ostaje 114 cm: fotelja na točkićima se slobodno pomera, do starog radijatora ~60.'],'ok'],
       [['Турник на 216 см, над радиатором и за креслом: с потолком 258 над перекладиной ~42 см, для подтягиваний хватает (подбородок над перекладиной), ноги поджать.','Vratilo na 216 cm, iznad radijatora i iza fotelje: sa plafonom 258 iznad šipke ~42 cm, dovoljno za zgibove (brada iznad šipke), noge saviti.'],'ok'],
       [['Полки над столом начинаются с 140 см, монитор на кронштейне (до ~130) под ними помещается.','Police iznad stola počinju od 140 cm, monitor na nosaču (do ~130) staje ispod njih.'],'ok'],
-      [['Со стороны комнаты полки 25 см, до дивана на плане остаётся ~6 см: диван встаёт спинкой к полкам.','Sa strane sobe police 25 cm, do sofe na planu ostaje ~6 cm: sofa staje naslonom uz police.'],'warn'],
+      [['Со стороны комнаты полки 25 + стол 40 = 65 см от стены. Диван, ТВ и журнальный столик из гостиной убраны, перед столом место для стульев.','Sa strane sobe police 25 + sto 40 = 65 cm od zida. Sofa, TV i stočić su uklonjeni iz dnevne sobe, ispred stola ima mesta za stolice.'],'ok'],
       [['Объединение лоджии с комнатой: показать Бояне вместе с остальной перепланировкой (решение по ст. 145), утеплить наружную стену и перенести радиатор, как уже запланировано.','Spajanje lođe sa sobom: pokazati Bojani zajedno sa ostalom adaptacijom (rešenje po čl. 145), izolovati spoljni zid i premestiti radijator, kako je već planirano.'],'warn'],
     ],
     views:[[['Угол','Ugao'],[0.8,0.9,500]],[['Со стороны рабочей комнаты','Sa strane radne sobe'],[1.5708,0.75,520]],[['Со стороны большой комнаты','Sa strane velike sobe'],[-1.5708,1.1,520]],[['Сверху','Odozgo'],[1.5708,0.02,560]]],
     toggles:[[['Задёрнуть штору','Navuci zavesu'],['Открыть штору','Razvuci zavesu'],()=>cur,x=>{cur=x;build()}]],
-    legend:[['#f4f2ee',['Шкаф с полками и стол','Orman sa policama i sto']],['#c9a77c',['Доска-микростолик','Daska za mini sto']],['#8a4a2a',['Кресло','Fotelja']],['#eee6d6',['Штора','Zavesa']],['#dcdcd6',['Старый радиатор (перенос летом)','Stari radijator (premeštanje leti)']],['#ffcc33',['Розетки под столом, h=30','Utičnice ispod stola, h=30']],['#7a4fd0',['LAN','LAN']],['#2a2a2a',['Турник на стене к спальне','Vratilo na zidu prema spavaćoj sobi']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#f4f2ee',['Шкаф с полками и стол','Orman sa policama i sto']],['#c9a77c',['Стол-доска со стороны комнаты','Sto-daska sa strane sobe']],['#8a4a2a',['Кресло','Fotelja']],['#eee6d6',['Штора','Zavesa']],['#dcdcd6',['Старый радиатор (перенос летом)','Stari radijator (premeštanje leti)']],['#ffcc33',['Розетки под столом, h=30','Utičnice ispod stola, h=30']],['#7a4fd0',['LAN','LAN']],['#2a2a2a',['Турник на стене к спальне','Vratilo na zidu prema spavaćoj sobi']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     rows:()=>[
       [['Бывшая лоджия внутри (по IDR)','Bivša lođa iznutra (po IDR)'],'183 × 194'],
       [['Стена к большой комнате, остаётся нижняя часть','Zid prema velikoj sobi, ostaje donji deo'],'13'],
       [['Шкаф-стеллаж до потолка, со стороны комнаты: глубина, ширина, высота','Orman-polica do plafona, sa strane sobe: dubina, širina, visina'],'25 × 183 × 258'],
-      [['Доска-микростолик (откидная), высота','Daska za mini sto (sklopiva), visina'],'52 × 40, h 75'],
+      [['Стол-доска со стороны комнаты во всю длину, высота','Sto-daska sa strane sobe celom dužinom, visina'],'183 × 40, h 75'],
+      [['Подоконник окон лоджии (по IDR)','Parapet prozora lođe (po IDR)'],'80'],
       [['Полки над столом: глубина / от пола до потолка','Police iznad stola: dubina / od poda do plafona'],'25 / 140–258'],
       [['Стол: крепление к стене + 2 ножки, скругление угла у входа R 40, высота','Sto: kači se na zid + 2 noge, zaobljen ugao kod ulaza R 40, visina'],'170 × 80, h 75'],
       [['Розетки под столом 2 × 3 + LAN, h=30','Utičnice ispod stola 2 × 3 + LAN, h=30'],'30'],
@@ -670,7 +671,7 @@ function start(){
   const root=document.getElementById('m3d-body');
   const load=document.createElement('p'); load.className='muted'; load.textContent=tr(['Загружаю 3D…','Učitavam 3D…']); root.appendChild(load);
   const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-  sc.onload=()=>{load.remove(); const k=buildKitchen(), b=buildBath(), r=buildBedroom(), l=buildLoggia(); models=[k,b,r,l]; card(root,k); card(root,b); card(root,r); card(root,l); models.forEach(m=>m.v.resize());};
+  sc.onload=()=>{load.remove(); const k=buildKitchen(), b=buildBath(), r=buildBedroom(), l=buildLoggia(); models=[k,b,r,l]; card(root,l); card(root,k); card(root,b); card(root,r); models.forEach(m=>m.v.resize());};
   sc.onerror=()=>{load.textContent=tr(['Не удалось загрузить 3D. Проверьте интернет и обновите страницу.','3D nije učitan. Proverite internet i osvežite stranicu.'])};
   document.head.appendChild(sc);
 }
