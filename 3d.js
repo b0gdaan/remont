@@ -557,7 +557,7 @@ function buildLoggia(){
     B(0,W,DH-3,DH,-T-LD-40,-T-LD,OAK); [20,92,163].forEach(x=>brk(x,-T-LD,-1,32,26));   // desk board along the whole shelving, on brackets
     // work room side: shelves above the desk
     shelfUnit(0,W,0,SD,140,H,[140,185,230],2);
-    [[150,182,6],[190,222,6],[230,256,4]].forEach(([y0,y1,n],i)=>{for(let j=0;j<n;j++){const x=10+j*28+i*12; if(x+20<W) B(x,x+(j%2?4:18),y0-8,y0-8+(j%2?26:14),4,SD-3,books[(i*3+j)%books.length],false);}});
+    [[150,182,6],[190,222,6],[230,256,4]].forEach(([y0,y1,n],i)=>{for(let j=0;j<n;j++){const x=10+j*28+i*12; if(i===1&&x>112&&x<165) continue; if(x+20<W) B(x,x+(j%2?4:18),y0-8,y0-8+(j%2?26:14),4,SD-3,books[(i*3+j)%books.length],false);}});
     // desk 170 x 80 with a round corner on the entry side, fixed to the wall, two legs
     const sh=new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(DL,0); sh.lineTo(DL,DD-R); sh.absarc(DL-R,DD-R,R,0,Math.PI/2,false); sh.lineTo(0,DD); sh.lineTo(0,0);
     const dg=new THREE.ExtrudeGeometry(sh,{depth:3,bevelEnabled:false,curveSegments:16}); dg.rotateX(Math.PI/2);
@@ -586,7 +586,7 @@ function buildLoggia(){
     B(0,4,0,9.4,162,175,0xeeeeee); {const g=new THREE.CylinderGeometry(17.5,17.5,9.7,32); const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xf7f7f7})); m.position.set(4+17.5,4.85,169); v.root.add(m); const t=new THREE.Mesh(new THREE.CylinderGeometry(4,4,1.5,16),new THREE.MeshLambertMaterial({color:0xdddddd})); t.position.set(25,10.2,169); v.root.add(t);}
     B(10,40,60,100,158,180,0x46536b); B(40,43,64,86,160,178,0x3c475c,false); B(18,32,100,104,166,172,0x46536b,false);
     // mini PC on the shelf above the desk (no cables under the desk), LED strip under the lowest shelf, cable tray under the top, headphone hook, cork board
-    B(132,152,186.8,191.5,3,18,0x1a1a1a); B(0,W,138.5,139.5,1,3,0xfff3c4,false);
+    B(130,138,186.8,206,2,19,0x1a1a1a); B(129.8,130,200,201,8,13,0x3fa9ff,false); B(140,142,186.8,200,6,8,0x555555,false); B(0,W,138.5,139.5,1,3,0xfff3c4,false);
     B(20,150,DH-12,DH-3,6,22,0x555555,false); B(160,162,DH-10,DH-3,DD-30,DD-28,BLK,false); B(160,166,DH-12,DH-10,DD-30,DD-28,BLK,false);
     B(58,124,110,165,D-1.5,D,0xc49a6c);
     // sockets: under the desk, above the desk, by the chest; LAN
@@ -605,6 +605,7 @@ function buildLoggia(){
     v.dim([W+12,0,-T],[W+12,0,0],String(T),X,0.5);
     v.dim([W+8,0,30],[W+8,DH,30],String(DH),Y);
     v.dim([W+8,140,10],[W+8,H,10],()=>tr(['полки над столом ','police iznad stola '])+'140–258',Y);
+    v.dim([125,186.8,SD+2],[125,206,SD+2],()=>tr(['мини-ПК ','mini PC '])+'185',[4,0,0]);
     v.dim([-6,110,-T-LD-16],[-6,110,-T],()=>tr(['полка ','polica '])+'36',X);
     v.dim([0,DH,-T-LD-46],[W,DH,-T-LD-46],()=>tr(['стол со стороны комнаты ','sto sa strane sobe '])+W+' × 40',Z);
     v.dim([DL,0,DD],[DL,0,D],()=>tr(['за столом ','iza stola '])+(D-DD),X);
@@ -626,7 +627,7 @@ function buildLoggia(){
       [['Со стороны комнаты полки 20 + стол 40 = 60 см от стены. Диван, ТВ и журнальный столик из гостиной убраны, перед столом место для стульев.','Sa strane sobe police 20 + sto 40 = 60 cm od zida. Sofa, TV i stočić su uklonjeni iz dnevne sobe, ispred stola ima mesta za stolice.'],'ok'],
       [['Объединение лоджии с комнатой: показать Бояне вместе с остальной перепланировкой (решение по ст. 145), утеплить наружную стену и перенести радиатор, как уже запланировано.','Spajanje lođe sa sobom: pokazati Bojani zajedno sa ostalom adaptacijom (rešenje po čl. 145), izolovati spoljni zid i premestiti radijator, kako je već planirano.'],'warn'],
     ],
-    views:[[['Угол','Ugao'],[0.8,0.9,500]],[['Со стороны рабочей комнаты','Sa strane radne sobe'],[1.5708,0.75,520]],[['Со стороны большой комнаты','Sa strane velike sobe'],[-1.5708,1.1,520]],[['Сверху','Odozgo'],[1.5708,0.02,560]]],
+    views:[[['Угол','Ugao'],[0.8,0.9,500]],[['Стол и мини-ПК','Sto i mini PC'],[1.62,0.72,420]],[['Со стороны рабочей комнаты','Sa strane radne sobe'],[1.5708,0.75,520]],[['Со стороны большой комнаты','Sa strane velike sobe'],[-1.5708,1.1,520]],[['Сверху','Odozgo'],[1.5708,0.02,560]]],
     toggles:[[['Задёрнуть штору','Navuci zavesu'],['Открыть штору','Razvuci zavesu'],()=>cur,x=>{cur=x;build()}]],
     legend:[['#f4f2ee',['Полки и стол','Police i sto']],['#2a2a2a',['Стойки полок, угольники, турник','Nosači polica, ugaoni nosači, vratilo']],['#c9a77c',['Стол-доска со стороны комнаты','Sto-daska sa strane sobe']],['#5a3b28',['Проигрыватель пластинок','Gramofon']],['#dcdcdc',['Проектор','Projektor']],['#8a4a2a',['Кресло','Fotelja']],['#eee6d6',['Штора','Zavesa']],['#dcdcd6',['Старый радиатор (перенос летом)','Stari radijator (premeštanje leti)']],['#ffcc33',['Розетки','Utičnice']],['#8d8f93',['Коврик под кресло','Tepih ispod fotelje']],['#46536b',['Рюкзак на мини-комоде','Ranac na mini komodi']],['#f7f7f7',['Робот-пылесос с базой под комодом','Robot usisivač sa bazom ispod komode']],['#1a1a1a',['Мини-ПК на полке','Mini PC na polici']],['#c49a6c',['Пробковая доска','Plutana tabla']],['#7a4fd0',['LAN','LAN']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     rows:()=>[
