@@ -125,7 +125,7 @@ details.lay .layers{margin-top:8px}
   #people-t td.ck{float:right;width:auto}
 }
 </style>
-<script src="3d.js?v=20261215i"></script>
+<script src="3d.js?v=20261215j"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
@@ -586,7 +586,7 @@ const SOCK=[
  [684,150,1,['Пылесос в прихожей','Usisivač u predsoblju'],'entry'],
  [551,95,1,['Роутер в нише за счётчиками','Ruter u niši iza brojila'],'entry'],
  [300,592,1,['Коридор: пылесос или база робота','Hodnik: usisivač ili baza robota'],'cor'],
- [118,372,2,['Рабочая комната: у мини-ПК на полке над столом, h=195','Radna soba: kod mini PC na polici iznad stola, h=195'],'log'],
+ [118,372,2,['Рабочая комната: у мини-ПК на нижней полке над столом, h=150','Radna soba: kod mini PC na donjoj polici iznad stola, h=150'],'log'],
  [14,392,3,['Рабочая комната: над столом, 3 розетки, h=90','Radna soba: iznad stola, 3 utičnice, h=90'],'log'],
  [166,392,3,['Рабочая комната: над столом, 3 розетки, h=90','Radna soba: iznad stola, 3 utičnice, h=90'],'log'],
 [8,542,1,['Рабочая комната: база робота-пылесоса под комодом, h=8','Radna soba: baza robot usisivača ispod komode, h=8'],'log'],
@@ -619,7 +619,7 @@ const SW=[
 const LAN=[
  [262,8,['LAN + ТВ-антенна на верхней стене гостиной','LAN + TV antena na gornjem zidu dnevne sobe']],
  [551,75,['Узел LAN у роутера (сюда сходятся все кабели Cat6)','LAN čvor kod rutera (ovde se skupljaju svi Cat6 kablovi)']],
- [92,372,['LAN к мини-ПК на полке, h=195','LAN do mini PC na polici, h=195']],
+ [92,372,['LAN к мини-ПК на полке, h=150','LAN do mini PC na polici, h=150']],
  [120,323,['LAN у стола со стороны большой комнаты','LAN kod stola sa strane velike sobe']],
  [395,640,['Cat6 на потолок: точка доступа Wi-Fi (PoE)','Cat6 do plafona: Wi-Fi pristupna tačka (PoE)']],
 ];
@@ -707,7 +707,7 @@ function drawPlan(){
   F(0,331,183,20,['полки до потолка','police do plafona']); F(0,291,183,40,['стол 183×40','sto 183×40']);
   el('path',{d:'M0 364 L170 364 L170 404 A40 40 0 0 1 130 444 L0 444 Z',fill:furn,stroke:fi},gf); FT(85,418,['стол 170×80','sto 170×80']);
   el('rect',{x:0,y:364,width:183,height:20,fill:'none',stroke:fi,'stroke-dasharray':'3 2'},gf);
-  el('rect',{x:58,y:446,width:120,height:100,rx:4,fill:'none',stroke:fi,'stroke-dasharray':'4 3'},gf); FT(150,458,['коврик','tepih'],8);
+  el('rect',{x:52,y:394,width:130,height:160,rx:4,fill:'none',stroke:fi,'stroke-dasharray':'4 3'},gf); FT(150,458,['коврик','tepih'],8);
   F(0,507,50,50,['комод+робот','komoda+robot']);
   el('circle',{cx:100,cy:484,r:25,fill:furn,stroke:fi},gf); FT(100,488,['кресло','fotelja'],9);
   el('line',{x1:186,y1:364,x2:186,y2:557,stroke:muted,'stroke-width':2,'stroke-dasharray':'2 4'},gf); FT(186,360,['штора','zavesa'],9);

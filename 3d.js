@@ -557,7 +557,7 @@ function buildLoggia(){
     B(0,W,DH-3,DH,-T-LD-40,-T-LD,OAK); [20,92,163].forEach(x=>brk(x,-T-LD,-1,32,26));   // desk board along the whole shelving, on brackets
     // work room side: shelves above the desk
     shelfUnit(0,W,0,SD,140,H,[140,185,230],2);
-    [[150,182,6],[190,222,6],[230,256,4]].forEach(([y0,y1,n],i)=>{for(let j=0;j<n;j++){const x=10+j*28+i*12; if(i===1&&x>112&&x<165) continue; if(x+20<W) B(x,x+(j%2?4:18),y0-8,y0-8+(j%2?26:14),4,SD-3,books[(i*3+j)%books.length],false);}});
+    [[150,182,6],[190,222,6],[230,256,4]].forEach(([y0,y1,n],i)=>{for(let j=0;j<n;j++){const x=10+j*28+i*12; if(i===0&&x>112&&x<165) continue; if(x+20<W) B(x,x+(j%2?4:18),y0-8,y0-8+(j%2?26:14),4,SD-3,books[(i*3+j)%books.length],false);}});
     // desk 170 x 80 with a round corner on the entry side, fixed to the wall, two legs
     const sh=new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(DL,0); sh.lineTo(DL,DD-R); sh.absarc(DL-R,DD-R,R,0,Math.PI/2,false); sh.lineTo(0,DD); sh.lineTo(0,0);
     const dg=new THREE.ExtrudeGeometry(sh,{depth:3,bevelEnabled:false,curveSegments:16}); dg.rotateX(Math.PI/2);
@@ -566,7 +566,7 @@ function buildLoggia(){
     B(0,DL-4,DH-8,DH-3,1,5,LEG,false);                              // wall batten
     [12,158].forEach(x=>brk(x,0,1,62,42));          // no legs: two steel angle brackets at the ends, knee space free
     // monitor on an arm, keyboard
-    B(48,118,DH+12,DH+50,10,13,BLK); B(81,85,DH,DH+20,6,10,0x555555,false); B(62,104,DH,DH+2,28,42,0xdedad2,false); B(112,118,DH,DH+1,32,40,BLK,false);
+    B(46,118,DH+18,DH+56,16,19,BLK); B(140,145,DH-4,DH+2,1,8,0x444444,false); B(141,144,DH,DH+42,3,6,0x444444,false); B(100,144,DH+34,DH+37,4,7,0x444444,false); B(80,102,DH+34,DH+37,7,16,0x444444,false); B(62,104,DH,DH+2,28,42,0xdedad2,false); B(112,118,DH,DH+1,32,40,BLK,false);
     // chair (brown leather office chair)
     const cx=100, cz=DD+40;
     for(let i=0;i<5;i++){const a=i*Math.PI*2/5; const m=v.Bp(v.root,-1.5,1.5,4,7,0,30,BLK,false); m.position.set(cx+Math.sin(a)*15,5.5,cz+Math.cos(a)*15); m.rotation.y=a;}
@@ -578,7 +578,7 @@ function buildLoggia(){
     [30,130].forEach(x=>{B(x-3,x+3,200,226,D-2,D,BLK); B(x-1.5,x+1.5,214,218,D-52,D-2,BLK,false);});
     {const g=new THREE.CylinderGeometry(1.6,1.6,112,12); g.rotateZ(Math.PI/2); const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:BLK})); m.position.set(80,216,D-52); v.root.add(m);}
     // rug under the chair, mini chest of drawers left of the chair with a backpack on top
-    B(58,178,0,1,82,182,0x8d8f93,false);
+    B(52,182,0,1,30,190,0x8d8f93,false);
     // mini chest 50 x 50 on 12 cm legs: robot vacuum (35 x 9.7) and its dock (13 x 12.6) live under it
     [[2,146],[46,146],[2,190],[46,190]].forEach(([x,z])=>B(x,x+2,0,12,z,z+2,BLK,false));
     B(0,50,12,60,144,194,0xf1efe9); [27,43].forEach(y=>B(50,50.4,y,y+0.6,146,192,0x999999,false)); 
@@ -586,11 +586,11 @@ function buildLoggia(){
     B(0,4,0,9.4,162,175,0xeeeeee); {const g=new THREE.CylinderGeometry(17.5,17.5,9.7,32); const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xf7f7f7})); m.position.set(4+17.5,4.85,169); v.root.add(m); const t=new THREE.Mesh(new THREE.CylinderGeometry(4,4,1.5,16),new THREE.MeshLambertMaterial({color:0xdddddd})); t.position.set(25,10.2,169); v.root.add(t);}
     B(10,40,60,100,158,180,0x46536b); B(40,43,64,86,160,178,0x3c475c,false); B(18,32,100,104,166,172,0x46536b,false);
     // mini PC on the shelf above the desk (no cables under the desk), LED strip under the lowest shelf, cable tray under the top, headphone hook, cork board
-    B(130,138,186.8,206,2,19,0x1a1a1a); B(129.8,130,200,201,8,13,0x3fa9ff,false); B(140,142,186.8,200,6,8,0x555555,false); B(0,W,138.5,139.5,1,3,0xfff3c4,false);
+    B(130,138,141.8,161,2,19,0x1a1a1a); B(129.8,130,155,156,8,13,0x3fa9ff,false); B(0,W,138.5,139.5,1,3,0xfff3c4,false);
     B(20,150,DH-12,DH-3,6,22,0x555555,false); B(160,162,DH-10,DH-3,DD-30,DD-28,BLK,false); B(160,166,DH-12,DH-10,DD-30,DD-28,BLK,false);
     B(58,124,110,165,D-1.5,D,0xc49a6c);
     // sockets: under the desk, above the desk, by the chest; LAN
-    [12,160].forEach(x=>B(x,x+12,86,94,0,1,SOCK,false)); B(112,124,193,201,0,1,SOCK,false); B(126,132,193,201,0,1,0x7a4fd0,false); B(0,1,4,10,180,186,SOCK,false); B(0,1,64,72,150,160,SOCK,false);
+    [12,160].forEach(x=>B(x,x+12,86,94,0,1,SOCK,false)); B(112,124,147,155,0,1,SOCK,false); B(140,146,147,155,0,1,0x7a4fd0,false); B(0,1,4,10,180,186,SOCK,false); B(0,1,64,72,150,160,SOCK,false);
     [[20,116],[98,196]].forEach(([x,y])=>B(x,x+8,y,y+8,-T-1,-T,SOCK,false));
     // curtain on a ceiling track along the open side
     B(W+3,W+5,H-4,H-2,0,D,0x999999,false);
@@ -605,7 +605,7 @@ function buildLoggia(){
     v.dim([W+12,0,-T],[W+12,0,0],String(T),X,0.5);
     v.dim([W+8,0,30],[W+8,DH,30],String(DH),Y);
     v.dim([W+8,140,10],[W+8,H,10],()=>tr(['полки над столом ','police iznad stola '])+'140–258',Y);
-    v.dim([125,186.8,SD+2],[125,206,SD+2],()=>tr(['мини-ПК ','mini PC '])+'185',[4,0,0]);
+    v.dim([125,141.8,SD+2],[125,161,SD+2],()=>tr(['мини-ПК ','mini PC '])+'140',[4,0,0]);
     v.dim([-6,110,-T-LD-16],[-6,110,-T],()=>tr(['полка ','polica '])+'36',X);
     v.dim([0,DH,-T-LD-46],[W,DH,-T-LD-46],()=>tr(['стол со стороны комнаты ','sto sa strane sobe '])+W+' × 40',Z);
     v.dim([DL,0,DD],[DL,0,D],()=>tr(['за столом ','iza stola '])+(D-DD),X);
@@ -621,7 +621,7 @@ function buildLoggia(){
       [['За столом остаётся 114 см: кресло на колёсах отъезжает свободно, до старого радиатора ~60.','Iza stola ostaje 114 cm: fotelja na točkićima se slobodno pomera, do starog radijatora ~60.'],'ok'],
       [['Мини-комод 50 × 50 на ножках 12 см стоит в углу у окна и стены к спальне, слева-сзади от кресла, ящики к креслу. Под ним база робота (13 × 12,6 × 9,4) и робот Ø35 × 9,7, над роботом ~2 см. Робот выезжает в комнату свободно.','Mini komoda 50 × 50 na nogicama od 12 cm je u uglu kod prozora i zida prema spavaćoj sobi, levo iza fotelje, fioke ka fotelji. Ispod nje baza robota (13 × 12,6 × 9,4) i robot Ø35 × 9,7, iznad robota ~2 cm. Robot slobodno izlazi u sobu.'],'ok'],
       [['Турник (112, 30–136) висит над радиатором правее комода: при подтягивании тело между 55 и 105, до комода ≥ 5 см; пробковая доска между креплениями турника, на 110–165.','Vratilo (112, 30–136) visi iznad radijatora desno od komode: pri zgibovima telo je između 55 i 105, do komode ≥ 5 cm; plutana tabla između nosača vratila, na 110–165.'],'ok'],
-      [['Мини-ПК на полке над столом (185): под столом проводов нет, убирать легко. До монитора кабель ~1,5 м.','Mini PC na polici iznad stola (185): ispod stola nema kablova, lako se čisti. Do monitora kabl ~1,5 m.'],'ok'],
+      [['Мини-ПК на ближайшей полке над столом (140): до монитора ~60 см, до клавиатуры ~80, стандартные кабели дотягиваются. Под столом проводов нет. Монитор на кронштейне с креплением к столу справа.','Mini PC na najbližoj polici iznad stola (140): do monitora ~60 cm, do tastature ~80, standardni kablovi dosežu. Ispod stola nema kablova. Monitor na nosaču pričvršćenom za sto desno.'],'ok'],
       [['Турник на 216 см, над радиатором и за креслом: с потолком 258 над перекладиной ~42 см, для подтягиваний хватает (подбородок над перекладиной), ноги поджать.','Vratilo na 216 cm, iznad radijatora i iza fotelje: sa plafonom 258 iznad šipke ~42 cm, dovoljno za zgibove (brada iznad šipke), noge saviti.'],'ok'],
       [['Полки над столом начинаются с 140 см, монитор на кронштейне (до ~130) под ними помещается.','Police iznad stola počinju od 140 cm, monitor na nosaču (do ~130) staje ispod njih.'],'ok'],
       [['Со стороны комнаты полки 20 + стол 40 = 60 см от стены. Диван, ТВ и журнальный столик из гостиной убраны, перед столом место для стульев.','Sa strane sobe police 20 + sto 40 = 60 cm od zida. Sofa, TV i stočić su uklonjeni iz dnevne sobe, ispred stola ima mesta za stolice.'],'ok'],
@@ -640,13 +640,13 @@ function buildLoggia(){
       [['Подоконник окон лоджии (по IDR)','Parapet prozora lođe (po IDR)'],'80'],
       [['Полки над столом: глубина / от пола до потолка','Police iznad stola: dubina / od poda do plafona'],'20 / 140–258'],
       [['Стол на 2 стальных угольниках по краям (вынос ~60) + крепление к стене с окном, без ножек, скругление угла у входа R 40, высота','Sto na 2 čelična ugaona nosača na krajevima (~60) + kačenje na zid sa prozorom, bez nogu, zaobljen ugao kod ulaza R 40, visina'],'170 × 80, h 75'],
-      [['Розетки рабочего места: над столом 2 × 3 (h 90: монитор, зарядки, лампа), у мини-ПК на полке 2 + LAN (h 195), над комодом 2 (h 70), для базы робота 1 (h 8, под комодом). Под столом розеток нет.','Utičnice radnog mesta: iznad stola 2 × 3 (h 90: monitor, punjači, lampa), kod mini PC na polici 2 + LAN (h 195), iznad komode 2 (h 70), za bazu robota 1 (h 8, ispod komode). Ispod stola nema utičnica.'],'11'],
+      [['Розетки рабочего места: над столом 2 × 3 (h 90: монитор, зарядки, лампа), у мини-ПК на полке 2 + LAN (h 150), над комодом 2 (h 70), для базы робота 1 (h 8, под комодом). Под столом розеток нет.','Utičnice radnog mesta: iznad stola 2 × 3 (h 90: monitor, punjači, lampa), kod mini PC na polici 2 + LAN (h 150), iznad komode 2 (h 70), za bazu robota 1 (h 8, ispod komode). Ispod stola nema utičnica.'],'11'],
       [['Розетки со стороны комнаты: у проигрывателя 2 (h 116), у проектора 1 (h 196), у стола-доски 2','Utičnice sa strane sobe: kod gramofona 2 (h 116), kod projektora 1 (h 196), kod stola-daske 2'],'5'],
       [['Мини-комод слева от кресла (рюкзак сверху), на ножках 12 см: ширина × глубина × высота','Mini komoda levo od fotelje (ranac odozgo), na nogicama od 12 cm: širina × dubina × visina'],'50 × 50 × 60'],
       [['Робот-пылесос Xiaomi S20+ под комодом: робот Ø35 × 9,7, база 13 × 12,6 × 9,4','Robot usisivač Xiaomi S20+ ispod komode: robot Ø35 × 9,7, baza 13 × 12,6 × 9,4'],'12'],
       [['LED-лента под нижней полкой над столом / кабельный лоток под столешницей','LED traka ispod donje police iznad stola / kanal za kablove ispod ploče'],'139 / 63'],
       [['Крючок для наушников у скруглённого края стола; пробковая доска 66 × 55 на стене к спальне','Kuka za slušalice kod zaobljenog kraja stola; plutana tabla 66 × 55 na zidu prema spavaćoj sobi'],'110–170'],
-      [['Коврик под кресло (чтобы не скрипело и не царапало пол)','Tepih ispod fotelje (da ne škripi i ne grebe pod)'],'120 × 100'],
+      [['Коврик под кресло и под столом (чтобы не скрипело и не царапало пол)','Tepih ispod fotelje (da ne škripi i ne grebe pod)'],'130 × 160'],
       [['Турник настенный минималистичный на стене к спальне: ширина 112, вынос 50, высота (крепить в бетон анкерами)','Zidno vratilo, minimalističko, na zidu prema spavaćoj sobi: širina 112, odmak 50, visina (anker u beton)'],'216'],
       [['Штора на потолочном карнизе вдоль открытой стороны','Zavesa na plafonskoj šini duž otvorene strane'],'194'],
     ],
