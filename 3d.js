@@ -519,12 +519,18 @@ function buildLoggia(){
   const v=makeViewer({fov:42,light:[350,520,-250],tgt:[95,90,70],view:[0.8,0.9,500],lim:{ph:[0.02,1.5],rad:[220,1000]},labelH:8.5,aspect:1.0});
   const B=(...a)=>v.B(...a);
   const WALL=0xe9e6e0,FLOOR=0xcbbd9f,SH=0xf4f2ee,OAK=0xc9a77c,DESK=0xf4f2ee,LEG=0xe8e8e8,GLASS=0x9fd0f0,CUR=0xeee6d6,LEA=0x8a4a2a,BLK=0x2a2a2a,RAD=0xdcdcd6,SOCK=0xffcc33,PLANT=0x5f8f4e,POT=0xd9d3c7;
-  const W=183,D=194,T=13,H=258,DL=170,DD=80,DH=75,R=40,SD=25,LD=25;
+  const W=183,D=194,T=13,H=258,DL=170,DD=80,DH=75,R=40,SD=20,LD=20;
   let cur=false;
   const books=[0xb8573f,0x3f6fb8,0xd9b24a,0x5c8a5a,0x8b5ca8,0xe2ddd3,0x2f4f6f,0xc77a4a];
   function shelfUnit(x0,x1,z0,z1,y0,y1,levels,cols){
-    for(let i=0;i<=cols;i++){const x=x0+(x1-x0)*i/cols; B(Math.max(x0,x-1),Math.min(x1,x+1),y0,y1,z0,z1,SH);}
-    levels.forEach(y=>B(x0,x1,y,y+2,z0,z1,SH));
+    for(let i=0;i<=cols;i++){const x=x0+(x1-x0)*i/cols; [z0+1,z1-2.2].forEach(z=>B(Math.max(x0,x-0.6),Math.min(x1,x+0.6),y0,y1,z,z+1.2,0x3a3a3a,false));}
+    levels.forEach(y=>B(x0,x1,y,y+1.8,z0,z1,SH));
+  }
+  const Bz=(x0,x1,y0,y1,za,zb,c)=>B(x0,x1,y0,y1,Math.min(za,zb),Math.max(za,zb),c,false);
+  function brk(x,zw,sg,len,h){            // steel angle bracket fixed to the wall
+    Bz(x-1.5,x+1.5,DH-h,DH-3,zw,zw+sg*3,BLK); Bz(x-1.5,x+1.5,DH-6,DH-3,zw,zw+sg*len,BLK);
+    const dz=len-8, dy=h-8, L=Math.hypot(dz,dy); const m=v.Bp(v.root,-1,1,-1,1,-L/2,L/2,BLK,false);
+    m.position.set(x,DH-h+4+dy/2,zw+sg*(4+dz/2)); m.rotation.x=Math.atan2(-dy,sg*dz);
   }
   function build(){
     v.clear();
@@ -535,15 +541,15 @@ function buildLoggia(){
     // the half wall that stays + shelving to the ceiling
     B(0,W,0,90,-T,0,WALL);
     B(0,W,90,H,-T/2-1,-T/2+1,SH);                                    // back panel of the shelving
-    const lv=[0,38,76,114,152,190,228,H-2];
-    shelfUnit(0,W,-T-LD,-T,0,H,lv,3);                               // big-room side: books and flowers
-    const sx=[[0,61],[61,122],[122,183]];
+    const lv=[0,38,110,150,190,230];
+    shelfUnit(0,W,-T-LD,-T,0,H,lv,2);                               // big-room side: books and flowers
+    const sx=[[0,91.5],[91.5,183]];
     let k=0;
-    [38,76,152,190].forEach((y,li)=>sx.forEach(([a,b],ci)=>{if((li+ci)%3===2){B(a+18,a+28,y+2,y+14,-T-LD+5,-T-5,POT); const g=new THREE.Mesh(new THREE.SphereGeometry(9,12,8),new THREE.MeshLambertMaterial({color:PLANT})); g.position.set(a+23,y+22,-T-LD/2); v.root.add(g); return;}
+    [0,110,150,190].forEach((y,li)=>sx.forEach(([a,b],ci)=>{if((li+ci)%3===2){B(a+18,a+28,y+2,y+14,-T-LD+5,-T-5,POT); const g=new THREE.Mesh(new THREE.SphereGeometry(9,12,8),new THREE.MeshLambertMaterial({color:PLANT})); g.position.set(a+23,y+22,-T-LD/2); v.root.add(g); return;}
       let x=a+4; while(x<b-8){const w=3+((k*7)%4), h=24+((k*5)%10); B(x,x+w,y+2,y+2+h,-T-LD+3,-T-3,books[k%books.length],false); x+=w+0.6; k++;}}));
-    B(0,W,DH-3,DH,-T-LD-40,-T-LD,OAK); [20,92,163].forEach(x=>B(x-1,x+1,DH-25,DH-3,-T-LD-30,-T-LD,SH,false));   // desk board along the whole shelving
+    B(0,W,DH-3,DH,-T-LD-40,-T-LD,OAK); [20,92,163].forEach(x=>brk(x,-T-LD,-1,32,26));   // desk board along the whole shelving, on brackets
     // work room side: shelves above the desk
-    shelfUnit(0,W,0,SD,140,H,[140,180,220,H-2],3);
+    shelfUnit(0,W,0,SD,140,H,[140,185,230],2);
     [[150,182,6],[190,222,6],[230,256,4]].forEach(([y0,y1,n],i)=>{for(let j=0;j<n;j++){const x=10+j*28+i*12; if(x+20<W) B(x,x+(j%2?4:18),y0-8,y0-8+(j%2?26:14),4,SD-3,books[(i*3+j)%books.length],false);}});
     // desk 170 x 80 with a round corner on the entry side, fixed to the wall, two legs
     const sh=new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(DL,0); sh.lineTo(DL,DD-R); sh.absarc(DL-R,DD-R,R,0,Math.PI/2,false); sh.lineTo(0,DD); sh.lineTo(0,0);
@@ -551,7 +557,7 @@ function buildLoggia(){
     const dm=new THREE.Mesh(dg,new THREE.MeshLambertMaterial({color:DESK})); dm.position.set(0,DH,0); v.root.add(dm);
     const de=new THREE.LineSegments(new THREE.EdgesGeometry(dg,30),new THREE.LineBasicMaterial({color:0x2a2a2a,transparent:true,opacity:.35})); de.position.copy(dm.position); v.root.add(de);
     B(0,DL-4,DH-8,DH-3,1,5,LEG,false);                              // wall batten
-    [[DL-14,8],[DL-38,DD-12]].forEach(([x,z])=>B(x-2.5,x+2.5,0,DH-3,z-2.5,z+2.5,LEG));
+    [20,85,150].forEach(x=>brk(x,0,1,62,42));       // no legs: three steel angle brackets
     // monitor on an arm, keyboard
     B(48,118,DH+12,DH+50,10,13,BLK); B(81,85,DH,DH+20,6,10,0x555555,false); B(62,104,DH,DH+2,28,42,0xdedad2,false); B(112,118,DH,DH+1,32,40,BLK,false);
     // chair (brown leather office chair)
@@ -587,26 +593,26 @@ function buildLoggia(){
   build();
   return {v,
     title:['Рабочая комната (бывшая лоджия) — 3D','Radna soba (bivša lođa) — 3D'],
-    sub:()=>tr(['Остеклённые перегородки убираем, остаётся нижняя часть стены 13 см к большой комнате. На ней шкаф с полками до потолка: со стороны комнаты книги, цветы и стол-доска 40 см во всю длину (183), со стороны рабочей комнаты полки над столом. Стол 170 × 80 крепится к этой стене, у свободного края две ножки, угол со стороны входа скруглён (R 40). Вход со стороны столовой, там штора на потолочном карнизе. Кресло как на фото. На стене к спальне минималистичный настенный турник. Размеры по чертежу IDR: лоджия 183 × 194, стена 13, подоконник окон лоджии 80, потолок 258.',
-      'Staklene pregrade se uklanjaju, ostaje donji deo zida od 13 cm prema velikoj sobi. Na njemu orman sa policama do plafona: sa strane sobe knjige, cveće i sto-daska od 40 cm celom dužinom (183), sa strane radne sobe police iznad stola. Sto 170 × 80 se kači na taj zid, na slobodnom kraju dve noge, ugao sa strane ulaza je zaobljen (R 40). Ulaz je sa strane trpezarije, tamo zavesa na plafonskoj šini. Fotelja kao na fotografiji. Na zidu prema spavaćoj sobi minimalističko zidno vratilo. Dimenzije po IDR crtežu: lođa 183 × 194, zid 13, parapet prozora lođe 80, plafon 258.']),
+    sub:()=>tr(['Остеклённые перегородки убираем, остаётся нижняя часть стены 13 см к большой комнате. На ней шкаф с полками до потолка: со стороны комнаты книги, цветы и стол-доска 40 см во всю длину (183) на угольниках, со стороны рабочей комнаты полки над столом. Стол 170 × 80 без ножек: жёстко крепится к этой стене на трёх стальных угольниках и торцом к стене с окном, угол со стороны входа скруглён (R 40). Полки лёгкие: доски на тонких тёмных стойках, глубина 20. Вход со стороны столовой, там штора на потолочном карнизе. Кресло как на фото. На стене к спальне минималистичный настенный турник. Размеры по чертежу IDR: лоджия 183 × 194, стена 13, подоконник окон лоджии 80, потолок 258.',
+      'Staklene pregrade se uklanjaju, ostaje donji deo zida od 13 cm prema velikoj sobi. Na njemu orman sa policama do plafona: sa strane sobe knjige, cveće i sto-daska od 40 cm celom dužinom (183) na ugaonim nosačima, sa strane radne sobe police iznad stola. Sto 170 × 80 bez nogu: čvrsto se kači na taj zid na tri čelična ugaona nosača i bočno na zid sa prozorom, ugao sa strane ulaza je zaobljen (R 40). Police su lagane: daske na tankim tamnim nosačima, dubina 20. Ulaz je sa strane trpezarije, tamo zavesa na plafonskoj šini. Fotelja kao na fotografiji. Na zidu prema spavaćoj sobi minimalističko zidno vratilo. Dimenzije po IDR crtežu: lođa 183 × 194, zid 13, parapet prozora lođe 80, plafon 258.']),
     checks:()=>[
       [['За столом остаётся 114 см: кресло на колёсах отъезжает свободно, до старого радиатора ~60.','Iza stola ostaje 114 cm: fotelja na točkićima se slobodno pomera, do starog radijatora ~60.'],'ok'],
       [['Турник на 216 см, над радиатором и за креслом: с потолком 258 над перекладиной ~42 см, для подтягиваний хватает (подбородок над перекладиной), ноги поджать.','Vratilo na 216 cm, iznad radijatora i iza fotelje: sa plafonom 258 iznad šipke ~42 cm, dovoljno za zgibove (brada iznad šipke), noge saviti.'],'ok'],
       [['Полки над столом начинаются с 140 см, монитор на кронштейне (до ~130) под ними помещается.','Police iznad stola počinju od 140 cm, monitor na nosaču (do ~130) staje ispod njih.'],'ok'],
-      [['Со стороны комнаты полки 25 + стол 40 = 65 см от стены. Диван, ТВ и журнальный столик из гостиной убраны, перед столом место для стульев.','Sa strane sobe police 25 + sto 40 = 65 cm od zida. Sofa, TV i stočić su uklonjeni iz dnevne sobe, ispred stola ima mesta za stolice.'],'ok'],
+      [['Со стороны комнаты полки 20 + стол 40 = 60 см от стены. Диван, ТВ и журнальный столик из гостиной убраны, перед столом место для стульев.','Sa strane sobe police 20 + sto 40 = 60 cm od zida. Sofa, TV i stočić su uklonjeni iz dnevne sobe, ispred stola ima mesta za stolice.'],'ok'],
       [['Объединение лоджии с комнатой: показать Бояне вместе с остальной перепланировкой (решение по ст. 145), утеплить наружную стену и перенести радиатор, как уже запланировано.','Spajanje lođe sa sobom: pokazati Bojani zajedno sa ostalom adaptacijom (rešenje po čl. 145), izolovati spoljni zid i premestiti radijator, kako je već planirano.'],'warn'],
     ],
     views:[[['Угол','Ugao'],[0.8,0.9,500]],[['Со стороны рабочей комнаты','Sa strane radne sobe'],[1.5708,0.75,520]],[['Со стороны большой комнаты','Sa strane velike sobe'],[-1.5708,1.1,520]],[['Сверху','Odozgo'],[1.5708,0.02,560]]],
     toggles:[[['Задёрнуть штору','Navuci zavesu'],['Открыть штору','Razvuci zavesu'],()=>cur,x=>{cur=x;build()}]],
-    legend:[['#f4f2ee',['Шкаф с полками и стол','Orman sa policama i sto']],['#c9a77c',['Стол-доска со стороны комнаты','Sto-daska sa strane sobe']],['#8a4a2a',['Кресло','Fotelja']],['#eee6d6',['Штора','Zavesa']],['#dcdcd6',['Старый радиатор (перенос летом)','Stari radijator (premeštanje leti)']],['#ffcc33',['Розетки под столом, h=30','Utičnice ispod stola, h=30']],['#7a4fd0',['LAN','LAN']],['#2a2a2a',['Турник на стене к спальне','Vratilo na zidu prema spavaćoj sobi']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#f4f2ee',['Полки и стол','Police i sto']],['#2a2a2a',['Стойки полок, угольники, турник','Nosači polica, ugaoni nosači, vratilo']],['#c9a77c',['Стол-доска со стороны комнаты','Sto-daska sa strane sobe']],['#8a4a2a',['Кресло','Fotelja']],['#eee6d6',['Штора','Zavesa']],['#dcdcd6',['Старый радиатор (перенос летом)','Stari radijator (premeštanje leti)']],['#ffcc33',['Розетки под столом, h=30','Utičnice ispod stola, h=30']],['#7a4fd0',['LAN','LAN']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     rows:()=>[
       [['Бывшая лоджия внутри (по IDR)','Bivša lođa iznutra (po IDR)'],'183 × 194'],
       [['Стена к большой комнате, остаётся нижняя часть','Zid prema velikoj sobi, ostaje donji deo'],'13'],
-      [['Шкаф-стеллаж до потолка, со стороны комнаты: глубина, ширина, высота','Orman-polica do plafona, sa strane sobe: dubina, širina, visina'],'25 × 183 × 258'],
+      [['Шкаф-стеллаж до потолка, со стороны комнаты: глубина, ширина, высота','Orman-polica do plafona, sa strane sobe: dubina, širina, visina'],'20 × 183 × 258'],
       [['Стол-доска со стороны комнаты во всю длину, высота','Sto-daska sa strane sobe celom dužinom, visina'],'183 × 40, h 75'],
       [['Подоконник окон лоджии (по IDR)','Parapet prozora lođe (po IDR)'],'80'],
-      [['Полки над столом: глубина / от пола до потолка','Police iznad stola: dubina / od poda do plafona'],'25 / 140–258'],
-      [['Стол: крепление к стене + 2 ножки, скругление угла у входа R 40, высота','Sto: kači se na zid + 2 noge, zaobljen ugao kod ulaza R 40, visina'],'170 × 80, h 75'],
+      [['Полки над столом: глубина / от пола до потолка','Police iznad stola: dubina / od poda do plafona'],'20 / 140–258'],
+      [['Стол на 3 стальных угольниках (вынос ~60), без ножек, скругление угла у входа R 40, высота','Sto na 3 čelična ugaona nosača (~60), bez nogu, zaobljen ugao kod ulaza R 40, visina'],'170 × 80, h 75'],
       [['Розетки под столом 2 × 3 + LAN, h=30','Utičnice ispod stola 2 × 3 + LAN, h=30'],'30'],
       [['Турник настенный минималистичный на стене к спальне: ширина 112, вынос 50, высота (крепить в бетон анкерами)','Zidno vratilo, minimalističko, na zidu prema spavaćoj sobi: širina 112, odmak 50, visina (anker u beton)'],'216'],
       [['Штора на потолочном карнизе вдоль открытой стороны','Zavesa na plafonskoj šini duž otvorene strane'],'194'],

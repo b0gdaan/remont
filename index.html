@@ -125,7 +125,7 @@ details.lay .layers{margin-top:8px}
   #people-t td.ck{float:right;width:auto}
 }
 </style>
-<script src="3d.js?v=20261215b"></script>
+<script src="3d.js?v=20261215c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
@@ -615,7 +615,7 @@ const LAN=[
  [262,8,['LAN + ТВ-антенна на верхней стене гостиной','LAN + TV antena na gornjem zidu dnevne sobe']],
  [551,75,['Узел LAN у роутера (сюда сходятся все кабели Cat6)','LAN čvor kod rutera (ovde se skupljaju svi Cat6 kablovi)']],
  [90,372,['LAN на рабочее место, под столом','LAN za radno mesto, ispod stola']],
- [120,318,['LAN у стола со стороны большой комнаты','LAN kod stola sa strane velike sobe']],
+ [120,323,['LAN у стола со стороны большой комнаты','LAN kod stola sa strane velike sobe']],
  [395,640,['Cat6 на потолок: точка доступа Wi-Fi (PoE)','Cat6 do plafona: Wi-Fi pristupna tačka (PoE)']],
 ];
 const SPEC=[
@@ -699,9 +699,9 @@ function drawPlan(){
   el('rect',{x:632,y:397.5,width:56,height:60,fill:'none',stroke:css('--spec'),'stroke-width':1.5,'stroke-dasharray':'5 3'},gf);
   el('path',{d:'M368 494 L627 494 L627 358',fill:'none',stroke:css('--light'),'stroke-width':2,'stroke-dasharray':'2 4'},gf);
   el('circle',{cx:420,cy:330,r:50,fill:furn,stroke:fi},gf); FT(420,334,['стол Ø100','sto Ø100']);
-  F(0,326,183,25,['полки до потолка','police do plafona']); F(0,286,183,40,['стол 183×40','sto 183×40']);
+  F(0,331,183,20,['полки до потолка','police do plafona']); F(0,291,183,40,['стол 183×40','sto 183×40']);
   el('path',{d:'M0 364 L170 364 L170 404 A40 40 0 0 1 130 444 L0 444 Z',fill:furn,stroke:fi},gf); FT(85,418,['стол 170×80','sto 170×80']);
-  el('rect',{x:0,y:364,width:183,height:25,fill:'none',stroke:fi,'stroke-dasharray':'3 2'},gf);
+  el('rect',{x:0,y:364,width:183,height:20,fill:'none',stroke:fi,'stroke-dasharray':'3 2'},gf);
   el('circle',{cx:88,cy:484,r:25,fill:furn,stroke:fi},gf); FT(88,488,['кресло','fotelja'],9);
   el('line',{x1:186,y1:364,x2:186,y2:557,stroke:muted,'stroke-width':2,'stroke-dasharray':'2 4'},gf); FT(186,360,['штора','zavesa'],9);
   el('line',{x1:30,y1:544,x2:130,y2:544,stroke:ink,'stroke-width':3},gf); FT(60,538,['турник','vratilo'],9); F(105,536,70,14,'',{fill:'none','stroke-dasharray':'3 2'});
