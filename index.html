@@ -125,7 +125,7 @@ details.lay .layers{margin-top:8px}
   #people-t td.ck{float:right;width:auto}
 }
 </style>
-<script src="3d.js?v=20261215l"></script>
+<script src="3d.js?v=20261216t"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
@@ -139,6 +139,7 @@ details.lay .layers{margin-top:8px}
     <button data-s="overview" class="on" data-t>Обзор</button>
     <button data-s="plan" data-t>План</button>
     <button data-s="m3d">3D</button>
+    <button data-s="m3t" data-t>Плитка 3D</button>
     <button data-s="tasks" data-t>Работы</button>
     <button data-s="buy" data-t>Покупки</button>
     <button data-s="people" data-t>Контакты</button>
@@ -225,6 +226,7 @@ details.lay .layers{margin-top:8px}
 </section>
 
 <section id="m3d"><div id="m3d-body"></div></section>
+<section id="m3t"><div id="m3t-body"></div></section>
 <section id="tasks"><div id="tasks-body"></div></section>
 <section id="buy">
   <div id="buy-body"></div>
@@ -253,7 +255,7 @@ details.lay .layers{margin-top:8px}
 /* ---------- language ---------- */
 const FL_SR='<svg width="28" height="20" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect width="3" height=".667" fill="#c6363c"/><rect y=".667" width="3" height=".667" fill="#0c4076"/><rect width="3" height="2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".06"/></svg>', FL_RU='<svg width="28" height="20" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect y=".667" width="3" height=".667" fill="#0039a6"/><rect y="1.333" width="3" height=".667" fill="#d52b1e"/><rect width="3" height="2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".06"/></svg>';
 const SR={
-'Ремонт квартиры':'Renoviranje stana','Обзор':'Pregled','План':'Plan','Работы':'Radovi','Покупки':'Kupovina','Контакты':'Kontakti','Важно':'Važno',
+'Ремонт квартиры':'Renoviranje stana','Плитка 3D':'Pločice 3D','Обзор':'Pregled','План':'Plan','Работы':'Radovi','Покупки':'Kupovina','Контакты':'Kontakti','Важно':'Važno',
 'Прогресс':'Napredak','Бюджет (план)':'Budžet (plan)','эконом 6 000–6 300 €, максимум 10 700 €':'ekonomično 6.000–6.300 €, maksimum 10.700 €',
 'Решения':'Odluke',
 'Кухня переезжает в большую комнату. Бывшая кухня становится детской, 7 м² спальней, лоджия рабочим местом.':'Kuhinja se seli u veliku sobu. Bivša kuhinja postaje dečja soba, soba od 7 m² spavaća, a lođa radno mesto.',
@@ -326,6 +328,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
   if(b.dataset.s==='m3d'&&window.m3dStart) m3dStart();
+  if(b.dataset.s==='m3t'&&window.m3tStart) m3tStart();
   try{localStorage.setItem(KEY+'-tab',b.dataset.s)}catch(e){}
   window.scrollTo(0,0);
 });

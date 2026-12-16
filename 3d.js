@@ -431,6 +431,122 @@ function buildBath(){
     relabel(){v.drawDims(); v.upd();}};
 }
 
+/* TILES_CORE: раскладка плитки 60×120 в ванной 162 × 202 без мебели. Координаты в см: x — от левой стены плана к правой, z — от стены с дверью, y — высота. */
+function tilesTex(kind){
+  const c=document.createElement('canvas');c.width=256;c.height=512;const x=c.getContext('2d');
+  let seed=kind.length*97+13;const rnd=()=>((seed=(seed*9301+49297)%233280)/233280);
+  if(kind==='wood'){
+    x.fillStyle='#b9a184';x.fillRect(0,0,256,512);
+    for(let i=0;i<90;i++){const px=rnd()*256,w=0.6+rnd()*2.2;x.strokeStyle=`rgba(${90+rnd()*40|0},${70+rnd()*30|0},${50+rnd()*25|0},${0.10+rnd()*0.22})`;x.lineWidth=w;x.beginPath();x.moveTo(px,0);for(let y=0;y<=512;y+=32)x.lineTo(px+Math.sin(y/60+i)*4*rnd(),y);x.stroke();}
+    for(let i=0;i<3;i++){const cx=rnd()*256,cy=rnd()*512;x.strokeStyle='rgba(80,60,40,.35)';for(let r=3;r<16;r+=3){x.beginPath();x.ellipse(cx,cy,r*0.6,r*1.6,0,0,7);x.stroke();}}
+  }else if(kind==='sage'){
+    x.fillStyle='#c9d4be';x.fillRect(0,0,256,512);
+    for(let i=0;i<256;i+=21){x.fillStyle='rgba(255,255,255,.55)';x.fillRect(i,0,3,512);x.fillStyle='rgba(90,110,80,.25)';x.fillRect(i+3,0,2,512);}
+  }else if(kind==='paper'){
+    x.fillStyle='#eeebe1';x.fillRect(0,0,256,512);
+    const greens=['#8fa07a','#a7b58f','#6f8560','#b9c3a2','#c8ae84','#d9c7a3'];
+    for(let i=0;i<34;i++){const cx=rnd()*256,cy=rnd()*512,a=rnd()*Math.PI,l=18+rnd()*46;x.save();x.translate(cx,cy);x.rotate(a);x.fillStyle=greens[i%greens.length];x.globalAlpha=0.55+rnd()*0.35;x.beginPath();x.ellipse(0,0,l,l*0.28,0,0,7);x.fill();x.strokeStyle='rgba(60,80,50,.4)';x.lineWidth=1;x.beginPath();x.moveTo(-l,0);x.lineTo(l,0);x.stroke();x.restore();}
+    for(let i=0;i<4;i++){const cx=rnd()*256,cy=rnd()*512;x.globalAlpha=0.8;for(let p=0;p<6;p++){x.fillStyle=p%2?'#f7f1e3':'#e9dcc0';x.beginPath();x.ellipse(cx+Math.cos(p)*9,cy+Math.sin(p)*9,12,7,p,0,7);x.fill();}x.fillStyle='#b99a5e';x.beginPath();x.arc(cx,cy,4,0,7);x.fill();}
+    x.globalAlpha=1;
+  }else{x.fillStyle='#f4f2ee';x.fillRect(0,0,256,512);}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
+}
+function tilesScene(root,o){
+  /* o: {H: высота потолка, top:'sage'|'paint'} */
+  const W=162,L=202,H=o.H,TW=60,TH=120,G=0.2;
+  const tex={wood:tilesTex('wood'),sage:tilesTex('sage'),paper:tilesTex('paper'),paint:tilesTex('paint')};
+  const mats=[];
+  function piece(face,u0,u1,y0,y1,kind,tu0,ty0,tw,th){
+    // face: 'z0' стена с дверью, 'z1' нижняя, 'x0' левая, 'x1' правая (по плану), 'floor'
+    const w=u1-u0-G,h=y1-y0-G;if(w<=0.5||h<=0.5)return;
+    const t=tex[kind].clone();t.needsUpdate=true;t.repeat.set((u1-u0)/tw,(y1-y0)/th);t.offset.set(tu0/tw,ty0/th);
+    const m=new THREE.MeshLambertMaterial({map:t,side:THREE.FrontSide});mats.push(m);
+    const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);const uc=(u0+u1)/2,yc=(y0+y1)/2,d=0.3;
+    if(face==='z0'){p.position.set(uc,yc,d);}
+    else if(face==='z1'){p.position.set(W-uc,yc,L-d);p.rotation.y=Math.PI;}
+    else if(face==='x0'){p.position.set(d,yc,L-uc);p.rotation.y=Math.PI/2;}
+    else if(face==='x1'){p.position.set(W-d,yc,uc);p.rotation.y=-Math.PI/2;}
+    else{p.rotation.x=-Math.PI/2;p.position.set(uc,0.2,yc);}
+    root.add(p);
+  }
+  function grout(face,len){const gm=new THREE.MeshLambertMaterial({color:0xb9b6ae});
+    if(face==='z0'){[[0,27,0,H],[98,W,0,H],[27,98,205,H]].forEach(([u0,u1,y0,y1])=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(u1-u0,y1-y0),gm);q.position.set((u0+u1)/2,(y0+y1)/2,0.1);root.add(q);});return;}
+    const g=new THREE.Mesh(new THREE.PlaneGeometry(len,H),gm);
+    if(false);else if(face==='z1'){g.position.set(W/2,H/2,L-0.1);g.rotation.y=Math.PI;}
+    else if(face==='x0'){g.position.set(0.1,H/2,L/2);g.rotation.y=Math.PI/2;}else{g.position.set(W-0.1,H/2,L/2);g.rotation.y=-Math.PI/2;}root.add(g);}
+  // колонки: симметричная подрезка по краям
+  const cols=len=>{const n=Math.floor(len/TW);let rest=len-n*TW;let full=n;if(rest/2<30&&n>0){full=n-1;rest+=TW;}const e=rest/2;const r=[[0,e]];let u=e;for(let i=0;i<full;i++){r.push([u,u+TW]);u+=TW;}r.push([u,len]);return r.filter(([a,b])=>b-a>0.5);};
+  const bands=[[0,120,'sage'],[120,240,'paper'],[240,H,o.top]];
+  const walls=[['z0',W],['x1',L],['z1',W],['x0',L]];
+  const door={u0:27,u1:98,top:205};
+  const cnt={sage:0,paper:0,strip:0};
+  walls.forEach(([f,len])=>{grout(f,len);cols(len).forEach(([a,b])=>{bands.forEach(([y0,y1,k])=>{if(y1-y0<0.5)return;
+    const parts=[];
+    if(f==='z0'&&a<door.u1&&b>door.u0){if(a<door.u0)parts.push([a,door.u0,y0,y1]);if(b>door.u1)parts.push([door.u1,b,y0,y1]);const m0=Math.max(a,door.u0),m1=Math.min(b,door.u1);if(y1>door.top)parts.push([m0,m1,Math.max(y0,door.top),y1]);}
+    else parts.push([a,b,y0,y1]);
+    parts.forEach(([u0,u1,v0,v1])=>piece(f,u0,u1,v0,v1,k,u0-a,v0-y0,TW,k==='paint'?y1-y0:TH));
+    if(k!=='paint'){if(y0>=240)cnt.strip++;else cnt[k]++;}
+  });});});
+  // пол: 3 ряда вдоль длины (51 | 60 | 51), доски 120, смещение рядов 38 см
+  const fr=[[0,51],[51,111],[111,162]];
+  fr.forEach(([a,b],i)=>{const segs=i===1?[[0,82],[82,202]]:[[0,120],[120,202]];segs.forEach(([z0,z1])=>piece('floor',a,b,z0,z1,'wood',0,0,TW,TH));});
+  // трап и линия стекла кабины 100×80 (только для ориентира)
+  const lm=new THREE.LineBasicMaterial({color:0xc8a24a});
+  const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(62,0.6,202),new THREE.Vector3(62,0.6,122),new THREE.Vector3(162,0.6,122)]),lm);root.add(ln);
+  const dr=new THREE.Mesh(new THREE.BoxGeometry(5,0.6,68),new THREE.MeshLambertMaterial({color:0x666666}));dr.position.set(155.5,0.5,164);root.add(dr);
+  return cnt;
+}
+/* /TILES_CORE */
+/* ---------- bathroom tiles, no furniture (separate tab) ---------- */
+function buildBathTiles(){
+  const v=makeViewer({fov:45,light:[100,400,100],tgt:[81,110,101],view:[-2.3,1.0,430],lim:{ph:[0.05,1.5],rad:[150,900]},labelH:8,aspect:0.9});
+  let TOP='sage',HH=250,cnt=null;
+  function build(){v.clear(); cnt=tilesScene(v.root,{H:HH,top:TOP});
+    const X=[4,0,0];
+    v.dim([0,0,L0+4],[0,120,L0+4],'0–120',X);v.dim([0,120,L0+4],[0,240,L0+4],'120–240',X);
+    if(HH>240)v.dim([0,240,L0+4],[0,HH,L0+4],String(HH-240),X,0.5);
+    v.dim([0,HH+6,L0],[162,HH+6,L0],'51 + 60 + 51',[0,4,0]);v.dim([162,HH+6,0],[162,HH+6,L0],'41 + 60 + 60 + 41',[0,4,0]);
+    v.drawDims(); v.upd();}
+  const L0=202;
+  function calc(){const strip=HH-240,sp=TOP==='sage'?Math.ceil(cnt.strip/Math.floor(120/strip)):0;
+    const sage=cnt.sage+sp+1,paper=cnt.paper+1,wood=7,bS=Math.ceil(sage/2),bP=Math.ceil(paper/3),bW=Math.ceil(wood/2);
+    return {strip,sage,paper,wood,bS,bP,bW,pS:Math.round(bS*1.44*3450),pP:Math.round(bP*2.16*3490),pW:Math.round(bW*1.44*2495)};}
+  const n=x=>x.toLocaleString('sr-RS');
+  build();
+  return {v,
+    title:['Ванная — плитка 3D, без мебели','Kupatilo — pločice 3D, bez nameštaja'],
+    sub:()=>tr(['Все плитки 60 × 120 вертикально. Пол: Cersanit под дерево (с фото). Стены снизу вверх: Ikon Aural Sage (зелёная рифлёная) 0–120, Ikon Paper (с цветами) 120–240, под потолком полоса Aural Sage или покраска. Ближние стены скрываются сами — крутите модель. Золотая линия на полу — где встанет кабина 100 × 80, серая полоса — трап.',
+      'Sve pločice 60 × 120 vertikalno. Pod: Cersanit imitacija drveta (sa fotografije). Zidovi odozdo nagore: Ikon Aural Sage (zelena rebrasta) 0–120, Ikon Paper (sa cvećem) 120–240, ispod plafona traka Aural Sage ili farba. Bliži zidovi se sami sakrivaju — okrećite model. Zlatna linija na podu je mesto kabine 100 × 80, siva traka je slivnik.']),
+    options:[
+      [['Под потолком:','Ispod plafona:'],[[['полоса Aural Sage','traka Aural Sage'],()=>TOP==='sage',()=>{TOP='sage';build()}],[['без плитки (покраска)','bez pločica (farba)'],()=>TOP==='paint',()=>{TOP='paint';build()}]]],
+      [['Потолок от чистого пола:','Plafon od završnog poda:'],[[['250','250'],()=>HH===250,()=>{HH=250;build()}],[['258','258'],()=>HH===258,()=>{HH=258;build()}]]],
+    ],
+    views:[[['Угол от душа','Ugao od tuša'],[-2.3,1.0,430]],[['Угол от двери','Ugao od vrata'],[0.75,1.0,430]],[['Сверху','Odozgo'],[1.5708,0.05,470]]],
+    toggles:[],
+    legend:[['#b9a184',['Пол Cersanit под дерево','Pod Cersanit drvo']],['#c9d4be',['Ikon Aural Sage','Ikon Aural Sage']],['#eeebe1',['Ikon Paper с цветами','Ikon Paper sa cvećem']],['#c8a24a',['Линия кабины','Linija kabine']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    head:[['Сколько брать (1 запасная плитка каждого вида)','Koliko kupiti (1 rezervna pločica od svake vrste)'],['Плитка','Pločice'],['RSD','RSD']],
+    rows:()=>{const c=calc();return [
+      [[`Пол: Cersanit под дерево 60 × 120 (название уточнить), 3 ряда 51 | 60 | 51, стыки смещены на 38 — ${c.wood} плиток → ${c.bW} уп. × 1,44 м² × 2.495`,`Pod: Cersanit drvo 60 × 120 (naziv proveriti), 3 reda 51 | 60 | 51, spojevi pomereni 38 — ${c.wood} pločica → ${c.bW} kut. × 1,44 m² × 2.495`],n(c.pW)],
+      [[`Ikon Aural Sage 60 × 120, стены 0–120${TOP==='sage'?` + полоса ${c.strip} см`:''} — ${c.sage} плиток → ${c.bS} уп. × 1,44 м² × 3.450`,`Ikon Aural Sage 60 × 120, zidovi 0–120${TOP==='sage'?` + traka ${c.strip} cm`:''} — ${c.sage} pločica → ${c.bS} kut. × 1,44 m² × 3.450`],n(c.pS)],
+      [[`Ikon Paper 60 × 120, стены 120–240 — ${c.paper} плиток → ${c.bP} уп. × 2,16 м² × 3.490`,`Ikon Paper 60 × 120, zidovi 120–240 — ${c.paper} pločica → ${c.bP} kut. × 2,16 m² × 3.490`],n(c.pP)],
+      [['Итого плитка ванной','Ukupno pločice za kupatilo'],n(c.pW+c.pS+c.pP)],
+      [['Колонки на стенах: 162 = 51 + 60 + 51, 202 = 41 + 60 + 60 + 41 (одинаковая подрезка по краям). Ряды 120 + 120 + полоса.','Kolone na zidovima: 162 = 51 + 60 + 51, 202 = 41 + 60 + 60 + 41 (isto sečenje na krajevima). Redovi 120 + 120 + traka.'],''],
+    ];},
+    relabel(){v.drawDims(); v.upd();}};
+}
+let tStarted=false;
+function startTiles(){
+  if(tStarted) return; tStarted=true;
+  const root=document.getElementById('m3t-body');
+  const load=document.createElement('p'); load.className='muted'; load.textContent=tr(['Загружаю 3D…','Učitavam 3D…']); root.appendChild(load);
+  const go=()=>{load.remove(); const m=buildBathTiles(); models.push(m); card(root,m); m.v.resize();};
+  if(window.THREE) return go();
+  const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  sc.onload=go; sc.onerror=()=>{load.textContent=tr(['Не удалось загрузить 3D. Проверьте интернет и обновите страницу.','3D nije učitan. Proverite internet i osvežite stranicu.'])};
+  document.head.appendChild(sc);
+}
+window.m3tStart=startTiles;
+
 /* ---------- UI ---------- */
 /* ---------- bedroom ---------- */
 function buildBedroom(){
@@ -713,9 +829,9 @@ function start(){
   const root=document.getElementById('m3d-body');
   const load=document.createElement('p'); load.className='muted'; load.textContent=tr(['Загружаю 3D…','Učitavam 3D…']); root.appendChild(load);
   const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-  sc.onload=()=>{load.remove(); const k=buildKitchen(), b=buildBath(), r=buildBedroom(), l=buildLoggia(); models=[k,b,r,l]; card(root,l); card(root,k); card(root,b); card(root,r); models.forEach(m=>m.v.resize());};
+  sc.onload=()=>{load.remove(); const k=buildKitchen(), b=buildBath(), r=buildBedroom(), l=buildLoggia(); models.push(k,b,r,l); card(root,l); card(root,k); card(root,b); card(root,r); models.forEach(m=>m.v.resize());};
   sc.onerror=()=>{load.textContent=tr(['Не удалось загрузить 3D. Проверьте интернет и обновите страницу.','3D nije učitan. Proverite internet i osvežite stranicu.'])};
-  document.head.appendChild(sc);
+  if(window.THREE) sc.onload(); else document.head.appendChild(sc);
 }
 window.m3dStart=start;
 window.m3dLang=()=>models.forEach(m=>{m.relabel(); m.refresh();});
