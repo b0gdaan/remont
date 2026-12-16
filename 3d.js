@@ -452,7 +452,7 @@ function tilesTex(kind){
   const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
 }
 function tilesScene(root,o){
-  /* o: {H: высота потолка, top:'sage'|'paint'} */
+  /* o: {H: высота потолка, top:'wood'|'paint'} */
   const W=162,L=202,H=o.H,TW=60,TH=120,G=0.2;
   const tex={wood:tilesTex('wood'),sage:tilesTex('sage'),paper:tilesTex('paper'),paint:tilesTex('paint')};
   const mats=[];
@@ -500,7 +500,7 @@ function tilesScene(root,o){
 /* ---------- bathroom tiles, no furniture (separate tab) ---------- */
 function buildBathTiles(){
   const v=makeViewer({fov:45,light:[100,400,100],tgt:[81,110,101],view:[-2.3,1.0,430],lim:{ph:[0.05,1.5],rad:[150,900]},labelH:8,aspect:0.9});
-  let TOP='sage',HH=250,cnt=null;
+  let TOP='wood',HH=250,cnt=null;
   function build(){v.clear(); cnt=tilesScene(v.root,{H:HH,top:TOP});
     const X=[4,0,0];
     v.dim([0,0,L0+4],[0,120,L0+4],'0–120',X);v.dim([0,120,L0+4],[0,240,L0+4],'120–240',X);
@@ -508,26 +508,26 @@ function buildBathTiles(){
     v.dim([0,HH+6,L0],[162,HH+6,L0],'51 + 60 + 51',[0,4,0]);v.dim([162,HH+6,0],[162,HH+6,L0],'41 + 60 + 60 + 41',[0,4,0]);
     v.drawDims(); v.upd();}
   const L0=202;
-  function calc(){const strip=HH-240,sp=TOP==='sage'?Math.ceil(cnt.strip/Math.floor(120/strip)):0;
-    const sage=cnt.sage+sp+1,paper=cnt.paper+1,wood=7,bS=Math.ceil(sage/2),bP=Math.ceil(paper/3),bW=Math.ceil(wood/2);
-    return {strip,sage,paper,wood,bS,bP,bW,pS:Math.round(bS*1.44*3450),pP:Math.round(bP*2.16*3490),pW:Math.round(bW*1.44*2495)};}
+  function calc(){const strip=HH-240,sp=TOP==='wood'?Math.ceil(cnt.strip/Math.floor(120/strip)):0;
+    const sage=cnt.sage+1,paper=cnt.paper+1,wood=7+sp,bS=Math.ceil(sage/2),bP=Math.ceil(paper/3),bW=Math.ceil(wood/2);
+    return {strip,sp,sage,paper,wood,bS,bP,bW,pS:Math.round(bS*1.44*3450),pP:Math.round(bP*2.16*3490),pW:Math.round(bW*1.44*2495)};}
   const n=x=>x.toLocaleString('sr-RS');
   build();
   return {v,
     title:['Ванная — плитка 3D, без мебели','Kupatilo — pločice 3D, bez nameštaja'],
-    sub:()=>tr(['Все плитки 60 × 120 вертикально. Пол: Cersanit под дерево (с фото). Стены снизу вверх: Ikon Aural Sage (зелёная рифлёная) 0–120, Ikon Paper (с цветами) 120–240, под потолком полоса Aural Sage или покраска. Ближние стены скрываются сами — крутите модель. Золотая линия на полу — где встанет кабина 100 × 80, серая полоса — трап.',
-      'Sve pločice 60 × 120 vertikalno. Pod: Cersanit imitacija drveta (sa fotografije). Zidovi odozdo nagore: Ikon Aural Sage (zelena rebrasta) 0–120, Ikon Paper (sa cvećem) 120–240, ispod plafona traka Aural Sage ili farba. Bliži zidovi se sami sakrivaju — okrećite model. Zlatna linija na podu je mesto kabine 100 × 80, siva traka je slivnik.']),
+    sub:()=>tr(['Все плитки 60 × 120 вертикально. Пол: Cersanit под дерево (с фото). Стены снизу вверх: Ikon Aural Sage (зелёная рифлёная) 0–120, Ikon Paper (с цветами) 120–240, под потолком полоса из напольной плитки под дерево или покраска. Ближние стены скрываются сами — крутите модель. Золотая линия на полу — где встанет кабина 100 × 80, серая полоса — трап.',
+      'Sve pločice 60 × 120 vertikalno. Pod: Cersanit imitacija drveta (sa fotografije). Zidovi odozdo nagore: Ikon Aural Sage (zelena rebrasta) 0–120, Ikon Paper (sa cvećem) 120–240, ispod plafona traka od podne pločice drvo ili farba. Bliži zidovi se sami sakrivaju — okrećite model. Zlatna linija na podu je mesto kabine 100 × 80, siva traka je slivnik.']),
     options:[
-      [['Под потолком:','Ispod plafona:'],[[['полоса Aural Sage','traka Aural Sage'],()=>TOP==='sage',()=>{TOP='sage';build()}],[['без плитки (покраска)','bez pločica (farba)'],()=>TOP==='paint',()=>{TOP='paint';build()}]]],
+      [['Под потолком:','Ispod plafona:'],[[['полоса под дерево (как пол)','traka drvo (kao pod)'],()=>TOP==='wood',()=>{TOP='wood';build()}],[['без плитки (покраска)','bez pločica (farba)'],()=>TOP==='paint',()=>{TOP='paint';build()}]]],
       [['Потолок от чистого пола:','Plafon od završnog poda:'],[[['250','250'],()=>HH===250,()=>{HH=250;build()}],[['258','258'],()=>HH===258,()=>{HH=258;build()}]]],
     ],
     views:[[['Угол от душа','Ugao od tuša'],[-2.3,1.0,430]],[['Угол от двери','Ugao od vrata'],[0.75,1.0,430]],[['Сверху','Odozgo'],[1.5708,0.05,470]]],
     toggles:[],
-    legend:[['#b9a184',['Пол Cersanit под дерево','Pod Cersanit drvo']],['#c9d4be',['Ikon Aural Sage','Ikon Aural Sage']],['#eeebe1',['Ikon Paper с цветами','Ikon Paper sa cvećem']],['#c8a24a',['Линия кабины','Linija kabine']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#b9a184',['Cersanit под дерево (пол и полоса)','Cersanit drvo (pod i traka)']],['#c9d4be',['Ikon Aural Sage','Ikon Aural Sage']],['#eeebe1',['Ikon Paper с цветами','Ikon Paper sa cvećem']],['#c8a24a',['Линия кабины','Linija kabine']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     head:[['Сколько брать (1 запасная плитка каждого вида)','Koliko kupiti (1 rezervna pločica od svake vrste)'],['Плитка','Pločice'],['RSD','RSD']],
     rows:()=>{const c=calc();return [
-      [[`Пол: Cersanit под дерево 60 × 120 (название уточнить), 3 ряда 51 | 60 | 51, стыки смещены на 38 — ${c.wood} плиток → ${c.bW} уп. × 1,44 м² × 2.495`,`Pod: Cersanit drvo 60 × 120 (naziv proveriti), 3 reda 51 | 60 | 51, spojevi pomereni 38 — ${c.wood} pločica → ${c.bW} kut. × 1,44 m² × 2.495`],n(c.pW)],
-      [[`Ikon Aural Sage 60 × 120, стены 0–120${TOP==='sage'?` + полоса ${c.strip} см`:''} — ${c.sage} плиток → ${c.bS} уп. × 1,44 м² × 3.450`,`Ikon Aural Sage 60 × 120, zidovi 0–120${TOP==='sage'?` + traka ${c.strip} cm`:''} — ${c.sage} pločica → ${c.bS} kut. × 1,44 m² × 3.450`],n(c.pS)],
+      [[`Пол: Cersanit под дерево 60 × 120 (название уточнить), 3 ряда 51 | 60 | 51, стыки смещены на 38${TOP==='wood'?` + полоса ${c.strip} см под потолком (${c.sp} плит., ${Math.floor(120/c.strip)} полос из одной)`:''} — ${c.wood} плиток → ${c.bW} уп. × 1,44 м² × 2.495`,`Pod: Cersanit drvo 60 × 120 (naziv proveriti), 3 reda 51 | 60 | 51, spojevi pomereni 38${TOP==='wood'?` + traka ${c.strip} cm ispod plafona (${c.sp} pl., ${Math.floor(120/c.strip)} traka iz jedne)`:''} — ${c.wood} pločica → ${c.bW} kut. × 1,44 m² × 2.495`],n(c.pW)],
+      [[`Ikon Aural Sage 60 × 120, стены 0–120 — ${c.sage} плиток → ${c.bS} уп. × 1,44 м² × 3.450`,`Ikon Aural Sage 60 × 120, zidovi 0–120 — ${c.sage} pločica → ${c.bS} kut. × 1,44 m² × 3.450`],n(c.pS)],
       [[`Ikon Paper 60 × 120, стены 120–240 — ${c.paper} плиток → ${c.bP} уп. × 2,16 м² × 3.490`,`Ikon Paper 60 × 120, zidovi 120–240 — ${c.paper} pločica → ${c.bP} kut. × 2,16 m² × 3.490`],n(c.pP)],
       [['Итого плитка ванной','Ukupno pločice za kupatilo'],n(c.pW+c.pS+c.pP)],
       [['Колонки на стенах: 162 = 51 + 60 + 51, 202 = 41 + 60 + 60 + 41 (одинаковая подрезка по краям). Ряды 120 + 120 + полоса.','Kolone na zidovima: 162 = 51 + 60 + 51, 202 = 41 + 60 + 60 + 41 (isto sečenje na krajevima). Redovi 120 + 120 + traka.'],''],
