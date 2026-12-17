@@ -334,7 +334,7 @@ function buildBath(){
   [[sx0,sx0+3],[sx0+36,sx0+39]].forEach(([a,b])=>[[sz0,sz0+3],[sz0+40,sz0+43]].forEach(([c,d])=>B(a,b,0,50,c,d,ST)));
   B(sx0,sx0+39,47,50,sz0,sz0+43,ST);B(sx0,sx0+39,22,25,sz0,sz0+43,ST);
   // душ
-  B(cx,W,0,0.3,122,L,0xd2e4ef,{edge:false});B(153,158,0.3,0.6,130,198,0x666666,{edge:false});
+  B(cx,W,0,0.3,122,L,0xd2e4ef,{edge:false});B(153,158,0.3,0.6,131.5,196.5,0x666666,{edge:false});
   B(158,W,100,112,160,170,CHR);B(160,W,112,212,164,166,CHR);
   const rh=new THREE.Mesh(new THREE.CylinderGeometry(12,12,1.5,24),new THREE.MeshLambertMaterial({color:CHR}));rh.position.set(140,212,165);s.add(rh);B(140,160,211,213,164,166,CHR);
   B(cx-0.5,cx+0.5,0,195,122,L,GLASS,{op:0.35});B(cx-1,cx+1,193,195,122,L,GOLD);B(cx-1,cx+1,0,1.5,122,L,GOLD);
@@ -418,7 +418,7 @@ function buildBath(){
       [['Розетки стиралки и сушилки, IP44, двойная, на левой стене у колонны','Dvostruka utičnica IP44 za veš mašinu i sušilicu, na levom zidu kod kolone'],'120'],
       [['Кран холодной воды стиралки (встраиваемая коробка), на нижней стене за машиной','Ventil hladne vode za veš mašinu (ugradna kutija), na zadnjem zidu iza mašine'],'~80'],
       [['Сифон с 2 входами: слив стиралки + конденсат сушилки','Sifon sa 2 ulaza: odvod veš mašine + kondenzat sušilice'],'~80'],
-      [['Душевая кабина Copen Atlas Pro 100 × 80: высота стекла; сдвижная дверь, трап 70 у правой стены','Tuš kabina Copen Atlas Pro 100 × 80: visina stakla; klizna vrata, slivnik 70 uz desni zid'],'195'],
+      [['Душевая кабина Copen Atlas Pro 100 × 80: высота стекла; сдвижная дверь, трап 65 у правой стены; без поддона, профили клеятся прямо на плитку','Tuš kabina Copen Atlas Pro 100 × 80: visina stakla; klizna vrata, slivnik 65 uz desni zid; bez kade, profili se lepe direktno na pločice'],'195'],
       [['IKEA: BEKVÄM Stolica s 2 stepenika, bukovina, 50 cm (под раковиной)','IKEA: BEKVÄM Stolica s 2 stepenika, bukovina, 50 cm (ispod lavaboa)'],'2.499 RSD'],
       [['IKEA: ENHET Ormarić s ogledalom i vratima, bela, 60x17x75 cm (над раковиной)','IKEA: ENHET Ormarić s ogledalom i vratima, bela, 60x17x75 cm (iznad lavaboa)'],'10.999 RSD'],
       [['IKEA: ENHET Zidni ormarić i police, bela, 60x30x75 cm, открытый (над стиралкой)','IKEA: ENHET Zidni ormarić i police, bela, 60x30x75 cm, otvoren (iznad veš mašine)'],'5.400 RSD'],
@@ -493,7 +493,12 @@ function tilesScene(root,o){
   // трап и линия стекла кабины 100×80 (только для ориентира)
   const lm=new THREE.LineBasicMaterial({color:0xc8a24a});
   const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(62,0.6,202),new THREE.Vector3(62,0.6,122),new THREE.Vector3(162,0.6,122)]),lm);root.add(ln);
-  const dr=new THREE.Mesh(new THREE.BoxGeometry(5,0.6,68),new THREE.MeshLambertMaterial({color:0x666666}));dr.position.set(155.5,0.5,164);root.add(dr);
+  const dr=new THREE.Mesh(new THREE.BoxGeometry(5,0.6,65),new THREE.MeshLambertMaterial({color:0x666666}));dr.position.set(155.5,0.5,164);root.add(dr);
+  // кабина 100×80 без поддона: стекло 195 на золотых профилях, приклеенных к плитке
+  const gl=new THREE.MeshLambertMaterial({color:0x9fd0f0,transparent:true,opacity:0.3,depthWrite:false}),au=new THREE.MeshLambertMaterial({color:0xc8a24a});
+  const bx=(x0,x1,y0,y1,z0,z1,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);q.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);root.add(q);};
+  bx(61.5,62.5,0,195,122,202,gl);bx(61,63,0,1.5,122,202,au);bx(61,63,193,195,122,202,au);
+  bx(62,162,0,195,121.5,122.5,gl);bx(62,162,0,1.5,120.5,123.5,au);bx(62,162,193,195,120.5,123.5,au);bx(160,162,0,195,121,124,au);
   return cnt;
 }
 /* /TILES_CORE */
@@ -514,14 +519,14 @@ function buildBathTiles(){
   build();
   return {v,
     title:['Ванная — плитка 3D, без мебели','Kupatilo — pločice 3D, bez nameštaja'],
-    sub:()=>tr(['Все плитки 60 × 120 вертикально. Пол: Cersanit под дерево (с фото). Стены снизу вверх: узкая подрезанная полоса Ikon Aural Sage (10 см при потолке 250), над ней целая Aural Sage 120, выше Ikon Paper (с цветами) 120 до потолка. Ближние стены скрываются сами — крутите модель. Золотая линия на полу — где встанет кабина 100 × 80, серая полоса — трап.',
-      'Sve pločice 60 × 120 vertikalno. Pod: Cersanit imitacija drveta (sa fotografije). Zidovi odozdo nagore: uska sečena traka Ikon Aural Sage (10 cm uz plafon 250), iznad cela Aural Sage 120, pa Ikon Paper (sa cvećem) 120 do plafona. Bliži zidovi se sami sakrivaju — okrećite model. Zlatna linija na podu je mesto kabine 100 × 80, siva traka je slivnik.']),
+    sub:()=>tr(['Все плитки 60 × 120 вертикально. Пол: Cersanit под дерево (с фото). Стены снизу вверх: узкая подрезанная полоса Ikon Aural Sage (10 см при потолке 250), над ней целая Aural Sage 120, выше Ikon Paper (с цветами) 120 до потолка. Ближние стены скрываются сами — крутите модель. Кабина 100 × 80 без поддона: стекло на золотых профилях, клеится прямо на плитку. Серая полоса у правой стены — линейный трап 65 см.',
+      'Sve pločice 60 × 120 vertikalno. Pod: Cersanit imitacija drveta (sa fotografije). Zidovi odozdo nagore: uska sečena traka Ikon Aural Sage (10 cm uz plafon 250), iznad cela Aural Sage 120, pa Ikon Paper (sa cvećem) 120 do plafona. Bliži zidovi se sami sakrivaju — okrećite model. Kabina 100 × 80 bez kade: staklo na zlatnim profilima, lepi se direktno na pločice. Siva traka uz desni zid je linijski slivnik 65 cm.']),
     options:[
       [['Потолок от чистого пола:','Plafon od završnog poda:'],[[['250','250'],()=>HH===250,()=>{HH=250;build()}],[['258','258'],()=>HH===258,()=>{HH=258;build()}]]],
     ],
     views:[[['Угол от душа','Ugao od tuša'],[-2.3,1.0,430]],[['Угол от двери','Ugao od vrata'],[0.75,1.0,430]],[['Сверху','Odozgo'],[1.5708,0.05,470]]],
     toggles:[],
-    legend:[['#b9a184',['Пол Cersanit под дерево','Pod Cersanit drvo']],['#c9d4be',['Ikon Aural Sage','Ikon Aural Sage']],['#eeebe1',['Ikon Paper с цветами','Ikon Paper sa cvećem']],['#c8a24a',['Линия кабины','Linija kabine']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#b9a184',['Пол Cersanit под дерево','Pod Cersanit drvo']],['#c9d4be',['Ikon Aural Sage','Ikon Aural Sage']],['#eeebe1',['Ikon Paper с цветами','Ikon Paper sa cvećem']],['#9fd0f0',['Стекло кабины 100 × 80','Staklo kabine 100 × 80']],['#c8a24a',['Профили кабины (на плитке)','Profili kabine (na pločicama)']],['#666666',['Трап 65 см','Slivnik 65 cm']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     head:[['Сколько брать (1 запасная плитка каждого вида)','Koliko kupiti (1 rezervna pločica od svake vrste)'],['Плитка','Pločice'],['RSD','RSD']],
     rows:()=>{const c=calc();return [
       [[`Пол: Cersanit под дерево 60 × 120 (название уточнить), 3 ряда 51 | 60 | 51, стыки смещены на 38 — ${c.wood} плиток → ${c.bW} уп. × 1,44 м² × 2.495`,`Pod: Cersanit drvo 60 × 120 (naziv proveriti), 3 reda 51 | 60 | 51, spojevi pomereni 38 — ${c.wood} pločica → ${c.bW} kut. × 1,44 m² × 2.495`],n(c.pW)],
