@@ -335,16 +335,17 @@ function buildBath(){
   B(sx0,sx0+39,47,50,sz0,sz0+43,ST);B(sx0,sx0+39,22,25,sz0,sz0+43,ST);
   // душ
   B(cx,W,0,0.3,122,L,0xd2e4ef,{edge:false});B(153,158,0.3,0.6,131.5,196.5,0x666666,{edge:false});
-  B(158,W,100,112,160,170,CHR);B(160,W,112,212,164,166,CHR);
-  const rh=new THREE.Mesh(new THREE.CylinderGeometry(12,12,1.5,24),new THREE.MeshLambertMaterial({color:CHR}));rh.position.set(140,212,165);s.add(rh);B(140,160,211,213,164,166,CHR);
+  B(158,W,100,112,160,170,GOLD);B(160,W,112,212,164,166,GOLD);B(157,160,120,135,163,167,GOLD);
+  const rh=new THREE.Mesh(new THREE.CylinderGeometry(12,12,1.5,24),new THREE.MeshLambertMaterial({color:GOLD}));rh.position.set(140,212,165);s.add(rh);B(140,160,211,213,164,166,GOLD);
   B(cx-0.5,cx+0.5,0,195,122,L,GLASS,{op:0.35});B(cx-1,cx+1,193,195,122,L,GOLD);B(cx-1,cx+1,0,1.5,122,L,GOLD);
   B(mid-2,W,0,195,121.5,122.5,GLASS,{op:0.35});
   sl=new THREE.Group();s.add(sl);Bp(sl,cx,mid+2,0,195,123,124,GLASS,{op:0.35});Bp(sl,cx+4,cx+5.5,80,130,124,126,GOLD);
   sl.position.x=showerOpen?CAB/2-6:0;
   B(cx,W,193,195,120.5,125,GOLD);B(cx,W,0,1.5,120.5,125,GOLD);B(cx,cx+2,0,195,121,125,GOLD);B(W-2,W,0,195,121,125,GOLD);
   // стиралка + сушилка + шкаф над ними
-  B(1,61,0,85,142,L,WHITE);const d1=new THREE.Mesh(new THREE.CylinderGeometry(17,17,1,32),new THREE.MeshLambertMaterial({color:0x445566}));d1.rotation.x=Math.PI/2;d1.position.set(31,45,141.5);s.add(d1);
-  B(1,61,85,87,142,L,0x999999);B(1,61,87,172,142,L,WHITE);const d2=d1.clone();d2.position.set(31,125,141.5);s.add(d2);
+  // Bosch WAN2806NBY 59,8×63,2×84,5 + кит WTZ20410 3 см + WTH85209BY 59,8×64,8×84,2; отступ от задней стены 8 см
+  B(1,60.8,0,84.5,130.8,194,WHITE);const d1=new THREE.Mesh(new THREE.CylinderGeometry(17,17,1,32),new THREE.MeshLambertMaterial({color:0x445566}));d1.rotation.x=Math.PI/2;d1.position.set(31,45,130.3);s.add(d1);
+  B(1,60.8,84.5,87.5,129.2,194,0x999999);B(1,60.8,87.5,171.7,129.2,194,WHITE);const d2=d1.clone();d2.position.set(31,125,128.7);s.add(d2);
   B(1,61,173,248,172,L,OAK);
   // подключения стиралки и сушилки: розетки IP44 на левой стене, кран + сифон с 2 входами на нижней стене
   B(0,1.5,115,125,133,141,0xffcc33);B(40,48,78,88,200.5,L,0x2b7bd6);B(50,60,74,92,200.5,L,0x777777);
@@ -414,11 +415,12 @@ function buildBath(){
       [['Полотенцесушитель 40 × 80 над бачком унитаза','Sušač peškira 40 × 80 iznad vodokotlića'],'100–180'],
       [['Открытая полка IKEA ENHET 60 × 30 × 75 над стиралкой и сушилкой','Otvorena polica IKEA ENHET 60 × 30 × 75 iznad veš mašine i sušilice'],'173–248'],
       [['Смеситель душа / тропическая лейка','Baterija za tuš / tuš glava „kiša”'],'100–110 / ~210'],
-      [['Стиралка + сушилка колонной с крепежом (85 + 85)','Veš mašina + sušilica u koloni sa nosačem (85 + 85)'],'~172'],
+      [['Колонна Bosch: стиралка WAN2806NBY (84,5) + кит WTZ20410 (3) + сушилка WTH85209BY (84,2); глубина 63–65, отступ от задней стены 7–10 → спереди ~72 от стены, внутри длины бокового стекла 80','Kolona Bosch: veš mašina WAN2806NBY (84,5) + nosač WTZ20410 (3) + sušilica WTH85209BY (84,2); dubina 63–65, odmak od zadnjeg zida 7–10 → napred ~72 od zida, unutar dužine bočnog stakla 80'],'171,7'],
       [['Розетки стиралки и сушилки, IP44, двойная, на левой стене у колонны','Dvostruka utičnica IP44 za veš mašinu i sušilicu, na levom zidu kod kolone'],'120'],
       [['Кран холодной воды стиралки (встраиваемая коробка), на нижней стене за машиной','Ventil hladne vode za veš mašinu (ugradna kutija), na zadnjem zidu iza mašine'],'~80'],
       [['Сифон с 2 входами: слив стиралки + конденсат сушилки','Sifon sa 2 ulaza: odvod veš mašine + kondenzat sušilice'],'~80'],
-      [['Душевая кабина Copen Atlas Pro 100 × 80: высота стекла; сдвижная дверь, трап 65 у правой стены; без поддона, профили клеятся прямо на плитку','Tuš kabina Copen Atlas Pro 100 × 80: visina stakla; klizna vrata, slivnik 65 uz desni zid; bez kade, profili se lepe direktno na pločice'],'195'],
+      [['Душевая кабина Hydra Gold 100 × 80 (золотой профиль, 21.490 дин.): высота стекла; без поддона, профили клеятся прямо на плитку. Трап Diplon Shower Drain 650 у правой стены','Tuš kabina Hydra Gold 100 × 80 (zlatni profil, 21.490 din): visina stakla; bez kade, profili se lepe direktno na pločice. Slivnik Diplon Shower Drain 650 uz desni zid'],'195'],
+      [['Душевая стойка Caldo Freddo Gold (Interprom, 23.900 дин.): тропический + ручной душ, брашированное золото','Usponski tuš set Caldo Freddo Gold (Interprom, 23.900 din): tuš ruža + ručni tuš, brušeno zlato'],'~210'],
       [['IKEA: BEKVÄM Stolica s 2 stepenika, bukovina, 50 cm (под раковиной)','IKEA: BEKVÄM Stolica s 2 stepenika, bukovina, 50 cm (ispod lavaboa)'],'2.499 RSD'],
       [['IKEA: ENHET Ormarić s ogledalom i vratima, bela, 60x17x75 cm (над раковиной)','IKEA: ENHET Ormarić s ogledalom i vratima, bela, 60x17x75 cm (iznad lavaboa)'],'10.999 RSD'],
       [['IKEA: ENHET Zidni ormarić i police, bela, 60x30x75 cm, открытый (над стиралкой)','IKEA: ENHET Zidni ormarić i police, bela, 60x30x75 cm, otvoren (iznad veš mašine)'],'5.400 RSD'],
@@ -499,6 +501,13 @@ function tilesScene(root,o){
   const bx=(x0,x1,y0,y1,z0,z1,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);q.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);root.add(q);};
   bx(61.5,62.5,0,195,122,202,gl);bx(61,63,0,1.5,122,202,au);bx(61,63,193,195,122,202,au);
   bx(62,162,0,195,121.5,122.5,gl);bx(62,162,0,1.5,120.5,123.5,au);bx(62,162,193,195,120.5,123.5,au);bx(160,162,0,195,121,124,au);
+  // стойка Caldo Freddo Gold на правой стене в кабине
+  bx(158,162,100,112,160,170,au);bx(159,162,112,212,164,166,au);bx(140,160,211,213,164,166,au);bx(156,159,120,136,163,167,au);
+  const rh=new THREE.Mesh(new THREE.CylinderGeometry(12,12,1.5,24),au);rh.position.set(140,212,165);root.add(rh);
+  // колонна Bosch: стиралка 63,2 + кит 3 + сушилка 64,8, отступ 8 от задней стены
+  const wm=new THREE.MeshLambertMaterial({color:0xf3f1ed}),dm=new THREE.MeshLambertMaterial({color:0x445566});
+  bx(1,60.8,0,84.5,130.8,194,wm);bx(1,60.8,84.5,87.5,129.2,194,new THREE.MeshLambertMaterial({color:0x999999}));bx(1,60.8,87.5,171.7,129.2,194,wm);
+  [[45,130.3],[125,128.7]].forEach(([y,z])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(17,17,1,32),dm);c.rotation.x=Math.PI/2;c.position.set(31,y,z);root.add(c);});
   return cnt;
 }
 /* /TILES_CORE */
@@ -519,8 +528,8 @@ function buildBathTiles(){
   build();
   return {v,
     title:['Ванная — плитка 3D, без мебели','Kupatilo — pločice 3D, bez nameštaja'],
-    sub:()=>tr(['Все плитки 60 × 120 вертикально. Пол под дерево: светлый Oak Wood или тёмный WOOD Brown (Interprom). Стены снизу вверх: узкая подрезанная полоса Ikon Aural Sage (10 см при потолке 250), над ней целая Aural Sage 120, выше Ikon Paper (с цветами) 120 до потолка. Ближние стены скрываются сами — крутите модель. Кабина 100 × 80 без поддона: стекло на золотых профилях, клеится прямо на плитку. Серая полоса у правой стены — линейный трап 65 см.',
-      'Sve pločice 60 × 120 vertikalno. Pod drvo: svetli Oak Wood ili tamni WOOD Brown (Interprom). Zidovi odozdo nagore: uska sečena traka Ikon Aural Sage (10 cm uz plafon 250), iznad cela Aural Sage 120, pa Ikon Paper (sa cvećem) 120 do plafona. Bliži zidovi se sami sakrivaju — okrećite model. Kabina 100 × 80 bez kade: staklo na zlatnim profilima, lepi se direktno na pločice. Siva traka uz desni zid je linijski slivnik 65 cm.']),
+    sub:()=>tr(['Все плитки 60 × 120 вертикально. Пол под дерево: светлый Oak Wood или тёмный WOOD Brown (Interprom). Стены снизу вверх: узкая подрезанная полоса Ikon Aural Sage (10 см при потолке 250), над ней целая Aural Sage 120, выше Ikon Paper (с цветами) 120 до потолка. Ближние стены скрываются сами — крутите модель. Кабина Hydra Gold 100 × 80 без поддона: стекло на золотых профилях, клеится прямо на плитку. Серая полоса у правой стены — трап Diplon 650. В кабине стойка Caldo Freddo Gold, слева колонна Bosch (стиралка + сушилка) с отступом 8 см от задней стены.',
+      'Sve pločice 60 × 120 vertikalno. Pod drvo: svetli Oak Wood ili tamni WOOD Brown (Interprom). Zidovi odozdo nagore: uska sečena traka Ikon Aural Sage (10 cm uz plafon 250), iznad cela Aural Sage 120, pa Ikon Paper (sa cvećem) 120 do plafona. Bliži zidovi se sami sakrivaju — okrećite model. Kabina Hydra Gold 100 × 80 bez kade: staklo na zlatnim profilima, lepi se direktno na pločice. Siva traka uz desni zid je slivnik Diplon 650. U kabini tuš set Caldo Freddo Gold, levo kolona Bosch (veš mašina + sušilica) sa odmakom 8 cm od zadnjeg zida.']),
     options:[
       [['Пол:','Pod:'],[[['Oak Wood (светлый)','Oak Wood (svetli)'],()=>FL==='wood',()=>{FL='wood';build()}],[['WOOD Brown (тёмный)','WOOD Brown (tamni)'],()=>FL==='woodb',()=>{FL='woodb';build()}]]],
       [['Потолок от чистого пола:','Plafon od završnog poda:'],[[['250','250'],()=>HH===250,()=>{HH=250;build()}],[['258','258'],()=>HH===258,()=>{HH=258;build()}]]],
