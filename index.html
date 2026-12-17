@@ -118,7 +118,8 @@ details.lay .layers{margin-top:8px}
   nav button{padding:8px 4px;font-size:14px;text-align:center}
   .price,.who{margin-left:32px;width:100%;white-space:normal}
   .plan-wrap{max-height:75vh}
-  .plan-wrap svg#planSvg,.plan-wrap svg#sockSvg{width:720px;max-width:none}
+  .plan-wrap svg#planSvg{width:720px;max-width:none}
+  #sock .plan-wrap{max-height:none;overflow:hidden}
   .plan-wrap.zoom svg#planSvg{width:100%}
   .card{padding:14px;border-radius:10px}
   /* contacts table → cards */
@@ -339,6 +340,7 @@ document.getElementById('lang').onclick=()=>{
 };
 function setHdr(){const h=document.querySelector('header'); document.documentElement.style.setProperty('--hdr',h.getBoundingClientRect().height+'px'); if(matchMedia('(min-width:900px)').matches) document.querySelector('details.lay').open=true;}
 addEventListener('resize',setHdr); setHdr();
+addEventListener('resize',()=>{clearTimeout(window.__sk);window.__sk=setTimeout(drawSock,200)});
 document.getElementById('zoom').onclick=()=>{document.getElementById('planWrap').classList.toggle('zoom'); applyStatic()};
 
 /* ---------- tabs ---------- */
@@ -863,8 +865,9 @@ function skPoints(){
   const pts=SOCK.map(([x,y,c,l,r,h,g])=>({x,y,c,l,r,h,g,k:'s'}));
   // power points from SPEC: induction, oven, hood (socket inside the wall cabinet)
   pts.push({x:SPEC[0][0],y:SPEC[0][1],c:0,l:SPEC[0][2],r:'kit',h:30,g:'ind',k:'p'});
-  pts.push({x:SPEC[1][0],y:SPEC[1][1],c:0,l:SPEC[1][2],r:'kit',h:30,g:'ov',k:'p'});
-  pts.push({x:SPEC[2][0],y:SPEC[2][1],c:1,l:SPEC[2][2],r:'kit',h:240,g:'kit',k:'s'});
+  pts.push({x:648,y:460,c:0,l:SPEC[1][2],r:'kit',h:30,g:'ov',k:'p'});
+  pts.push({x:644,y:418,c:1,l:SPEC[2][2],r:'kit',h:240,g:'kit',k:'s'});
+  pts.forEach(p=>{if(p.x===28&&p.y===542){p.x=56;p.y=546}});  // spread close markers
   const order=SK_ROOMS.map(r=>r[0]);
   pts.sort((a,b)=>order.indexOf(a.r)-order.indexOf(b.r)||a.y-b.y||a.x-b.x);
   pts.forEach((p,i)=>p.n=i+1);
@@ -874,15 +877,15 @@ function drawSock(){
   const svg=document.getElementById('sockSvg'); if(!svg) return; svg.innerHTML='';
   const src=document.getElementById('planSvg');
   const g0=src.querySelector('g'); if(g0) svg.appendChild(g0.cloneNode(true));
-  const f=document.getElementById('L-furn'); if(f){const c=f.cloneNode(true); c.removeAttribute('id'); c.style.display=''; c.setAttribute('opacity','.3'); svg.appendChild(c)}
+  const f=document.getElementById('L-furn'); if(f){const c=f.cloneNode(true); c.removeAttribute('id'); c.style.display=''; c.setAttribute('opacity','.3'); c.querySelectorAll('text').forEach(t=>t.remove()); svg.appendChild(c)}
   const col=Object.fromEntries(SK_LINES.map(l=>[l[0],l[1]]));
   const pts=skPoints(), pcs=LANG==='sr'?'kom.':'шт.';
-  const gp=el('g',{},svg);
+  const gp=el('g',{},svg), R=innerWidth<600?17:11, FS=innerWidth<600?16:11;
   pts.forEach(p=>{
     const c=col[p.g]; let n;
-    if(p.k==='p') n=el('path',{d:`M${p.x} ${p.y-12} L${p.x+12} ${p.y} L${p.x} ${p.y+12} L${p.x-12} ${p.y} z`,fill:c,stroke:'#fff','stroke-width':1.5},gp);
-    else n=el('circle',{cx:p.x,cy:p.y,r:11,fill:c,stroke:'#fff','stroke-width':1.5},gp);
-    const t=el('text',{x:p.x,y:p.y+4,'font-size':11,'font-weight':700,fill:'#fff','text-anchor':'middle','pointer-events':'none'},gp); t.textContent=p.n;
+    if(p.k==='p') n=el('path',{d:`M${p.x} ${p.y-R-2} L${p.x+R+2} ${p.y} L${p.x} ${p.y+R+2} L${p.x-R-2} ${p.y} z`,fill:c,stroke:'#fff','stroke-width':1.5},gp);
+    else n=el('circle',{cx:p.x,cy:p.y,r:R,fill:c,stroke:'#fff','stroke-width':1.5},gp);
+    const t=el('text',{x:p.x,y:p.y+FS*0.36,'font-size':FS,'font-weight':700,fill:'#fff','text-anchor':'middle','pointer-events':'none'},gp); t.textContent=p.n;
     const txt=`${p.n}. ${P(p.l)}`+(p.c?` (${p.c} ${pcs})`:'');
     const hit=el('circle',{cx:p.x,cy:p.y,r:16,fill:'transparent'},gp); hover(hit,txt); hover(n,txt);
   });
