@@ -130,7 +130,7 @@ details.lay .layers{margin-top:8px}
   #people-t td.ck{float:right;width:auto}
 }
 </style>
-<script src="3d.js?v=20261217d"></script>
+<script src="3d.js?v=20261217e"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
@@ -168,7 +168,7 @@ details.lay .layers{margin-top:8px}
     <h2 data-t>Решения</h2>
     <ul class="plain">
       <li data-t>Кухня переезжает в большую комнату. Бывшая кухня становится детской, 7 м² спальней, лоджия рабочим местом.</li>
-      <li data-t>Ванная идёт первой: душевая кабина Hydra Gold 100 × 80 с золотым профилем, без поддона, трап Diplon 650, стиральная и сушильная машины колонной в нише, напольный унитаз-компакт, плитка до потолка.</li>
+      <li data-t>Ванная идёт первой: душевая кабина K GOLD 100 × 80 (Interprom) со сдвижной дверью, без поддона, трап Diplon 650, стиральная и сушильная машины колонной в нише, напольный унитаз-компакт, плитка до потолка.</li>
       <li data-t>Пол: самонивелир и кварцвинил (SPC) единым слоем. Запасной вариант: ламинат и плитка на кухне.</li>
       <li data-t>Стены красим. Шпаклюем частично сами, финиш делает знакомый маляр.</li>
       <li data-t>Электрику делает родственник, материалы покупаем сами. Все розетки со шторками.</li>
@@ -278,7 +278,7 @@ const SR={
 'Прогресс':'Napredak','Бюджет (план)':'Budžet (plan)','эконом 6 000–6 300 €, максимум 10 700 €':'ekonomično 6.000–6.300 €, maksimum 10.700 €',
 'Решения':'Odluke',
 'Кухня переезжает в большую комнату. Бывшая кухня становится детской, 7 м² спальней, лоджия рабочим местом.':'Kuhinja se seli u veliku sobu. Bivša kuhinja postaje dečja soba, soba od 7 m² spavaća, a lođa radno mesto.',
-'Ванная идёт первой: душевая кабина Hydra Gold 100 × 80 с золотым профилем, без поддона, трап Diplon 650, стиральная и сушильная машины колонной в нише, напольный унитаз-компакт, плитка до потолка.':'Kupatilo ide prvo: tuš kabina Hydra Gold 100 × 80 sa zlatnim profilom, bez kade, slivnik Diplon 650, veš mašina i sušilica u koloni u niši, podna WC šolja kompakt, pločice do plafona.',
+'Ванная идёт первой: душевая кабина K GOLD 100 × 80 (Interprom) со сдвижной дверью, без поддона, трап Diplon 650, стиральная и сушильная машины колонной в нише, напольный унитаз-компакт, плитка до потолка.':'Kupatilo ide prvo: tuš kabina K GOLD 100 × 80 (Interprom) sa kliznim vratima, bez kade, slivnik Diplon 650, veš mašina i sušilica u koloni u niši, podna WC šolja kompakt, pločice do plafona.',
 'Пол: самонивелир и кварцвинил (SPC) единым слоем. Запасной вариант: ламинат и плитка на кухне.':'Pod: samonivelišuća masa i SPC vinil u jednom komadu kroz ceo stan. Rezervna varijanta: laminat i pločice u kuhinji.',
 'Стены красим. Шпаклюем частично сами, финиш делает знакомый маляр.':'Zidove krečimo. Deo gletovanja radimo sami, završno radi poznati moler.',
 'Электрику делает родственник, материалы покупаем сами. Все розетки со шторками.':'Struju radi rođak, materijal kupujemo sami. Sve utičnice sa zaštitom za decu.',
@@ -450,7 +450,7 @@ const BUY=[
   ['b-ikea-bath',['IKEA для ванной: зеркальный шкаф ENHET, открытая полка ENHET, табурет BEKVÄM (18 898 дин.)','IKEA za kupatilo: ENHET ormarić sa ogledalom, ENHET otvorena polica, BEKVÄM stolica (18.898 din.)'],'~161 €'],
   ['b-shower',['Душевая стойка Caldo Freddo Gold (тропический душ + лейка), Interprom 23 900 дин.','Tuš stub Caldo Freddo Gold (tuš glava + ručni tuš), Interprom 23.900 din.'],'~204 €'],
   ['b-tap',['Смеситель для раковины, ~6 000 дин.','Baterija za lavabo, ~6.000 din.'],'~50 €'],
-  ['b-cabin',['Душевая кабина Hydra Gold 100 × 80, золотой профиль, без поддона (клеится на плитку), Diplon 21 490 дин.','Tuš kabina Hydra Gold 100 × 80, zlatni profil, bez kade (lepi se na pločice), Diplon 21.490 din.'],'~183 €'],
+  ['b-cabin',['Душевая кабина K GOLD 100 × 80, прозрачное стекло, одна сдвижная дверь, без поддона, Interprom 30 880 дин. по акции (было 37 900)','Tuš kabina K GOLD 100 × 80, providno staklo, jedna klizna vrata, bez kade, Interprom 30.880 din. na akciji (bilo 37.900)'],'~263 €'],
   ['b-fan',['Вентилятор с таймером, светильник IP44, зеркало','Ventilator sa tajmerom, svetiljka IP44, ogledalo'],'60–120 €'],
   ['b-leaksens',['Датчики протечки под стиралку и мойку','Senzori curenja ispod veš mašine i sudopere'],'20–60 €'],
  ]},
@@ -743,7 +743,7 @@ function drawPlan(){
   F(422,684,20,20,'',{fill:'none'}); F(439,708,3,32,'',{fill:css('--spec')});
   el('rect',{x:339,y:804,width:103,height:80,fill:'none',stroke:css('--water'),'stroke-width':1.5},gf);
   el('line',{x1:339,y1:804,x2:442,y2:804,stroke:css('--accent'),'stroke-width':3},gf); el('line',{x1:339,y1:804,x2:339,y2:884,stroke:css('--accent'),'stroke-width':3},gf);
-  FT(390,831,['Кабина 100×80','Kabina 100×80'],10); FT(390,846,['Hydra Gold','Hydra Gold'],8);
+  FT(390,831,['Кабина 100×80','Kabina 100×80'],10); FT(390,846,['K GOLD (Interprom)','K GOLD (Interprom)'],8);
   F(543,40,18,60,'',{fill:'none'}); const mt=el('text',{x:575,y:130,'font-size':9,fill:fi},gf); mt.textContent=P(['счётчики + ниша','brojila + niša']);
 
   const gd=layer('dim');

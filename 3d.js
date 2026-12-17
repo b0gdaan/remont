@@ -419,7 +419,7 @@ function buildBath(){
       [['Розетки стиралки и сушилки, IP44, двойная, на левой стене у колонны','Dvostruka utičnica IP44 za veš mašinu i sušilicu, na levom zidu kod kolone'],'120'],
       [['Кран холодной воды стиралки (встраиваемая коробка), на нижней стене за машиной','Ventil hladne vode za veš mašinu (ugradna kutija), na zadnjem zidu iza mašine'],'~80'],
       [['Сифон с 2 входами: слив стиралки + конденсат сушилки','Sifon sa 2 ulaza: odvod veš mašine + kondenzat sušilice'],'~80'],
-      [['Душевая кабина Hydra Gold 100 × 80 (золотой профиль, 21.490 дин.): высота стекла; без поддона, профили клеятся прямо на плитку. Трап Diplon Shower Drain 650 у правой стены','Tuš kabina Hydra Gold 100 × 80 (zlatni profil, 21.490 din): visina stakla; bez kade, profili se lepe direktno na pločice. Slivnik Diplon Shower Drain 650 uz desni zid'],'195'],
+      [['Душевая кабина K tuš kabina GOLD 100 × 80, прозрачное стекло, одна сдвижная дверь (Interprom, 30.880 дин. по акции): высота стекла; без поддона, профили клеятся прямо на плитку. Трап Diplon Shower Drain 650 у правой стены','100x80 K tuš kabina GOLD providno staklo, jedna klizna vrata (Interprom, 30.880 din na akciji): visina stakla; bez kade, profili se lepe direktno na pločice. Slivnik Diplon Shower Drain 650 uz desni zid'],'195'],
       [['Душевая стойка Caldo Freddo Gold (Interprom, 23.900 дин.): тропический + ручной душ, брашированное золото','Usponski tuš set Caldo Freddo Gold (Interprom, 23.900 din): tuš ruža + ručni tuš, brušeno zlato'],'~210'],
       [['IKEA: BEKVÄM Stolica s 2 stepenika, bukovina, 50 cm (под раковиной)','IKEA: BEKVÄM Stolica s 2 stepenika, bukovina, 50 cm (ispod lavaboa)'],'2.499 RSD'],
       [['IKEA: ENHET Ormarić s ogledalom i vratima, bela, 60x17x75 cm (над раковиной)','IKEA: ENHET Ormarić s ogledalom i vratima, bela, 60x17x75 cm (iznad lavaboa)'],'10.999 RSD'],
@@ -507,6 +507,11 @@ function tilesScene(root,o){
   // колонна Bosch: стиралка 63,2 + кит 3 + сушилка 64,8, отступ 8 от задней стены
   const wm=new THREE.MeshLambertMaterial({color:0xf3f1ed}),dm=new THREE.MeshLambertMaterial({color:0x445566});
   bx(1,60.8,0,84.5,130.8,194,wm);bx(1,60.8,84.5,87.5,129.2,194,new THREE.MeshLambertMaterial({color:0x999999}));bx(1,60.8,87.5,171.7,129.2,194,wm);
+  // унитаз-моноблок (ось 40 от стены с дверью, вынос 62), раковина 50 на 71–121, под ней BEKVÄM 43×39×50
+  const wc=new THREE.MeshLambertMaterial({color:0xf7f7f5}),st=new THREE.MeshLambertMaterial({color:0xd9b98a});
+  bx(145,162,40,82,21,59,wc);bx(108,145,0,40,28,52,wc);bx(105,145,40,43,25,55,wc);
+  bx(117,162,68,86,71,121,wc);bx(150,154,86,100,94,98,new THREE.MeshLambertMaterial({color:0xbbbbbb}));
+  bx(121,160,47,50,74.5,117.5,st);bx(121,160,22,25,74.5,117.5,st);[[121,74.5],[157,74.5],[121,114.5],[157,114.5]].forEach(([x,z])=>bx(x,x+3,0,50,z,z+3,st));
   [[45,130.3],[125,128.7]].forEach(([y,z])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(17,17,1,32),dm);c.rotation.x=Math.PI/2;c.position.set(31,y,z);root.add(c);});
   return cnt;
 }
@@ -528,8 +533,8 @@ function buildBathTiles(){
   build();
   return {v,
     title:['Ванная — плитка 3D, без мебели','Kupatilo — pločice 3D, bez nameštaja'],
-    sub:()=>tr(['Все плитки 60 × 120 вертикально. Пол под дерево: светлый Oak Wood или тёмный WOOD Brown (Interprom). Стены снизу вверх: узкая подрезанная полоса Ikon Aural Sage (10 см при потолке 250), над ней целая Aural Sage 120, выше Ikon Paper (с цветами) 120 до потолка. Ближние стены скрываются сами — крутите модель. Кабина Hydra Gold 100 × 80 без поддона: стекло на золотых профилях, клеится прямо на плитку. Серая полоса у правой стены — трап Diplon 650. В кабине стойка Caldo Freddo Gold, слева колонна Bosch (стиралка + сушилка) с отступом 8 см от задней стены.',
-      'Sve pločice 60 × 120 vertikalno. Pod drvo: svetli Oak Wood ili tamni WOOD Brown (Interprom). Zidovi odozdo nagore: uska sečena traka Ikon Aural Sage (10 cm uz plafon 250), iznad cela Aural Sage 120, pa Ikon Paper (sa cvećem) 120 do plafona. Bliži zidovi se sami sakrivaju — okrećite model. Kabina Hydra Gold 100 × 80 bez kade: staklo na zlatnim profilima, lepi se direktno na pločice. Siva traka uz desni zid je slivnik Diplon 650. U kabini tuš set Caldo Freddo Gold, levo kolona Bosch (veš mašina + sušilica) sa odmakom 8 cm od zadnjeg zida.']),
+    sub:()=>tr(['Все плитки 60 × 120 вертикально. Пол под дерево: светлый Oak Wood или тёмный WOOD Brown (Interprom). Стены снизу вверх: узкая подрезанная полоса Ikon Aural Sage (10 см при потолке 250), над ней целая Aural Sage 120, выше Ikon Paper (с цветами) 120 до потолка. Ближние стены скрываются сами — крутите модель. Кабина K GOLD 100 × 80 (Interprom) с одной сдвижной дверью, без поддона: стекло на золотых профилях, клеится прямо на плитку. Серая полоса у правой стены — трап Diplon 650. В кабине стойка Caldo Freddo Gold, слева колонна Bosch (стиралка + сушилка) с отступом 8 см от задней стены. На правой стене унитаз-моноблок, раковина 50 и под ней табурет IKEA BEKVÄM.',
+      'Sve pločice 60 × 120 vertikalno. Pod drvo: svetli Oak Wood ili tamni WOOD Brown (Interprom). Zidovi odozdo nagore: uska sečena traka Ikon Aural Sage (10 cm uz plafon 250), iznad cela Aural Sage 120, pa Ikon Paper (sa cvećem) 120 do plafona. Bliži zidovi se sami sakrivaju — okrećite model. Kabina K GOLD 100 × 80 (Interprom) sa jednim kliznim vratima, bez kade: staklo na zlatnim profilima, lepi se direktno na pločice. Siva traka uz desni zid je slivnik Diplon 650. U kabini tuš set Caldo Freddo Gold, levo kolona Bosch (veš mašina + sušilica) sa odmakom 8 cm od zadnjeg zida. Na desnom zidu monoblok WC šolja, lavabo 50 i ispod njega stolica IKEA BEKVÄM.']),
     options:[
       [['Пол:','Pod:'],[[['Oak Wood (светлый)','Oak Wood (svetli)'],()=>FL==='wood',()=>{FL='wood';build()}],[['WOOD Brown (тёмный)','WOOD Brown (tamni)'],()=>FL==='woodb',()=>{FL='woodb';build()}]]],
       [['Потолок от чистого пола:','Plafon od završnog poda:'],[[['250','250'],()=>HH===250,()=>{HH=250;build()}],[['258','258'],()=>HH===258,()=>{HH=258;build()}]]],
