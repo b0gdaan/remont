@@ -1,4 +1,4 @@
-/* 3D models: kitchen, bathroom and bedroom, with dimension labels, RU/SR.
+/* 3D models: whole flat, kitchen, bathroom and bedroom, with dimension labels, RU/SR.
    Generated from 3d.src.js: scene code comes from remont/kuhnya/kuhinja-3d.html and remont/vannaya/vannaya-3d.html */
 (function(){
 const tr=p=>((typeof LANG!=='undefined'&&LANG==='sr')?p[1]:p[0]);
@@ -80,21 +80,21 @@ else{g.position.set(x,0,z1);Bp(g,0,2,y0,y1,-w,0,OAK);Bp(g,2,3.4,hy[0],hy[1],-w+4
 const WALL=0xe9e6e0,FLOOR=0xcbc3b4,OAK=0xf3efe4,CARC=0xe9e7e2,TOP=0x4b3123,CUT=0x6a4632,DARK=0xc9a04a,STEEL=0xb8bcc1,PL=0x6d5a48,WHITE=0xfafafa,DUCT=0xc4c8cc;
 const UB=152.8,UT=252.8; // верхние шкафы 100 см, до потолка (258)
 B(-4,360,0,262,-4,0,WALL,false);B(-4,0,0,262,0,290,WALL,false);B(-4,360,-2,0,-4,290,FLOOR,false);
-// Плитка фартука Fabresa Biselado Duck Egg 10x20 (глянец, фаска), кирпичиком со смещением; 6 рядов = 61 см
+// Плитка на стену PS604 White Structure Glossy 30x60 (белый глянец, рельеф «кирпичики»), горизонтально
 const cv=document.createElement('canvas');cv.width=256;cv.height=128;const cx=cv.getContext('2d');
-cx.fillStyle='#e4e6e2';cx.fillRect(0,0,256,128);
-function bt(x,y){const g=cx.createLinearGradient(0,y,0,y+60);g.addColorStop(0,'#d6e8e3');g.addColorStop(0.12,'#b4d1ca');g.addColorStop(0.88,'#a9c9c1');g.addColorStop(1,'#93b5ad');cx.fillStyle=g;cx.fillRect(x+2,y+2,124,60);}
-[0,128].forEach(x=>bt(x,0));[-64,64,192].forEach(x=>bt(x,64));
+cx.fillStyle='#cfd0cd';cx.fillRect(0,0,256,128);
+function bt(x,y,w,h){const g=cx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#ffffff');g.addColorStop(0.15,'#f7f7f5');g.addColorStop(0.85,'#efefec');g.addColorStop(1,'#dcdcd8');cx.fillStyle=g;cx.fillRect(x+1,y+1,w-2,h-2);}
+for(let r=0;r<3;r++){const off=r%2?-42:0;for(let c=-1;c<4;c++)bt(off+c*85.3,r*42.7,85.3,42.7);}
+cx.strokeStyle='#b9bab6';cx.lineWidth=3;cx.strokeRect(0,0,256,128);
 const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
-function tile(w,h,pos,rotY){const t=tex.clone();t.needsUpdate=true;t.repeat.set(w/40.4,h/20.4);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:t}));m.position.set(pos[0],pos[1],pos[2]);m.rotation.y=rotY;s.add(m);}
+function tile(w,h,pos,rotY){const t=tex.clone();t.needsUpdate=true;t.repeat.set(w/60.2,h/30.2);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:t}));m.position.set(pos[0],pos[1],pos[2]);m.rotation.y=rotY;s.add(m);}
 tile(322,61,[161,91.8+30.5,0.2],0);tile(199.5,61,[0.2,91.8+30.5,99.75],Math.PI/2);
-// Пол кухни Star Black 45x45 (матовый гранит, чёрная звезда на светлом фоне)
-const fcv=document.createElement('canvas');fcv.width=256;fcv.height=256;const fx=fcv.getContext('2d');
-fx.fillStyle='#ebe5d8';fx.fillRect(0,0,256,256);fx.fillStyle='#3a3836';
-function star(cx0,cy0,R,r0){fx.beginPath();for(let k=0;k<16;k++){const a=k*Math.PI/8-Math.PI/2,rr=k%2?r0:R;fx.lineTo(cx0+rr*Math.cos(a),cy0+rr*Math.sin(a));}fx.closePath();fx.fill();}
-star(128,128,112,26);[[0,0],[256,0],[0,256],[256,256]].forEach(([a,b])=>star(a,b,34,9));
-fx.strokeStyle='#555';fx.lineWidth=2;fx.strokeRect(1,1,254,254);
-const ftex=new THREE.CanvasTexture(fcv);ftex.wrapS=ftex.wrapT=THREE.RepeatWrapping;ftex.repeat.set(364/45,294/45);
+// Пол кухни GPT 1003 Light Brown Mat 60x120 (та же плитка, что в ванной)
+const fcv=document.createElement('canvas');fcv.width=256;fcv.height=128;const fx=fcv.getContext('2d');
+fx.fillStyle='#b49a7e';fx.fillRect(0,0,256,128);
+for(let i=0;i<500;i++){fx.fillStyle=`rgba(${90+Math.random()*60|0},${70+Math.random()*40|0},${50+Math.random()*30|0},.12)`;fx.fillRect(Math.random()*256,Math.random()*128,2+Math.random()*4,1+Math.random()*2);}
+fx.strokeStyle='#8f7a64';fx.lineWidth=2;fx.strokeRect(1,1,254,126);
+const ftex=new THREE.CanvasTexture(fcv);ftex.wrapS=ftex.wrapT=THREE.RepeatWrapping;ftex.repeat.set(364/120,294/60);
 const fm=new THREE.Mesh(new THREE.PlaneGeometry(364,294),new THREE.MeshLambertMaterial({map:ftex}));fm.rotation.x=-Math.PI/2;fm.position.set(178,0.05,143);s.add(fm);
 function frontsA(x0,x1,t){const a=x0+0.4,b=x1-0.4,xc=(x0+x1)/2;
 if(t==='drw'){[[8.4,47.6],[48.2,67.6],[68.2,87.6]].forEach(([y0,y1])=>{B(a,b,y0,y1,60,62,OAK);B(xc-7,xc+7,y1-5,y1-3.8,62,63.4,DARK);});}
@@ -200,9 +200,9 @@ const e=new THREE.LineSegments(new THREE.EdgesGeometry(pg),lm);e.position.copy(m
   build();
   const FIN=[
     [['Фасады белые филёнчатые BODBYN, ручки цвета латуни, столешница тёмный орех PINNARP (шпон). Ламинат под тёмное дерево дешевле на ~80 тыс. RSD','Fronte bele sa ramom BODBYN, ručke boje mesinga, radna ploča tamni orah PINNARP (furnir). Laminat u boji tamnog drveta je jeftiniji za ~80.000 RSD'],''],
-    [['Фартук: плитка Fabresa Biselado Duck Egg 10 × 20, глянец с фаской, светлый серо-зелёный, кирпичиком со смещением; 61 см = 6 рядов, 4 коробки по 1 м², 2 434 RSD/м²','Zaštita zida: pločice Fabresa Biselado Duck Egg 10 × 20, sjaj sa fazom, svetla sivo-zelena, slog cigle sa pomakom; 61 cm = 6 redova, 4 kutije po 1 m², 2.434 RSD/m²'],'~9 700 RSD'],
-    [['Пол кухни: керамогранит Star Black 45 × 45, мат, 2 130 RSD/м²; кладётся до установки кухни под всю зону; площадь ещё не измерена (около 7 коробок по 1,62 м²)','Pod kuhinje: granitna keramika Star Black 45 × 45, mat, 2.130 RSD/m²; postavlja se pre montaže kuhinje ispod cele zone; površina još nije izmerena (oko 7 kutija po 1,62 m²)'],'~24 000 RSD'],
-    [['На границе плитки и кварцвинила нужен порог-профиль: плитка с клеем толще на 5–8 мм','Na prelazu pločica i SPC vinila treba prelazna lajsna: pločice sa lepkom su deblje 5–8 mm'],''],
+    [['Стены у столешницы: плитка PS604 White Structure Glossy 30 × 60, белый глянец с рельефом, горизонтально; Interprom 2 150 RSD/м², коробка 1,25 м² = 2 688 RSD; на ~3,2 м² 3 коробки','Zid iznad radne ploče: pločice PS604 White Structure Glossy 30 × 60, bela sjajna sa reljefom, horizontalno; Interprom 2.150 RSD/m², paket 1,25 m² = 2.688 RSD; za ~3,2 m² 3 paketa'],'~8 100 RSD'],
+    [['Пол кухни и прихожей: GPT 1003 Light Brown Mat 60 × 120, та же плитка, что в ванной, 2 495 RSD/м²; от входной двери по кухне и буквой Г до вывода воды под мойкой (план на сайте)','Pod kuhinje i predsoblja: GPT 1003 Light Brown Mat 60 × 120, iste pločice kao u kupatilu, 2.495 RSD/m²; od ulaznih vrata kroz kuhinju i u obliku slova G do izvoda vode ispod sudopere (plan na sajtu)'],'14 271 RSD'],
+    [['На границе плитки и ламината нужен порог-профиль: плитка с клеем и ламинат 12 мм выходят по-разному','Na prelazu pločica i laminata treba prelazna lajsna: pločice sa lepkom i laminat 12 mm nisu iste visine'],''],
   ];
   const IU={"ug": "https://www.ikea.com/rs/sr/p/metod-ugaoni-podni-element-bela-40596753/", "vr": "https://www.ikea.com/rs/sr/p/bodbyn-vrata-prljavobela-50205481/", "pmm": "https://www.ikea.com/rs/sr/p/metod-1-front-za-masinu-za-sude-bodbyn-prljavobela-s49530084/", "rer": "https://www.ikea.com/rs/sr/p/metod-maximera-donji-kuh-el-za-ugr-rernu-s-fiokom-bela-bodbyn-prljavobela-s39026867/", "nog": "https://www.ikea.com/rs/sr/p/metod-nogar-za-element-70556067/", "vis": "https://www.ikea.com/rs/sr/p/metod-visoki-element-bela-90212564/", "fio": "https://www.ikea.com/rs/sr/p/bodbyn-front-fioke-prljavobela-80208261/", "bok": "https://www.ikea.com/rs/sr/p/forbattra-bocna-ploca-prljavobela-50205725/", "zid": "https://www.ikea.com/rs/sr/p/metod-zidni-element-bela-20205538/", "ven": "https://www.ikea.com/rs/sr/p/bodbyn-profilisana-ukrasna-traka-prljavobela-80417759/", "pin": "https://www.ikea.com/rs/sr/cat/enhet-kuhinja-ka004/", "usl": "https://www.ikea.com/rs/sr/customer-service/services/kitchen-installation/"};
   const IKEA=[
@@ -261,10 +261,10 @@ const e=new THREE.LineSegments(new THREE.EdgesGeometry(pg),lm);e.position.copy(m
   ];
   return {v,ikea:IKEA,
     title:['Кухня — 3D','Kuhinja — 3D'],
-    sub:()=>VAR==='A'?tr(['Угловая кухня IKEA METOD по порядку работы холодильник → мойка → нарезка → плита. Холодильник в высоком шкафу в конце стены с мойкой, у прохода в коридор. Вытяжка UNDERVERK встроена в верхний шкаф над плитой (угольный фильтр, без гофры). Фасады белые, фартук Biselado Duck Egg 10 × 20, пол Star Black. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см: перед заказом нужен обмер, первой проверить стену с мойкой (раскладка занимает 344 см).',
-         'Ugaona IKEA METOD kuhinja po redosledu rada frižider → sudopera → seckanje → ploča. Frižider je u visokom elementu na kraju zida sa sudoperom, kod prolaza ka hodniku. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče (ugljeni filter, bez creva). Fronte bele, zaštita zida Biselado Duck Egg 10 × 20, pod Star Black. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm: pre porudžbine treba izmeriti, prvo zid sa sudoperom (raspored zauzima 344 cm).'])
-      :tr(['Угловая кухня IKEA METOD: мойка → нарезка → плита → холодильник. Холодильник в высоком шкафу в конце стены с плитой, у прихожей. Мойка остаётся на нынешнем месте у воды. Вытяжка UNDERVERK встроена в верхний шкаф над плитой. Дизайн по фото: белые филёнчатые фасады BODBYN, ручки цвета латуни, столешница тёмный орех PINNARP, верхние шкафы 100 см до потолка. Фартук Biselado Duck Egg 10 × 20, пол Star Black. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см, перед заказом нужен обмер.',
-         'Ugaona IKEA METOD kuhinja: sudopera → seckanje → ploča → frižider. Frižider je u visokom elementu na kraju zida sa šporetom, kod predsoblja. Sudopera ostaje na sadašnjem mestu kod vode. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče. Dizajn po fotografiji: bele fronte sa ramom BODBYN, ručke boje mesinga, radna ploča tamni orah PINNARP, gornji elementi 100 cm do plafona. Zaštita zida Biselado Duck Egg 10 × 20, pod Star Black. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm, pre porudžbine treba izmeriti.']),
+    sub:()=>VAR==='A'?tr(['Угловая кухня IKEA METOD по порядку работы холодильник → мойка → нарезка → плита. Холодильник в высоком шкафу в конце стены с мойкой, у прохода в коридор. Вытяжка UNDERVERK встроена в верхний шкаф над плитой (угольный фильтр, без гофры). Фасады белые, стены у столешницы PS604 White Structure Glossy 30 × 60, пол GPT 1003 Light Brown 60 × 120. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см: перед заказом нужен обмер, первой проверить стену с мойкой (раскладка занимает 344 см).',
+         'Ugaona IKEA METOD kuhinja po redosledu rada frižider → sudopera → seckanje → ploča. Frižider je u visokom elementu na kraju zida sa sudoperom, kod prolaza ka hodniku. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče (ugljeni filter, bez creva). Fronte bele, zid PS604 White Structure Glossy 30 × 60, pod GPT 1003 Light Brown 60 × 120. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm: pre porudžbine treba izmeriti, prvo zid sa sudoperom (raspored zauzima 344 cm).'])
+      :tr(['Угловая кухня IKEA METOD: мойка → нарезка → плита → холодильник. Холодильник в высоком шкафу в конце стены с плитой, у прихожей. Мойка остаётся на нынешнем месте у воды. Вытяжка UNDERVERK встроена в верхний шкаф над плитой. Дизайн по фото: белые филёнчатые фасады BODBYN, ручки цвета латуни, столешница тёмный орех PINNARP, верхние шкафы 100 см до потолка. Стены у столешницы PS604 White Structure Glossy 30 × 60, пол GPT 1003 Light Brown 60 × 120. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см, перед заказом нужен обмер.',
+         'Ugaona IKEA METOD kuhinja: sudopera → seckanje → ploča → frižider. Frižider je u visokom elementu na kraju zida sa šporetom, kod predsoblja. Sudopera ostaje na sadašnjem mestu kod vode. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče. Dizajn po fotografiji: bele fronte sa ramom BODBYN, ručke boje mesinga, radna ploča tamni orah PINNARP, gornji elementi 100 cm do plafona. Zid PS604 White Structure Glossy 30 × 60, pod GPT 1003 Light Brown 60 × 120. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm, pre porudžbine treba izmeriti.']),
     views:[[['Сбоку','Sa strane'],[0.12,1.3,660]],[['Угол','Ugao'],[0.95,1.1,700]],[['Спереди','Spreda'],[1.48,1.38,660]],[['Сверху','Odozgo'],[0.75,0.28,760]]],
     toggles:[
       [['Открыть шкаф с вытяжкой','Otvori element sa aspiratorom'],['Закрыть шкаф с вытяжкой','Zatvori element sa aspiratorom'],()=>st.hood,x=>{st.hood=x;apply()}],
@@ -272,7 +272,7 @@ const e=new THREE.LineSegments(new THREE.EdgesGeometry(pg),lm);e.position.copy(m
       [['Открыть холодильник','Otvori frižider'],['Закрыть холодильник','Zatvori frižider'],()=>st.fridge,x=>{st.fridge=x;apply()}],
       [['Открыть все дверцы','Otvori sva vrata'],['Закрыть все дверцы','Zatvori sva vrata'],()=>st.all,x=>{st.all=st.hood=st.fridge=st.dw=x;apply()}],
     ],
-    legend:[['#f3efe4',['Фасады белые филёнчатые BODBYN','Bele fronte sa ramom BODBYN']],['#c9a04a',['Ручки цвета латуни','Ručke boje mesinga']],['#4b3123',['Столешница тёмный орех PINNARP','Radna ploča tamni orah PINNARP']],['#6a4632',['Зона нарезки','Zona za seckanje']],['#b4d1ca',['Фартук Biselado Duck Egg 10 × 20','Zaštita zida Biselado Duck Egg 10 × 20']],['#3a3836',['Пол Star Black 45 × 45','Pod Star Black 45 × 45']],['#b8bcc1',['Встроенная вытяжка (снизу видна только панель)','Ugrađeni aspirator (odozdo se vidi samo panel)']],['#1c1c1c',['Духовка','Rerna']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#f3efe4',['Фасады белые филёнчатые BODBYN','Bele fronte sa ramom BODBYN']],['#c9a04a',['Ручки цвета латуни','Ručke boje mesinga']],['#4b3123',['Столешница тёмный орех PINNARP','Radna ploča tamni orah PINNARP']],['#6a4632',['Зона нарезки','Zona za seckanje']],['#f4f4f2',['Стена PS604 White Structure Glossy 30 × 60','Zid PS604 White Structure Glossy 30 × 60']],['#b49a7e',['Пол GPT 1003 Light Brown 60 × 120','Pod GPT 1003 Light Brown 60 × 120']],['#b8bcc1',['Встроенная вытяжка (снизу видна только панель)','Ugrađeni aspirator (odozdo se vidi samo panel)']],['#1c1c1c',['Духовка','Rerna']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     rows:()=>(VAR==='A'?[
       [['Стена с мойкой, низ (от угла к проходу): угловой 128 (дверца 60) · добор 12 · посудомойка 60 · мойка 80 (центр ~240 от угла) · панель 1,8 · пенал с холодильником 60 · панель 1,8','Zid sa sudoperom, dole (od ugla ka prolazu): ugaoni 128 (vrata 60) · dopuna 12 · mašina za sudove 60 · sudopera 80 (centar ~240 od ugla) · panel 1,8 · visoki element sa frižiderom 60 · panel 1,8'],'344'],
       [['Стена с плитой, низ (от угла к прихожей): угол 62 · добор 7,5 · выдвижной 30 · плита с духовкой 60 · ящики 40 · ящики 60 · панель 2 (стена 266)','Zid sa šporetom, dole (od ugla ka predsoblju): ugao 62 · dopuna 7,5 · izvlačni 30 · ploča sa rernom 60 · fioke 40 · fioke 60 · panel 2 (zid 266)'],'261,5'],
@@ -648,144 +648,83 @@ function buildBedroom(){
     relabel(){v.drawDims(); v.upd();}};
 }
 
-/* ---------- work room (former loggia) ---------- */
-function buildLoggia(){
-  const v=makeViewer({fov:42,light:[350,520,-250],tgt:[95,90,70],view:[0.8,0.9,500],lim:{ph:[0.02,1.5],rad:[220,1000]},labelH:8.5,aspect:1.0});
+/* ---------- whole flat (plan coordinates: x = plan x, z = plan y, cm; walls and sizes from IDR) ---------- */
+function floorTex(base,line,tw,th,kind){
+  const c=document.createElement('canvas'); c.width=256; c.height=kind==='lam'?64:128; const x=c.getContext('2d');
+  x.fillStyle=base; x.fillRect(0,0,c.width,c.height);
+  for(let i=0;i<(kind==='lam'?260:420);i++){x.fillStyle=`rgba(${80+Math.random()*60|0},${60+Math.random()*40|0},${40+Math.random()*30|0},.10)`; x.fillRect(Math.random()*256,Math.random()*c.height,kind==='lam'?10+Math.random()*30:3,kind==='lam'?1:2);}
+  x.strokeStyle=line; x.lineWidth=2; x.strokeRect(1,1,254,c.height-2);
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.userData={tw,th}; return t;
+}
+function buildFlat(){
+  const v=makeViewer({fov:42,light:[200,900,-300],tgt:[345,0,440],view:[1.5708,0.62,1250],lim:{ph:[0.02,1.5],rad:[350,3000]},labelH:26,aspect:1.15});
   const B=(...a)=>v.B(...a);
-  const WALL=0xe9e6e0,FLOOR=0xcbbd9f,SH=0xf4f2ee,OAK=0xc9a77c,DESK=0xf4f2ee,LEG=0xe8e8e8,GLASS=0x9fd0f0,CUR=0xeee6d6,LEA=0x8a4a2a,BLK=0x2a2a2a,RAD=0xdcdcd6,SOCK=0xffcc33,PLANT=0x5f8f4e,POT=0xd9d3c7;
-  const W=183,D=194,T=13,H=258,DL=170,DD=80,DH=75,R=40,SD=20,LD=20;
-  let cur=false;
-  const books=[0xb8573f,0x3f6fb8,0xd9b24a,0x5c8a5a,0x8b5ca8,0xe2ddd3,0x2f4f6f,0xc77a4a];
-  function shelfUnit(x0,x1,z0,z1,y0,y1,levels,cols){
-    for(let i=0;i<=cols;i++){const x=x0+(x1-x0)*i/cols; [z0+1,z1-2.2].forEach(z=>B(Math.max(x0,x-0.6),Math.min(x1,x+0.6),y0,y1,z,z+1.2,0x3a3a3a,false));}
-    levels.forEach(y=>B(x0,x1,y,y+1.8,z0,z1,SH));
-  }
-  const Bz=(x0,x1,y0,y1,za,zb,c)=>B(x0,x1,y0,y1,Math.min(za,zb),Math.max(za,zb),c,false);
-  function brk(x,zw,sg,len,h){            // steel angle bracket fixed to the wall
-    Bz(x-1.5,x+1.5,DH-h,DH-3,zw,zw+sg*3,BLK); Bz(x-1.5,x+1.5,DH-6,DH-3,zw,zw+sg*len,BLK);
-    const dz=len-8, dy=h-8, L=Math.hypot(dz,dy); const m=v.Bp(v.root,-1,1,-1,1,-L/2,L/2,BLK,false);
-    m.position.set(x,DH-h+4+dy/2,zw+sg*(4+dz/2)); m.rotation.x=Math.atan2(-dy,sg*dz);
-  }
+  const WALL=0xe9e6e0,BATHF=0xd9d2c4,FURN=0xf1efe9,BEDC=0xb9a48a,GLASS=0x9fd0f0,KIT=0xf3efe4,TOP=0x4b3123,STEEL=0x9aa0a6,SOFA=0xd7d0c4;
+  const WALLS=[[-25,-25,740,25],[-25,884,740,25],[-25,-25,25,934],[690,-25,25,934],[474,0,38,171],[512,0,31,177],[630,152,60,25],[0,558,230,21],[317,563,373,16],[0,579,15,305],[223,669,82,15],[264,684,16,200],[375,669,162,15],[442,684,37,200],[0,351,20,207]];
+  const TILEZ=[[543,690,0,153],[590,690,153,463],[455,690,463,563]];
+  let full=false, furn=true;
+  const lamT=floorTex('#dcbf95','#b89a70',138,19.3,'lam'), tilT=floorTex('#9f8a74','#7c6a58',120,60,'tile'), bthT=floorTex('#d9d2c4','#b9b2a4',60,120,'tile');
+  function plane(x0,x1,z0,z1,tex,y){const t=tex.clone(); t.needsUpdate=true; t.repeat.set((x1-x0)/tex.userData.tw,(z1-z0)/tex.userData.th);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),new THREE.MeshLambertMaterial({map:t})); m.rotation.x=-Math.PI/2; m.position.set((x0+x1)/2,y,(z0+z1)/2); v.root.add(m);}
+  function cyl(x,z,r,h,c){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,32),new THREE.MeshLambertMaterial({color:c})); m.position.set(x,h/2,z); v.root.add(m);}
   function build(){
     v.clear();
-    B(-12,W+60,-1,0,-110,D,FLOOR,false);
-    B(-12,0,0,80,-110,D+16,WALL); B(-12,-4,80,240,0,D,GLASS,{op:.35}); B(-12,0,240,H,0,D,WALL); B(-12,0,80,H,-110,0,WALL);   // outer wall with loggia windows
-    B(-12,W+60,0,H,D,D+16,WALL,{op:.3});                             // wall to the bedroom (see-through)
-    B(105,175,15,75,D-12,D,RAD); for(let x=110;x<172;x+=8) B(x,x+3,17,73,D-13,D-12,0xc8c8c0,false);   // old radiator (move in summer)
-    // the half wall that stays + shelving to the ceiling
-    B(0,W,0,90,-T,0,WALL);
-    B(0,W,90,H,-T/2-1,-T/2+1,SH);                                    // back panel of the shelving
-    const lv=[0,38,110,150,190,230];
-    shelfUnit(0,W,-T-LD,-T,0,H,lv,2);                               // big-room side: books and flowers
-    const sx=[[0,91.5],[91.5,183]];
-    let k=0;
-    [0,110,150,190].forEach((y,li)=>sx.forEach(([a,b],ci)=>{if((li===1&&ci===0)||(li===3&&ci===1)) return; if((li+ci)%3===2){B(a+18,a+28,y+2,y+14,-T-LD+5,-T-5,POT); const g=new THREE.Mesh(new THREE.SphereGeometry(9,12,8),new THREE.MeshLambertMaterial({color:PLANT})); g.position.set(a+23,y+22,-T-LD/2); v.root.add(g); return;}
-      let x=a+4; while(x<b-8){const w=3+((k*7)%4), h=24+((k*5)%10); B(x,x+w,y+2,y+2+h,-T-LD+3,-T-3,books[k%books.length],false); x+=w+0.6; k++;}}));
-    // big-room side, at a comfortable height: turntable + records on a deeper shelf (110), projector at 190
-    B(0,91.5,110,111.8,-T-LD-16,-T-LD,SH);
-    B(4,46,111.8,121,-T-LD-15,-T-1,0x5a3b28); {const g=new THREE.CylinderGeometry(15,15,1.2,32); const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x111111})); m.position.set(22,121.8,-T-LD+2); v.root.add(m);}
-    B(38,40,121,124,-T-LD-10,-T-4,0xbbbbbb,false);
-    B(54,89,111.8,113.5,-T-LD-14,-T-2,BLK,false); B(54,55,111.8,128,-T-LD-14,-T-2,BLK,false); B(88,89,111.8,128,-T-LD-14,-T-2,BLK,false);
-    for(let i=0;i<10;i++) B(57+i*3,57.5+i*3,113.5,145,-T-LD-13,-T-2.5,[0x111111,0xd9b24a,0x111111,0xb8573f,0x111111,0x3f6fb8,0x111111,0xe2ddd3,0x111111,0x5c8a5a][i],false);
-    B(108,138,191.8,201,-T-LD+1,-T-2,0xdcdcdc); {const g=new THREE.CylinderGeometry(3,3,2,20); g.rotateX(Math.PI/2); const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x222222})); m.position.set(116,196.5,-T-LD); v.root.add(m);}
-    {const r=10, z0=-T-LD-40, sh2=new THREE.Shape(); sh2.moveTo(0,0); sh2.lineTo(W,0); sh2.lineTo(W,40-r); sh2.absarc(W-r,40-r,r,0,Math.PI/2,false); sh2.lineTo(r,40); sh2.absarc(r,40-r,r,Math.PI/2,Math.PI,false); sh2.lineTo(0,0);
-     const g2=new THREE.ExtrudeGeometry(sh2,{depth:4,bevelEnabled:false,curveSegments:12}); g2.rotateX(-Math.PI/2);
-     const m2=new THREE.Mesh(g2,new THREE.MeshLambertMaterial({color:OAK})); m2.position.set(0,DH-4,-T-LD); v.root.add(m2);
-     const e2=new THREE.LineSegments(new THREE.EdgesGeometry(g2,30),new THREE.LineBasicMaterial({color:0x2a2a2a,transparent:true,opacity:.35})); e2.position.copy(m2.position); v.root.add(e2);}   // board on the wall, hidden mounting, rounded corners
-    // work room side: shelves above the desk
-    shelfUnit(0,W,0,SD,140,H,[140,185,230],2);
-    [[150,182,6],[190,222,6],[230,256,4]].forEach(([y0,y1,n],i)=>{for(let j=0;j<n;j++){const x=10+j*28+i*12; if(i===0&&x>112&&x<165) continue; if(x+20<W) B(x,x+(j%2?4:18),y0-8,y0-8+(j%2?26:14),4,SD-3,books[(i*3+j)%books.length],false);}});
-    // desk 170 x 80 with a round corner on the entry side, fixed to the wall, two legs
-    const sh=new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(DL,0); sh.lineTo(DL,DD-R); sh.absarc(DL-R,DD-R,R,0,Math.PI/2,false); sh.lineTo(0,DD); sh.lineTo(0,0);
-    const dg=new THREE.ExtrudeGeometry(sh,{depth:3,bevelEnabled:false,curveSegments:16}); dg.rotateX(Math.PI/2);
-    const dm=new THREE.Mesh(dg,new THREE.MeshLambertMaterial({color:DESK})); dm.position.set(0,DH,0); v.root.add(dm);
-    const de=new THREE.LineSegments(new THREE.EdgesGeometry(dg,30),new THREE.LineBasicMaterial({color:0x2a2a2a,transparent:true,opacity:.35})); de.position.copy(dm.position); v.root.add(de);
-    B(0,DL-4,DH-8,DH-3,1,5,LEG,false);                              // wall batten
-    [12,158].forEach(x=>brk(x,0,1,62,42));          // no legs: two steel angle brackets at the ends, knee space free
-    // monitor on an arm, keyboard
-    B(46,118,DH+18,DH+56,16,19,BLK); B(140,145,DH-4,DH+2,1,8,0x444444,false); B(141,144,DH,DH+42,3,6,0x444444,false); B(100,144,DH+34,DH+37,4,7,0x444444,false); B(80,102,DH+34,DH+37,7,16,0x444444,false); B(62,104,DH,DH+2,28,42,0xdedad2,false); B(112,118,DH,DH+1,32,40,BLK,false);
-    // chair (brown leather office chair)
-    const cx=100, cz=DD+40;
-    for(let i=0;i<5;i++){const a=i*Math.PI*2/5; const m=v.Bp(v.root,-1.5,1.5,4,7,0,30,BLK,false); m.position.set(cx+Math.sin(a)*15,5.5,cz+Math.cos(a)*15); m.rotation.y=a;}
-    B(cx-2,cx+2,6,42,cz-2,cz+2,0x444444,false);
-    B(cx-25,cx+25,42,52,cz-24,cz+24,LEA);
-    const bk=v.Bp(v.root,cx-23,cx+23,0,48,-3,3,LEA); bk.position.set(cx,78,cz+27); bk.rotation.x=-0.12;
-    [-29,25].forEach(d=>{B(cx+d,cx+d+4,62,66,cz-14,cz+22,LEA); B(cx+d+1,cx+d+3,52,62,cz+16,cz+20,BLK,false);});
-    // minimal wall-mounted pull-up bar on the opposite wall (to the bedroom)
-    [30,130].forEach(x=>{B(x-3,x+3,200,226,D-2,D,BLK); B(x-1.5,x+1.5,214,218,D-52,D-2,BLK,false);});
-    {const g=new THREE.CylinderGeometry(1.6,1.6,112,12); g.rotateZ(Math.PI/2); const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:BLK})); m.position.set(80,216,D-52); v.root.add(m);}
-    // rug under the chair, mini chest of drawers left of the chair with a backpack on top
-    B(52,182,0,1,30,190,0x8d8f93,false);
-    // mini chest 50 x 50 on 12 cm legs: robot vacuum (35 x 9.7) and its dock (13 x 12.6) live under it
-    [[2,146],[46,146],[2,190],[46,190]].forEach(([x,z])=>B(x,x+2,0,12,z,z+2,BLK,false));
-    B(0,50,12,60,144,194,0xf1efe9); [27,43].forEach(y=>B(50,50.4,y,y+0.6,146,192,0x999999,false)); 
-    [19.5,35,51].forEach(y=>B(50,51.5,y,y+1.5,165,173,BLK,false));
-    B(0,4,0,9.4,162,175,0xeeeeee); {const g=new THREE.CylinderGeometry(17.5,17.5,9.7,32); const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xf7f7f7})); m.position.set(4+17.5,4.85,169); v.root.add(m); const t=new THREE.Mesh(new THREE.CylinderGeometry(4,4,1.5,16),new THREE.MeshLambertMaterial({color:0xdddddd})); t.position.set(25,10.2,169); v.root.add(t);}
-    B(10,40,60,100,158,180,0x46536b); B(40,43,64,86,160,178,0x3c475c,false); B(18,32,100,104,166,172,0x46536b,false);
-    // mini PC on the shelf above the desk (no cables under the desk), LED strip under the lowest shelf, cable tray under the top, headphone hook, cork board
-    B(130,138,141.8,161,2,19,0x1a1a1a); B(129.8,130,155,156,8,13,0x3fa9ff,false); B(0,W,138.5,139.5,1,3,0xfff3c4,false);
-    B(20,150,DH-12,DH-3,6,22,0x555555,false); B(160,162,DH-10,DH-3,DD-30,DD-28,BLK,false); B(160,166,DH-12,DH-10,DD-30,DD-28,BLK,false);
-    B(58,124,110,165,D-1.5,D,0xc49a6c);
-    // sockets: under the desk, above the desk, by the chest; LAN
-    [12,160].forEach(x=>B(x,x+12,86,94,0,1,SOCK,false)); B(112,124,147,155,0,1,SOCK,false); B(140,146,147,155,0,1,0x7a4fd0,false); B(0,1,4,10,180,186,SOCK,false); B(0,1,64,72,150,160,SOCK,false);
-    [[20,116],[98,196]].forEach(([x,y])=>B(x,x+8,y,y+8,-T-1,-T,SOCK,false));
-    // curtain on a ceiling track along the open side
-    B(W+3,W+5,H-4,H-2,0,D,0x999999,false);
-    if(cur) B(W+2,W+5,2,H-6,0,D,CUR,{op:.8}); else B(W+1,W+7,2,H-6,D-18,D-2,CUR,{op:.55});
-    // dims
-    const X=[4,0,0],Z=[0,0,4],Y=[4,0,0];
-    v.dim([0,0,D+30],[W,0,D+30],()=>W+CM(),Z);
-    v.dim([-28,0,0],[-28,0,D],()=>D+CM(),X);
-    v.dim([0,DH+2,DD+6],[DL,DH+2,DD+6],()=>tr(['стол ','sto '])+DL,Z);
-    v.dim([DL+8,DH+2,0],[DL+8,DH+2,DD],String(DD),X);
-    v.dim([W+12,0,-T-LD],[W+12,0,-T],()=>tr(['полки ','police '])+LD,X);
-    v.dim([W+12,0,-T],[W+12,0,0],String(T),X,0.5);
-    v.dim([W+8,0,30],[W+8,DH,30],String(DH),Y);
-    v.dim([W+8,140,10],[W+8,H,10],()=>tr(['полки над столом ','police iznad stola '])+'140–258',Y);
-    v.dim([125,141.8,SD+2],[125,161,SD+2],()=>tr(['мини-ПК ','mini PC '])+'140',[4,0,0]);
-    v.dim([-6,110,-T-LD-16],[-6,110,-T],()=>tr(['полка ','polica '])+'36',X);
-    v.dim([0,DH,-T-LD-46],[W,DH,-T-LD-46],()=>tr(['стол со стороны комнаты ','sto sa strane sobe '])+W+' × 40',Z);
-    v.dim([DL,0,DD],[DL,0,D],()=>tr(['за столом ','iza stola '])+(D-DD),X);
-    v.dim([150,0,D-52],[150,216,D-52],()=>tr(['турник ','vratilo '])+'216',Y);
+    const H=full?258:110, op=full?{op:.5}:undefined;
+    plane(0,690,0,884,lamT,0);
+    TILEZ.forEach(([a,b,c,d])=>plane(a,b,c,d,tilT,0.3));
+    plane(280,442,684,884,bthT,0.3);
+    WALLS.forEach(([x,z,w,d])=>B(x,x+w,0,H,z,z+d,WALL,op));
+    // windows (glass on the inner face, from the sill up)
+    const top=Math.min(H,232)+0.5;
+    [[-2,1,60,342,99],[18,21,375,554,80]].forEach(([x0,x1,z0,z1,sl])=>{if(top>sl) B(x0,x1,sl,top,z0,z1,GLASS,{op:.55});});
+    [[73,162],[541,630]].forEach(([x0,x1])=>{if(top>89) B(x0,x1,89,top,882,886,GLASS,{op:.55});});
+    if(furn){
+      // kitchen: fridge column, right run, corner and sink wall, uppers
+      B(630,690,0,228,301,363,KIT); B(630,690,0,88,363,563,KIT); B(368,630,0,88,503,563,KIT);
+      B(626.5,690,88,92,363,563,TOP); B(368,626.5,88,92,499.5,563,TOP);
+      if(full){B(653,690,153,253,363,503,KIT); B(368,630,153,253,526,563,KIT);}
+      B(445,495,92,93,513,551,STEEL,false); B(640,682,92,93,410,462,0x1c1c1c,false);
+      cyl(420,330,50,75,0xd8c3a0);
+      // work corner by the window
+      B(20,190,71,75,364,444,0xf4f2ee); B(20,22,0,71,364,444,0x3a3a3a,false); cyl(120,484,25,45,0x8a4a2a); B(20,70,12,70,508,558,FURN);
+      // bedroom
+      B(15,145,0,236,579,639,FURN); B(56,264,0,45,684,850,BEDC); B(64,256,45,55,690,844,0xf6f3ec); B(258,264,0,95,684,850,BEDC);
+      // kids room
+      B(600,690,0,45,684,874,BEDC); B(520,600,72,75,826,884,0xf4f2ee);
+      // bathroom
+      B(280,340,0,170,824,884,0xf7f7f7); B(397,442,80,86,755,800,0xffffff); B(380,442,0,40,706,742,0xffffff);
+      B(339,442,0,200,803,805,GLASS,{op:.35}); B(338,340,0,200,804,884,GLASS,{op:.35});
+    }
+    v.dim([0,H+6,-40],[690,H+6,-40],'690',[0,0,4]);
+    v.dim([-40,H+6,0],[-40,H+6,884],'884',[4,0,0]);
+    v.dim([15,4,870],[264,4,870],()=>tr(['спальня ','spavaća '])+'249',[0,0,4]);
+    v.dim([20,4,560],[203,4,560],()=>tr(['бывшая лоджия ','bivša lođa '])+'183',[0,0,4]);
+    v.dim([280,4,872],[442,4,872],()=>tr(['ванная ','kupatilo '])+'162',[0,0,4]);
+    v.dim([479,4,872],[690,4,872],()=>tr(['детская ','dečja '])+'211',[0,0,4]);
+    v.dim([560,4,0],[560,4,153],'153',[4,0,0],0.5);
     v.drawDims(); v.upd();
   }
   build();
+  const A={tile:7.56,under:2.62,bath:3.24,lam:44.3};
   return {v,
-    title:['Рабочая комната (бывшая лоджия) — 3D','Radna soba (bivša lođa) — 3D'],
-    sub:()=>tr(['Остеклённые перегородки убираем, остаётся нижняя часть стены 13 см к большой комнате. На ней шкаф с полками до потолка: со стороны комнаты книги, цветы, проигрыватель с пластинками (110), проектор (190) и стол-доска 40 см во всю длину (183) на скрытом креплении в стену, без угольников, со скруглёнными углами, со стороны рабочей комнаты полки над столом. Стол 170 × 80 без ножек: жёстко крепится к этой стене на двух стальных угольниках по краям (в середине для ног свободно) и торцом к стене с окном, угол со стороны входа скруглён (R 40). Полки лёгкие: доски на тонких тёмных стойках, глубина 20. Вход со стороны столовой, там штора на потолочном карнизе. Кресло как на фото. На стене к спальне минималистичный настенный турник. Размеры по чертежу IDR: лоджия 183 × 194, стена 13, подоконник окон лоджии 80, потолок 258.',
-      'Staklene pregrade se uklanjaju, ostaje donji deo zida od 13 cm prema velikoj sobi. Na njemu orman sa policama do plafona: sa strane sobe knjige, cveće, gramofon sa pločama (110), projektor (190) i sto-daska od 40 cm celom dužinom (183) na skrivenom nosaču u zid, bez ugaonika, sa zaobljenim uglovima, sa strane radne sobe police iznad stola. Sto 170 × 80 bez nogu: čvrsto se kači na taj zid na dva čelična ugaona nosača na krajevima (u sredini slobodno za noge) i bočno na zid sa prozorom, ugao sa strane ulaza je zaobljen (R 40). Police su lagane: daske na tankim tamnim nosačima, dubina 20. Ulaz je sa strane trpezarije, tamo zavesa na plafonskoj šini. Fotelja kao na fotografiji. Na zidu prema spavaćoj sobi minimalističko zidno vratilo. Dimenzije po IDR crtežu: lođa 183 × 194, zid 13, parapet prozora lođe 80, plafon 258.']),
+    title:['Вся квартира — 3D с полом','Ceo stan — 3D sa podom'],
+    sub:()=>tr(['Перегородки лоджии больше нет, она стала частью большой комнаты; у окна оставлен рабочий угол (стол, кресло, комод). Пол: от входной двери прихожая и кухня плиткой GPT 1003 Light Brown 60 × 120 (как в ванной), буквой Г до вывода воды у мойки, всё остальное ламинат Green laminati 2848, 12 мм. Стены и размеры по чертежу IDR. Электрика уже сделана, точки на вкладке «Розетки».',
+      'Pregrade lođe više nema, lođa je deo velike sobe; kod prozora je ostavljen radni kutak (sto, fotelja, komoda). Pod: od ulaznih vrata predsoblje i kuhinja pločicama GPT 1003 Light Brown 60 × 120 (kao u kupatilu), u obliku slova G do izvoda vode kod sudopere, sve ostalo laminat Green laminati 2848, 12 mm. Zidovi i mere po IDR crtežu. Struja je već gotova, tačke su na kartici „Utičnice”.']),
     checks:()=>[
-      [['За столом остаётся 114 см: кресло на колёсах отъезжает свободно, до старого радиатора ~60.','Iza stola ostaje 114 cm: fotelja na točkićima se slobodno pomera, do starog radijatora ~60.'],'ok'],
-      [['Мини-комод 50 × 50 на ножках 12 см стоит в углу у окна и стены к спальне, слева-сзади от кресла, ящики к креслу. Под ним база робота (13 × 12,6 × 9,4) и робот Ø35 × 9,7, над роботом ~2 см. Робот выезжает в комнату свободно.','Mini komoda 50 × 50 na nogicama od 12 cm je u uglu kod prozora i zida prema spavaćoj sobi, levo iza fotelje, fioke ka fotelji. Ispod nje baza robota (13 × 12,6 × 9,4) i robot Ø35 × 9,7, iznad robota ~2 cm. Robot slobodno izlazi u sobu.'],'ok'],
-      [['Турник (112, 30–136) висит над радиатором правее комода: при подтягивании тело между 55 и 105, до комода ≥ 5 см; пробковая доска между креплениями турника, на 110–165.','Vratilo (112, 30–136) visi iznad radijatora desno od komode: pri zgibovima telo je između 55 i 105, do komode ≥ 5 cm; plutana tabla između nosača vratila, na 110–165.'],'ok'],
-      [['Мини-ПК на ближайшей полке над столом (140): до монитора ~60 см, до клавиатуры ~80, стандартные кабели дотягиваются. Под столом проводов нет. Монитор на кронштейне с креплением к столу справа.','Mini PC na najbližoj polici iznad stola (140): do monitora ~60 cm, do tastature ~80, standardni kablovi dosežu. Ispod stola nema kablova. Monitor na nosaču pričvršćenom za sto desno.'],'ok'],
-      [['Турник на 216 см, над радиатором и за креслом: с потолком 258 над перекладиной ~42 см, для подтягиваний хватает (подбородок над перекладиной), ноги поджать.','Vratilo na 216 cm, iznad radijatora i iza fotelje: sa plafonom 258 iznad šipke ~42 cm, dovoljno za zgibove (brada iznad šipke), noge saviti.'],'ok'],
-      [['Полки над столом начинаются с 140 см, монитор на кронштейне (до ~130) под ними помещается.','Police iznad stola počinju od 140 cm, monitor na nosaču (do ~130) staje ispod njih.'],'ok'],
-      [['Со стороны комнаты полки 20 + стол 40 = 60 см от стены. Диван, ТВ и журнальный столик из гостиной убраны, перед столом место для стульев.','Sa strane sobe police 20 + sto 40 = 60 cm od zida. Sofa, TV i stočić su uklonjeni iz dnevne sobe, ispred stola ima mesta za stolice.'],'ok'],
-      [['Объединение лоджии с комнатой: показать Бояне вместе с остальной перепланировкой (решение по ст. 145), утеплить наружную стену и перенести радиатор, как уже запланировано.','Spajanje lođe sa sobom: pokazati Bojani zajedno sa ostalom adaptacijom (rešenje po čl. 145), izolovati spoljni zid i premestiti radijator, kako je već planirano.'],'warn'],
+      [[`Плитки в зоне прихожей и кухни ${fmt(A.tile)} м², из них под шкафами кухни ~${fmt(A.under)} м². Куплено 5,72 м² (8 плит 60 × 120). Если не класть под шкафы, нужно ~${fmt(A.tile-A.under)} м² + ~10% на подрезку ≈ ${fmt((A.tile-A.under)*1.1)} м²: впритык, но хватает. Если класть под всю кухню, не хватит ~${fmt(A.tile*1.1-5.72)} м² (3 плиты).`,`Pločica u zoni predsoblja i kuhinje ${fmt(A.tile)} m², od toga ispod elemenata ~${fmt(A.under)} m². Kupljeno 5,72 m² (8 ploča 60 × 120). Bez pločica ispod elemenata treba ~${fmt(A.tile-A.under)} m² + ~10% za sečenje ≈ ${fmt((A.tile-A.under)*1.1)} m²: tesno, ali dovoljno. Ispod cele kuhinje nedostaje ~${fmt(A.tile*1.1-5.72)} m² (3 ploče).`],'warn'],
+      [['Граница плитки и ламината проходит по прямым линиям, на стыке нужен порог-профиль. Границу буквой Г у мойки проверить по месту, где обработан пол.','Prelaz pločica i laminata ide pravim linijama, na spoju treba prelazna lajsna. Granicu u obliku slova G kod sudopere proveriti na licu mesta.'],'ok'],
     ],
-    views:[[['Угол','Ugao'],[0.8,0.9,500]],[['Стол и мини-ПК','Sto i mini PC'],[1.62,0.72,420]],[['Со стороны рабочей комнаты','Sa strane radne sobe'],[1.5708,0.75,520]],[['Со стороны большой комнаты','Sa strane velike sobe'],[-1.5708,1.1,520]],[['Сверху','Odozgo'],[1.5708,0.02,560]]],
-    toggles:[[['Задёрнуть штору','Navuci zavesu'],['Открыть штору','Razvuci zavesu'],()=>cur,x=>{cur=x;build()}]],
-    legend:[['#f4f2ee',['Полки и стол','Police i sto']],['#2a2a2a',['Стойки полок, угольники, турник','Nosači polica, ugaoni nosači, vratilo']],['#c9a77c',['Стол-доска со стороны комнаты','Sto-daska sa strane sobe']],['#5a3b28',['Проигрыватель пластинок','Gramofon']],['#dcdcdc',['Проектор','Projektor']],['#8a4a2a',['Кресло','Fotelja']],['#eee6d6',['Штора','Zavesa']],['#dcdcd6',['Старый радиатор (перенос летом)','Stari radijator (premeštanje leti)']],['#ffcc33',['Розетки','Utičnice']],['#8d8f93',['Коврик под кресло','Tepih ispod fotelje']],['#46536b',['Рюкзак на мини-комоде','Ranac na mini komodi']],['#f7f7f7',['Робот-пылесос с базой под комодом','Robot usisivač sa bazom ispod komode']],['#1a1a1a',['Мини-ПК на полке','Mini PC na polici']],['#c49a6c',['Пробковая доска','Plutana tabla']],['#7a4fd0',['LAN','LAN']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    views:[[['Сверху','Odozgo'],[1.5708,0.02,1450]],[['Как на плане','Kao na planu'],[1.5708,0.62,1250]],[['От входа','Od ulaza'],[-0.75,0.95,1050]],[['От окна','Od prozora'],[3.6,0.9,1100]]],
+    toggles:[[['Стены в полную высоту','Zidovi pune visine'],['Стены низкие','Niski zidovi'],()=>full,x=>{full=x;build()}],[['Показать мебель','Prikaži nameštaj'],['Скрыть мебель','Sakrij nameštaj'],()=>furn,x=>{furn=x;build()}]],
+    legend:[['#9f8a74',['Плитка GPT 1003 Light Brown 60 × 120: прихожая и кухня','Pločice GPT 1003 Light Brown 60 × 120: predsoblje i kuhinja']],['#dcbf95',['Ламинат Green laminati 2848, 12 мм, AC6','Laminat Green laminati 2848, 12 mm, AC6']],['#d9d2c4',['Ванная (плитка по вкладке «Плитка 3D»)','Kupatilo (pločice na kartici „Pločice 3D”)']],['#f3efe4',['Кухня IKEA','IKEA kuhinja']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    head:[['Площади пола','Površine poda'],['Что','Šta'],['м²','m²']],
     rows:()=>[
-      [['Бывшая лоджия внутри (по IDR)','Bivša lođa iznutra (po IDR)'],'183 × 194'],
-      [['Стена к большой комнате, остаётся нижняя часть','Zid prema velikoj sobi, ostaje donji deo'],'13'],
-      [['Шкаф-стеллаж до потолка, со стороны комнаты: глубина, ширина, высота','Orman-polica do plafona, sa strane sobe: dubina, širina, visina'],'20 × 183 × 258'],
-      [['Стол-доска со стороны комнаты во всю длину: скрытое крепление (стальные шпильки/консоль в стену через стойки полок), без угольников, толщина 4, углы R 10, высота','Sto-daska sa strane sobe celom dužinom: skriveni nosač (čelične šipke/konzola u zid kroz nosače polica), bez ugaonika, debljina 4, uglovi R 10, visina'],'183 × 40, h 75'],
-      [['Проигрыватель и пластинки в держателе со стороны комнаты: полка 110 (над столом-доской), левая секция углублена до 36','Gramofon i ploče u držaču sa strane sobe: polica 110 (iznad stola-daske), leva sekcija produbljena na 36'],'110'],
-      [['Проектор со стороны комнаты: полка 190, луч на стену гостиной напротив (~2,9 м)','Projektor sa strane sobe: polica 190, snop na suprotni zid dnevne sobe (~2,9 m)'],'190'],
-      [['Подоконник окон лоджии (по IDR)','Parapet prozora lođe (po IDR)'],'80'],
-      [['Полки над столом: глубина / от пола до потолка','Police iznad stola: dubina / od poda do plafona'],'20 / 140–258'],
-      [['Стол на 2 стальных угольниках по краям (вынос ~60) + крепление к стене с окном, без ножек, скругление угла у входа R 40, высота','Sto na 2 čelična ugaona nosača na krajevima (~60) + kačenje na zid sa prozorom, bez nogu, zaobljen ugao kod ulaza R 40, visina'],'170 × 80, h 75'],
-      [['Розетки рабочего места: над столом 2 × 3 (h 90: монитор, зарядки, лампа), у мини-ПК на полке 2 + LAN (h 150), над комодом 2 (h 70), для базы робота 1 (h 8, под комодом). Под столом розеток нет.','Utičnice radnog mesta: iznad stola 2 × 3 (h 90: monitor, punjači, lampa), kod mini PC na polici 2 + LAN (h 150), iznad komode 2 (h 70), za bazu robota 1 (h 8, ispod komode). Ispod stola nema utičnica.'],'11'],
-      [['Розетки со стороны комнаты: у проигрывателя 2 (h 116), у проектора 1 (h 196), у стола-доски 2','Utičnice sa strane sobe: kod gramofona 2 (h 116), kod projektora 1 (h 196), kod stola-daske 2'],'5'],
-      [['Мини-комод слева от кресла (рюкзак сверху), на ножках 12 см: ширина × глубина × высота','Mini komoda levo od fotelje (ranac odozgo), na nogicama od 12 cm: širina × dubina × visina'],'50 × 50 × 60'],
-      [['Робот-пылесос Xiaomi S20+ под комодом: робот Ø35 × 9,7, база 13 × 12,6 × 9,4','Robot usisivač Xiaomi S20+ ispod komode: robot Ø35 × 9,7, baza 13 × 12,6 × 9,4'],'12'],
-      [['LED-лента под нижней полкой над столом / кабельный лоток под столешницей','LED traka ispod donje police iznad stola / kanal za kablove ispod ploče'],'139 / 63'],
-      [['Крючок для наушников у скруглённого края стола; пробковая доска 66 × 55 на стене к спальне','Kuka za slušalice kod zaobljenog kraja stola; plutana tabla 66 × 55 na zidu prema spavaćoj sobi'],'110–170'],
-      [['Коврик под кресло и под столом (чтобы не скрипело и не царапало пол)','Tepih ispod fotelje (da ne škripi i ne grebe pod)'],'130 × 160'],
-      [['Турник настенный минималистичный на стене к спальне: ширина 112, вынос 50, высота (крепить в бетон анкерами)','Zidno vratilo, minimalističko, na zidu prema spavaćoj sobi: širina 112, odmak 50, visina (anker u beton)'],'216'],
-      [['Штора на потолочном карнизе вдоль открытой стороны','Zavesa na plafonskoj šini duž otvorene strane'],'194'],
+      [['Плитка GPT 1003: прихожая + кухня буквой Г','Pločice GPT 1003: predsoblje + kuhinja u obliku slova G'],fmt(A.tile)],
+      [['из них под шкафами кухни','od toga ispod kuhinjskih elemenata'],fmt(A.under)],
+      [['Куплено плитки','Kupljeno pločica'],'5,72'],
+      [['Ванная','Kupatilo'],fmt(A.bath)],
+      [['Ламинат (всё остальное), без запаса','Laminat (sve ostalo), bez rezerve'],'~'+fmt(A.lam)],
+      [['Ламинат с запасом 6%','Laminat sa rezervom 6%'],'~'+fmt(A.lam*1.06)],
     ],
     relabel(){v.drawDims(); v.upd();}};
 }
@@ -796,8 +735,8 @@ function ikeaHTML(G){
   const T=x=>Array.isArray(x)?tr(x):x;
   const mk=x=>x==='✓п'?'✓'+(sr?'p':'п'):x;
   let all=0,app=0,h='<h3>'+tr(['Элементы IKEA с ценами','IKEA elementi sa cenama'])+'</h3>'+
-   '<p class="small muted">'+tr(['Цены с ikea.rs, декабрь 2026, в RSD. Плитка фартука Biselado и пол Star Black не из IKEA и в сумму не входят. ✓ — цена прочитана на ikea.rs; ✓п — цена из плана кухни 08.12; ≈ — оценка (размера или цены на сайте нет, BODBYN считали как VEDDINGE × 1,3). Позиции с ≈ уточнить в планировщике IKEA.',
-     'Cene sa ikea.rs, decembar 2026, u RSD. Pločice Biselado i pod Star Black nisu iz IKEA i nisu u zbiru. ✓ — cena pročitana na ikea.rs; ✓p — cena iz plana kuhinje 08.12; ≈ — procena (dimenzija ili cena nije na sajtu, BODBYN je računat kao VEDDINGE × 1,3). Stavke sa ≈ proveriti u IKEA planeru.'])+'</p>';
+   '<p class="small muted">'+tr(['Цены с ikea.rs, декабрь 2026, в RSD. Плитка PS604 на стену и пол GPT 1003 не из IKEA и в сумму не входят. ✓ — цена прочитана на ikea.rs; ✓п — цена из плана кухни 08.12; ≈ — оценка (размера или цены на сайте нет, BODBYN считали как VEDDINGE × 1,3). Позиции с ≈ уточнить в планировщике IKEA.',
+     'Cene sa ikea.rs, decembar 2026, u RSD. Pločice PS604 za zid i pod GPT 1003 nisu iz IKEA i nisu u zbiru. ✓ — cena pročitana na ikea.rs; ✓p — cena iz plana kuhinje 08.12; ≈ — procena (dimenzija ili cena nije na sajtu, BODBYN je računat kao VEDDINGE × 1,3). Stavke sa ≈ proveriti u IKEA planeru.'])+'</p>';
   G.forEach(([g,items],gi)=>{let sum=0;
     h+='<h4>'+tr(g)+'</h4><table class="c small"><tr><th>'+tr(['Где · название IKEA','Gde · IKEA naziv'])+'</th><th class="r">'+tr(['Шт × цена','Kom × cena'])+'</th><th class="r">'+tr(['Сумма','Iznos'])+'</th><th></th></tr>';
     items.forEach(([w,nm,url,sz,q,pr,m])=>{const s=q*pr; sum+=s; const t=T(nm);
@@ -847,7 +786,7 @@ function start(){
   const root=document.getElementById('m3d-body');
   const load=document.createElement('p'); load.className='muted'; load.textContent=tr(['Загружаю 3D…','Učitavam 3D…']); root.appendChild(load);
   const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-  sc.onload=()=>{load.remove(); const k=buildKitchen(), b=buildBath(), r=buildBedroom(), l=buildLoggia(); models.push(k,b,r,l); card(root,l); card(root,k); card(root,b); card(root,r); models.forEach(m=>m.v.resize());};
+  sc.onload=()=>{load.remove(); const f=buildFlat(), k=buildKitchen(), b=buildBath(), r=buildBedroom(); models.push(f,k,b,r); card(root,f); card(root,k); card(root,b); card(root,r); models.forEach(m=>m.v.resize());};
   sc.onerror=()=>{load.textContent=tr(['Не удалось загрузить 3D. Проверьте интернет и обновите страницу.','3D nije učitan. Proverite internet i osvežite stranicu.'])};
   if(window.THREE) sc.onload(); else document.head.appendChild(sc);
 }
