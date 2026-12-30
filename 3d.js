@@ -672,7 +672,7 @@ function buildFlat(){
     const H=full?258:110, op=full?{op:.5}:undefined;
     plane(0,690,0,884,lamT,0);
     TILEZ.forEach(([a,b,c,d])=>plane(a,b,c,d,tilT,0.3));
-    plane(280,442,684,884,bthT,0.3);
+    plane(280,442,684,884,tilT,0.3);
     WALLS.forEach(([x,z,w,d])=>B(x,x+w,0,H,z,z+d,WALL,op));
     // windows (glass on the inner face, from the sill up)
     const top=Math.min(H,232)+0.5;
@@ -684,9 +684,8 @@ function buildFlat(){
       B(626.5,690,88,92,363,563,TOP); B(368,626.5,88,92,499.5,563,TOP);
       if(full){B(653,690,153,253,363,503,KIT); B(368,630,153,253,526,563,KIT);}
       B(445,495,92,93,513,551,STEEL,false); B(640,682,92,93,410,462,0x1c1c1c,false);
-      cyl(420,330,50,75,0xd8c3a0);
       // work corner by the window
-      B(20,190,71,75,364,444,0xf4f2ee); B(20,22,0,71,364,444,0x3a3a3a,false); cyl(120,484,25,45,0x8a4a2a); B(20,70,12,70,508,558,FURN);
+      B(20,70,12,70,508,558,FURN);
       // bedroom
       B(15,145,0,236,579,639,FURN); B(56,264,0,45,684,850,BEDC); B(64,256,45,55,690,844,0xf6f3ec); B(258,264,0,95,684,850,BEDC);
       // kids room
@@ -708,21 +707,21 @@ function buildFlat(){
   const A={tile:7.56,under:2.62,bath:3.24,lam:44.3};
   return {v,
     title:['Вся квартира — 3D с полом','Ceo stan — 3D sa podom'],
-    sub:()=>tr(['Перегородки лоджии больше нет, она стала частью большой комнаты; у окна оставлен рабочий угол (стол, кресло, комод). Пол: от входной двери прихожая и кухня плиткой GPT 1003 Light Brown 60 × 120 (как в ванной), буквой Г до вывода воды у мойки, всё остальное ламинат Green laminati 2848, 12 мм. Стены и размеры по чертежу IDR. Электрика уже сделана, точки на вкладке «Розетки».',
-      'Pregrade lođe više nema, lođa je deo velike sobe; kod prozora je ostavljen radni kutak (sto, fotelja, komoda). Pod: od ulaznih vrata predsoblje i kuhinja pločicama GPT 1003 Light Brown 60 × 120 (kao u kupatilu), u obliku slova G do izvoda vode kod sudopere, sve ostalo laminat Green laminati 2848, 12 mm. Zidovi i mere po IDR crtežu. Struja je već gotova, tačke su na kartici „Utičnice”.']),
+    sub:()=>tr(['Перегородки лоджии больше нет, она стала частью большой комнаты; у окна остался только мини-комод с роботом-пылесосом под ним. Пол: ванная, а от входной двери прихожая и вся кухня (под всеми шкафами) плиткой GPT 1003 Light Brown 60 × 120, буквой Г до вывода воды у мойки; всё остальное ламинат Green laminati 2848, 12 мм. Стены и размеры по чертежу IDR. Электрика уже сделана, точки на вкладке «Розетки».',
+      'Pregrade lođe više nema, lođa je deo velike sobe; kod prozora je ostala samo mini komoda sa robot usisivačem ispod nje. Pod: kupatilo, a od ulaznih vrata predsoblje i cela kuhinja (ispod svih elemenata) pločicama GPT 1003 Light Brown 60 × 120, u obliku slova G do izvoda vode kod sudopere; sve ostalo laminat Green laminati 2848, 12 mm. Zidovi i mere po IDR crtežu. Struja je već gotova, tačke su na kartici „Utičnice”.']),
     checks:()=>[
-      [[`Купленные 5,72 м² GPT 1003 уходят на пол ванной (с подрезкой), на прихожую и кухню нужно докупить. Зона ${fmt(A.tile)} м², из них под шкафами кухни ~${fmt(A.under)} м². Без плитки под шкафами нужно ~${fmt((A.tile-A.under)*1.1)} м² с подрезкой (8 плит 60 × 120 = 5,76 м²), под всю кухню ~${fmt(A.tile*1.1)} м² (12 плит).`,`Kupljenih 5,72 m² GPT 1003 ide na pod kupatila (sa sečenjem), za predsoblje i kuhinju treba dokupiti. Zona ${fmt(A.tile)} m², od toga ispod elemenata ~${fmt(A.under)} m². Bez pločica ispod elemenata treba ~${fmt((A.tile-A.under)*1.1)} m² sa sečenjem (8 ploča 60 × 120 = 5,76 m²), ispod cele kuhinje ~${fmt(A.tile*1.1)} m² (12 ploča).`],'bad'],
+      [[`Плитка кладётся под всеми кухонными шкафами: зона прихожей и кухни ${fmt(A.tile)} м², с подрезкой ~${fmt(A.tile*1.1)} м² = 12 плит 60 × 120. Купленные 5,72 м² уходят на пол ванной, эти 12 плит нужно докупить (~21 000 дин.).`,`Pločice idu ispod svih kuhinjskih elemenata: zona predsoblja i kuhinje ${fmt(A.tile)} m², sa sečenjem ~${fmt(A.tile*1.1)} m² = 12 ploča 60 × 120. Kupljenih 5,72 m² ide na pod kupatila, tih 12 ploča treba dokupiti (~21.000 din.).`],'warn'],
       [['Граница плитки и ламината проходит по прямым линиям, на стыке нужен порог-профиль. Границу буквой Г у мойки проверить по месту, где обработан пол.','Prelaz pločica i laminata ide pravim linijama, na spoju treba prelazna lajsna. Granicu u obliku slova G kod sudopere proveriti na licu mesta.'],'ok'],
     ],
     views:[[['Сверху','Odozgo'],[1.5708,0.02,1450]],[['Как на плане','Kao na planu'],[1.5708,0.62,1250]],[['От входа','Od ulaza'],[-0.75,0.95,1050]],[['От окна','Od prozora'],[3.6,0.9,1100]]],
     toggles:[[['Стены в полную высоту','Zidovi pune visine'],['Стены низкие','Niski zidovi'],()=>full,x=>{full=x;build()}],[['Показать мебель','Prikaži nameštaj'],['Скрыть мебель','Sakrij nameštaj'],()=>furn,x=>{furn=x;build()}]],
-    legend:[['#9f8a74',['Плитка GPT 1003 Light Brown 60 × 120: прихожая и кухня','Pločice GPT 1003 Light Brown 60 × 120: predsoblje i kuhinja']],['#dcbf95',['Ламинат Green laminati 2848, 12 мм, AC6','Laminat Green laminati 2848, 12 mm, AC6']],['#d9d2c4',['Ванная (плитка по вкладке «Плитка 3D»)','Kupatilo (pločice na kartici „Pločice 3D”)']],['#f3efe4',['Кухня IKEA','IKEA kuhinja']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#9f8a74',['Плитка GPT 1003 Light Brown 60 × 120: ванная, прихожая, кухня','Pločice GPT 1003 Light Brown 60 × 120: kupatilo, predsoblje, kuhinja']],['#dcbf95',['Ламинат Green laminati 2848, 12 мм, AC6','Laminat Green laminati 2848, 12 mm, AC6']],['#f3efe4',['Кухня IKEA','IKEA kuhinja']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     head:[['Площади пола','Površine poda'],['Что','Šta'],['м²','m²']],
     rows:()=>[
       [['Плитка GPT 1003: прихожая + кухня буквой Г','Pločice GPT 1003: predsoblje + kuhinja u obliku slova G'],fmt(A.tile)],
-      [['из них под шкафами кухни','od toga ispod kuhinjskih elemenata'],fmt(A.under)],
-      [['Докупить для прихожей и кухни (без / с плиткой под шкафами)','Dokupiti za predsoblje i kuhinju (bez / sa pločicama ispod elemenata)'],fmt((A.tile-A.under)*1.1)+' / '+fmt(A.tile*1.1)],
-      [['Ванная','Kupatilo'],fmt(A.bath)],
+      [['из них под шкафами кухни (плитка там тоже)','od toga ispod kuhinjskih elemenata (i tu pločice)'],fmt(A.under)],
+      [['Докупить для прихожей и кухни, с подрезкой (12 плит)','Dokupiti za predsoblje i kuhinju, sa sečenjem (12 ploča)'],fmt(A.tile*1.1)],
+      [['Ванная, та же плитка (куплено 5,72)','Kupatilo, iste pločice (kupljeno 5,72)'],fmt(A.bath)],
       [['Ламинат (всё остальное), без запаса','Laminat (sve ostalo), bez rezerve'],'~'+fmt(A.lam)],
       [['Ламинат с запасом 6%','Laminat sa rezervom 6%'],'~'+fmt(A.lam*1.06)],
     ],

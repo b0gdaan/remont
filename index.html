@@ -130,7 +130,7 @@ details.lay .layers{margin-top:8px}
   #people-t td.ck{float:right;width:auto}
 }
 </style>
-<script src="3d.js?v=20261230c"></script>
+<script src="3d.js?v=20261230d"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
@@ -473,7 +473,7 @@ const BUY=[
   ['b-fprime',['Грунт под самонивелир','Prajmer za samonivelišuću masu'],'40–80 €'],
   ['b-level',['Самонивелир 15–25 мешков','Samonivelišuća masa 15–25 džakova'],'180–300 €'],
   ['b-lam',['Ламинат Green laminati 2848, 12 мм, AC6, ~45 м² + запас 5–7%, подложка','Laminat Green laminati 2848, 12 mm, AC6, ~45 m² + rezerva 5–7%, podloga'],'цена?'],
-  ['b-ftile',['Плитка пола GPT 1003 Light Brown Mat 60 × 120 для прихожей и кухни: докупить ~5,4 м² (8 плит) без плитки под шкафами или ~8,3 м² (12 плит) под всю кухню, 2 495 дин./м². Купленные 5,72 м² уходят на пол ванной','Podne pločice GPT 1003 Light Brown Mat 60 × 120 za predsoblje i kuhinju: dokupiti ~5,4 m² (8 ploča) bez pločica ispod elemenata ili ~8,3 m² (12 ploča) ispod cele kuhinje, 2.495 din./m². Kupljenih 5,72 m² ide na pod kupatila'],'~120–180 €'],
+  ['b-ftile',['Плитка пола GPT 1003 Light Brown Mat 60 × 120 для прихожей и кухни, под всеми кухонными шкафами: докупить ~8,3 м² (12 плит), 2 495 дин./м². Купленные 5,72 м² уходят на пол ванной','Podne pločice GPT 1003 Light Brown Mat 60 × 120 za predsoblje i kuhinju, ispod svih kuhinjskih elemenata: dokupiti ~8,3 m² (12 ploča), 2.495 din./m². Kupljenih 5,72 m² ide na pod kupatila'],'~180 €'],
   ['b-ktile',['Плитка на стену кухни PS604 White Structure Glossy 30 × 60, Interprom, 3 коробки по 1,25 м² × 2 688 дин.','Pločice za zid kuhinje PS604 White Structure Glossy 30 × 60, Interprom, 3 paketa po 1,25 m² × 2.688 din.'],'~69 €'],
   ['b-skirt',['Плинтус ~54 м, пороги','Lajsne ~54 m, prelazne lajsne'],'150–220 €'],
  ]},
@@ -730,12 +730,7 @@ function drawPlan(){
   F(368,503,62,60,['ПММ 60','MSS 60']);
   el('rect',{x:632,y:403.5,width:56,height:60,fill:'none',stroke:css('--spec'),'stroke-width':1.5,'stroke-dasharray':'5 3'},gf);
   el('path',{d:'M368 500 L627 500 L627 364',fill:'none',stroke:css('--light'),'stroke-width':2,'stroke-dasharray':'2 4'},gf);
-  el('circle',{cx:420,cy:330,r:50,fill:furn,stroke:fi},gf); FT(420,334,['стол Ø100','sto Ø100']);
-    el('path',{d:'M20 364 L190 364 L190 404 A40 40 0 0 1 150 444 L20 444 Z',fill:furn,stroke:fi},gf); FT(105,418,['стол 170×80','sto 170×80']);
-  el('rect',{x:20,y:364,width:183,height:20,fill:'none',stroke:fi,'stroke-dasharray':'3 2'},gf);
-  el('rect',{x:72,y:394,width:130,height:160,rx:4,fill:'none',stroke:fi,'stroke-dasharray':'4 3'},gf); FT(170,458,['коврик','tepih'],8);
   F(20,508,50,50,['комод+робот','komoda+robot']);
-  el('circle',{cx:120,cy:484,r:25,fill:furn,stroke:fi},gf); FT(120,488,['кресло','fotelja'],9);
   el('line',{x1:50,y1:544,x2:150,y2:544,stroke:ink,'stroke-width':3},gf); FT(110,538,['турник','vratilo'],9); F(125,536,70,14,'',{fill:'none','stroke-dasharray':'3 2'});
   FT(160,530,['радиатор (перенос летом)','radijator (premeštanje leti)'],9);
   F(15,579,130,60,['шкаф 130×60','orman 130×60']); F(56,684,208,166,['Кровать 160×200','Krevet 160×200']); F(258,684,6,166,'');
