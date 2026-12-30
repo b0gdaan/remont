@@ -307,8 +307,8 @@ function buildBath(){
   function build(){
     v.clear(); s=v.root;
   const cx=W-CAB,mid=W-CAB/2,sb=sinkBox();
-  // плитка: пол Kenarwood Oak 60x120, стены Ikon Paper 60x120, в душе акцент Ikon Aural Sage 60x120
-  const OAKT=0xb68b5c,PAPER=0xece6da,SAGE=0x9fb29a,SEAM=0x8a6a48;
+  // плитка: пол PL GPT 1003 Light Brown Mat 60x120 (куплена), стены Ikon Paper 60x120, в душе акцент Ikon Aural Sage 60x120
+  const OAKT=0xb39673,PAPER=0xece6da,SAGE=0x9fb29a,SEAM=0x8a6a48;
   B(0,W,-2,0,0,L,OAKT);
   for(let z=60;z<L;z+=60)B(0,W,0,0.15,z-0.3,z+0.3,SEAM,{edge:false});B(119.7,120.3,0,0.15,0,L,SEAM,{edge:false});
   B(-8,0,0,H,0,L,PAPER,{op:0.45});B(W,W+8,0,H,0,L,PAPER,{op:0.45});B(-8,W+8,0,H,L,L+8,PAPER,{op:0.45});
@@ -334,7 +334,7 @@ function buildBath(){
   [[sx0,sx0+3],[sx0+36,sx0+39]].forEach(([a,b])=>[[sz0,sz0+3],[sz0+40,sz0+43]].forEach(([c,d])=>B(a,b,0,50,c,d,ST)));
   B(sx0,sx0+39,47,50,sz0,sz0+43,ST);B(sx0,sx0+39,22,25,sz0,sz0+43,ST);
   // душ
-  B(cx,W,0,0.3,122,L,0xd2e4ef,{edge:false});B(153,158,0.3,0.6,131.5,196.5,0x666666,{edge:false});
+  B(cx,W,0,0.3,122,L,OAKT,{edge:false});B(153,158,0.3,0.6,131.5,196.5,0x666666,{edge:false});
   B(158,W,100,112,160,170,GOLD);B(160,W,112,212,164,166,GOLD);B(157,160,120,135,163,167,GOLD);
   const rh=new THREE.Mesh(new THREE.CylinderGeometry(12,12,1.5,24),new THREE.MeshLambertMaterial({color:GOLD}));rh.position.set(140,212,165);s.add(rh);B(140,160,211,213,164,166,GOLD);
   B(cx-0.5,cx+0.5,0,195,122,L,GLASS,{op:0.35});B(cx-1,cx+1,193,195,122,L,GOLD);B(cx-1,cx+1,0,1.5,122,L,GOLD);
@@ -402,7 +402,7 @@ function buildBath(){
       [['Открыть дверь','Otvori vrata'],['Закрыть дверь','Zatvori vrata'],()=>doorOpen,x=>{doorOpen=x;build()}],
       [['Открыть душ','Otvori tuš'],['Закрыть душ','Zatvori tuš'],()=>showerOpen,x=>{showerOpen=x;build()}],
     ],
-    legend:[['#b68b5c',['Пол Kenarwood Oak','Pod Kenarwood Oak']],['#ece6da',['Стены Ikon Paper','Zidovi Ikon Paper']],['#9fb29a',['Душ Ikon Aural Sage','Tuš Ikon Aural Sage']],['#9fd0f0',['Стекло кабины','Staklo kabine']],['#c8a24a',['Профиль «брашированное золото»','Profil „brušeno zlato”']],['#f3f1ed',['Техника и сантехника','Aparati i sanitarije']],['#c99d6e',['Шкафы','Ormarići']],['#7aa6c9',['Шкафчик с вентилями','Ormarić sa ventilima']],['#2b7bd6',['Вода','Voda']],['#777777',['Слив','Odvod']],['#ffcc33',['Розетки','Utičnice']],['#d9b98a',['Табурет BEKVÄM','Stolica BEKVÄM']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#b39673',['Пол GPT 1003 Light Brown (и в душе)','Pod GPT 1003 Light Brown (i u tušu)']],['#ece6da',['Стены Ikon Paper','Zidovi Ikon Paper']],['#9fb29a',['Душ Ikon Aural Sage','Tuš Ikon Aural Sage']],['#9fd0f0',['Стекло кабины','Staklo kabine']],['#c8a24a',['Профиль «брашированное золото»','Profil „brušeno zlato”']],['#f3f1ed',['Техника и сантехника','Aparati i sanitarije']],['#c99d6e',['Шкафы','Ormarići']],['#7aa6c9',['Шкафчик с вентилями','Ormarić sa ventilima']],['#2b7bd6',['Вода','Voda']],['#777777',['Слив','Odvod']],['#ffcc33',['Розетки','Utičnice']],['#d9b98a',['Табурет BEKVÄM','Stolica BEKVÄM']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     head:[['Высоты от чистового пола и покупки IKEA','Visine od završnog poda i kupovina u IKEA'],['Что','Šta'],['см / цена','cm / cena']],
     rows:()=>[
       [['Раковина подвесная 50 × 45 (до 60) на правой стене у кабины, без тумбы, верх борта (низ чаши не ниже 60)','Viseći lavabo 50 × 45 (do 60) na desnom zidu kod kabine, bez ormarića, gornja ivica (dno ≥ 60)'],'85'],
@@ -425,7 +425,7 @@ function buildBath(){
       [['IKEA: ENHET Ormarić s ogledalom i vratima, bela, 60x17x75 cm (над раковиной)','IKEA: ENHET Ormarić s ogledalom i vratima, bela, 60x17x75 cm (iznad lavaboa)'],'10.999 RSD'],
       [['IKEA: ENHET Zidni ormarić i police, bela, 60x30x75 cm, открытый (над стиралкой)','IKEA: ENHET Zidni ormarić i police, bela, 60x30x75 cm, otvoren (iznad veš mašine)'],'5.400 RSD'],
       [['IKEA для ванной итого','IKEA za kupatilo ukupno'],'18.898 RSD'],
-      [['Плитка пол: Kenarwood Oak 60 × 120 (Izida, мат, R9), весь пол вкл. душ, 3,3 м² + 15% ≈ 3,8 м² × 1.959','Pločice pod: Kenarwood Oak 60 × 120 (Izida, mat, R9), ceo pod uklj. tuš, 3,3 m² + 15% ≈ 3,8 m² × 1.959'],'~8.500 RSD'],
+      [['Плитка пол: PL GPT 1003 Light Brown Mat 60 × 120 (Interprom, куплено), весь пол вкл. душ, 5,72 м² × 2.495','Pločice pod: PL GPT 1003 Light Brown Mat 60 × 120 (Interprom, kupljeno), ceo pod uklj. tuš, 5,72 m² × 2.495'],'14.271 RSD'],
       [['Плитка стены: Ikon Paper 60 × 120 (Argenta, мат), все стены кроме душа, 12,3 м² + 15% → 7 уп. × 2,16 м² × 3.490','Pločice zidovi: Ikon Paper 60 × 120 (Argenta, mat), svi zidovi osim tuša, 12,3 m² + 15% → 7 kut. × 2,16 m² × 3.490'],'52.770 RSD'],
       [['Плитка душ: Ikon Aural Sage 60 × 120 (Argenta, мат), 2 стены душа до потолка, 4,5 м² + 15% → 4 уп. × 1,44 м² × 3.450','Pločice tuš: Ikon Aural Sage 60 × 120 (Argenta, mat), 2 zida tuša do plafona, 4,5 m² + 15% → 4 kut. × 1,44 m² × 3.450'],'19.870 RSD'],
       [['Плитка ванной итого (стены вертикально: 2 × 120 + полоса ~10 под потолком; Ikon только на стены)','Pločice za kupatilo ukupno (zidovi vertikalno: 2 × 120 + traka ~10 ispod plafona; Ikon samo za zidove)'],'~81.100 RSD'],
