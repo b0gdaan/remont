@@ -130,7 +130,7 @@ details.lay .layers{margin-top:8px}
   #people-t td.ck{float:right;width:auto}
 }
 </style>
-<script src="3d.js?v=20261230e"></script>
+<script src="3d.js?v=20261230f"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
@@ -148,7 +148,6 @@ details.lay .layers{margin-top:8px}
     <button data-s="m3t" data-t>Плитка 3D</button>
     <button data-s="tasks" data-t>Работы</button>
     <button data-s="buy" data-t>Покупки</button>
-    <button data-s="people" data-t>Контакты</button>
     <button data-s="notes" data-t>Важно</button>
   </nav>
 </div></header>
@@ -161,7 +160,6 @@ details.lay .layers{margin-top:8px}
     <div class="kpi">
       <div><span class="muted small" data-t>Работы</span><b id="k-tasks">0 / 0</b><div class="prog"><i id="p-tasks"></i></div></div>
       <div><span class="muted small" data-t>Покупки</span><b id="k-buy">0 / 0</b><div class="prog"><i id="p-buy"></i></div></div>
-      <div><span class="muted small" data-t>Бюджет (план)</span><b>7 500–7 900 €</b><span class="muted small" data-t>эконом 6 000–6 300 €, максимум 10 700 €</span></div>
     </div>
   </div>
   <div class="card">
@@ -171,7 +169,7 @@ details.lay .layers{margin-top:8px}
       <li data-t>Ванная идёт первой: душевая кабина K GOLD 100 × 80 (Interprom) со сдвижной дверью, без поддона, трап Diplon 650, стиральная и сушильная машины колонной в нише, напольный унитаз-компакт, плитка до потолка.</li>
       <li data-t>Пол: от входной двери прихожая и кухня плиткой GPT 1003 Light Brown 60 × 120 (как в ванной), буквой Г до вывода воды; всё остальное ламинат Green laminati 2848, 12 мм, AC6.</li>
       <li data-t>Стены красим. Шпаклюем частично сами, финиш делает знакомый маляр.</li>
-      <li data-t>Электрика готова (декабрь 2026): проводка, линии и подрозетники по плану розеток. Все розетки со шторками.</li>
+      <li data-t>Электрика готова (декабрь 2026): проводка, линии и подрозетники по плану розеток. Розетки, выключатели и рамки ещё не куплены, берём белые со шторками. Демонтаж и вода готовы. Для ванной всё куплено, плитку там сейчас кладут.</li>
       <li data-t>На время работ живём на даче. Мусор выносим в мешках, вывоз заказываем.</li>
     </ul>
   </div>
@@ -222,7 +220,7 @@ details.lay .layers{margin-top:8px}
         <tr><td data-t>Нижняя стена</td><td data-t>Мойка (на одной оси со сливом Ø50)</td><td>80</td></tr>
         <tr><td data-t>Нижняя стена, край</td><td data-t>Посудомойка встроенная + панель 2</td><td>60</td></tr>
       </table>
-      <p class="small muted" data-t>Глубина нижних шкафов 60 см, столешница 63,5 см (тёмный орех). Верхние шкафы 100 см до потолка, вытяжка UNDERVERK встроена в шкаф над плитой. 3D, все размеры и цены IKEA во вкладке 3D.</p>
+      <p class="small muted" data-t>Глубина нижних шкафов 60 см, столешница 63,5 см, светлая. Фасады AXSTAD серо-зелёные, ручки золотые. Верхние шкафы 100 см до потолка, вытяжка UNDERVERK встроена в шкаф над плитой. 3D, все размеры и цены IKEA во вкладке 3D.</p>
     </div>
     <div class="card">
       <h2 data-t>Сколько точек</h2>
@@ -252,13 +250,6 @@ details.lay .layers{margin-top:8px}
   <p class="small muted" id="buy-src"></p>
 </section>
 
-<section id="people">
-  <div class="card">
-    <h2 data-t>С кем связаться</h2>
-    <p class="small muted" data-t>Имя, телефон и заметки можно вписать прямо в таблицу, они сохраняются только в этом браузере.</p>
-    <table class="c" id="people-t"></table>
-  </div>
-</section>
 
 <section id="notes">
   <div class="card">
@@ -275,13 +266,13 @@ details.lay .layers{margin-top:8px}
 const FL_SR='<svg width="28" height="20" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect width="3" height=".667" fill="#c6363c"/><rect y=".667" width="3" height=".667" fill="#0c4076"/><rect width="3" height="2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".06"/></svg>', FL_RU='<svg width="28" height="20" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect y=".667" width="3" height=".667" fill="#0039a6"/><rect y="1.333" width="3" height=".667" fill="#d52b1e"/><rect width="3" height="2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".06"/></svg>';
 const SR={
 'Ремонт квартиры':'Renoviranje stana','Плитка 3D':'Pločice 3D','Розетки':'Utičnice','Обзор':'Pregled','План':'Plan','Работы':'Radovi','Покупки':'Kupovina','Контакты':'Kontakti','Важно':'Važno',
-'Прогресс':'Napredak','Бюджет (план)':'Budžet (plan)','эконом 6 000–6 300 €, максимум 10 700 €':'ekonomično 6.000–6.300 €, maksimum 10.700 €',
+'Прогресс':'Napredak',
 'Решения':'Odluke',
 'Кухня переезжает в большую комнату. Бывшая кухня становится детской, 7 м² спальней. Перегородку лоджии снесли: лоджия теперь часть большой комнаты, у окна рабочий угол.':'Kuhinja se seli u veliku sobu. Bivša kuhinja postaje dečja soba, soba od 7 m² spavaća. Pregradu lođe smo srušili: lođa je sada deo velike sobe, kod prozora radni kutak.',
 'Ванная идёт первой: душевая кабина K GOLD 100 × 80 (Interprom) со сдвижной дверью, без поддона, трап Diplon 650, стиральная и сушильная машины колонной в нише, напольный унитаз-компакт, плитка до потолка.':'Kupatilo ide prvo: tuš kabina K GOLD 100 × 80 (Interprom) sa kliznim vratima, bez kade, slivnik Diplon 650, veš mašina i sušilica u koloni u niši, podna WC šolja kompakt, pločice do plafona.',
 'Пол: от входной двери прихожая и кухня плиткой GPT 1003 Light Brown 60 × 120 (как в ванной), буквой Г до вывода воды; всё остальное ламинат Green laminati 2848, 12 мм, AC6.':'Pod: od ulaznih vrata predsoblje i kuhinja pločicama GPT 1003 Light Brown 60 × 120 (kao u kupatilu), u obliku slova G do izvoda vode; sve ostalo laminat Green laminati 2848, 12 mm, AC6.',
 'Стены красим. Шпаклюем частично сами, финиш делает знакомый маляр.':'Zidove krečimo. Deo gletovanja radimo sami, završno radi poznati moler.',
-'Электрика готова (декабрь 2026): проводка, линии и подрозетники по плану розеток. Все розетки со шторками.':'Struja je gotova (decembar 2026): instalacija, vodovi i dozne po planu utičnica. Sve utičnice sa zaštitom za decu.',
+'Электрика готова (декабрь 2026): проводка, линии и подрозетники по плану розеток. Розетки, выключатели и рамки ещё не куплены, берём белые со шторками. Демонтаж и вода готовы. Для ванной всё куплено, плитку там сейчас кладут.':'Struja je gotova (decembar 2026): instalacija, vodovi i dozne po planu utičnica. Utičnice, prekidači i okviri još nisu kupljeni, uzimamo bele sa zaštitom za decu. Demontaža i voda su gotovi. Za kupatilo je sve kupljeno, pločice se sada postavljaju.',
 'На время работ живём на даче. Мусор выносим в мешках, вывоз заказываем.':'Tokom radova živimo na vikendici. Šut iznosimo u džakovima i naručujemo odvoz.',
 'Данные':'Podaci','Отметки хранятся только в этом браузере. Чтобы перенести их на другой телефон или компьютер, сохраните файл и загрузите его там.':'Oznake se čuvaju samo u ovom pregledaču. Da biste ih preneli na drugi telefon ili računar, sačuvajte fajl i učitajte ga tamo.',
 'Скачать отметки (JSON)':'Preuzmi oznake (JSON)','Загрузить отметки':'Učitaj oznake','Сбросить всё':'Obriši sve',
@@ -292,7 +283,7 @@ const SR={
 'Войдите, чтобы отметки сохранялись на сервере и были видны на всех устройствах.':'Prijavite se da bi se oznake čuvale na serveru i bile vidljive na svim uređajima.',
 'Ссылка для входа отправлена на почту.':'Link za prijavu je poslat na mejl.','Сохранено на сервере':'Sačuvano na serveru','Ошибка сервера':'Greška servera','Вход выполнен:':'Prijavljeni ste:','Уменьшить план':'Umanji plan','Обозначения':'Legenda',
 'Кухня: техника и модули IKEA (черновик)':'Kuhinja: aparati i IKEA elementi (nacrt)','Где':'Gde','Модуль':'Element','Ширина':'Širina',
-'Кухня: модули IKEA METOD':'Kuhinja: IKEA METOD elementi','Правая стена, у прихожей':'Desni zid, kod predsoblja','Холодильник встроенный, пенал до потолка + панель 2':'Ugradni frižider, visoki element do plafona + panel 2','Ящики':'Fioke','Индукция, под ней духовка':'Indukciona ploča, ispod nje rerna','Выдвижная корзина':'Izvlačna korpa','Угловой шкаф (дверца 60), на правой стене угол 69,5':'Ugaoni element (vrata 60), na desnom zidu ugao 69,5','Добор':'Dopuna','Посудомойка встроенная + панель 2':'Ugradna mašina za sudove + panel 2','Глубина нижних шкафов 60 см, столешница 63,5 см (тёмный орех). Верхние шкафы 100 см до потолка, вытяжка UNDERVERK встроена в шкаф над плитой. 3D, все размеры и цены IKEA во вкладке 3D.':'Dubina donjih elemenata 60 cm, radna ploča 63,5 cm (tamni orah). Gornji elementi 100 cm do plafona, aspirator UNDERVERK ugrađen u element iznad ploče. 3D, sve dimenzije i IKEA cene su na kartici 3D.',
+'Кухня: модули IKEA METOD':'Kuhinja: IKEA METOD elementi','Правая стена, у прихожей':'Desni zid, kod predsoblja','Холодильник встроенный, пенал до потолка + панель 2':'Ugradni frižider, visoki element do plafona + panel 2','Ящики':'Fioke','Индукция, под ней духовка':'Indukciona ploča, ispod nje rerna','Выдвижная корзина':'Izvlačna korpa','Угловой шкаф (дверца 60), на правой стене угол 69,5':'Ugaoni element (vrata 60), na desnom zidu ugao 69,5','Добор':'Dopuna','Посудомойка встроенная + панель 2':'Ugradna mašina za sudove + panel 2','Глубина нижних шкафов 60 см, столешница 63,5 см, светлая. Фасады AXSTAD серо-зелёные, ручки золотые. Верхние шкафы 100 см до потолка, вытяжка UNDERVERK встроена в шкаф над плитой. 3D, все размеры и цены IKEA во вкладке 3D.':'Dubina donjih elemenata 60 cm, radna ploča 63,5 cm, svetla. Fronte AXSTAD sivozelene, ručke zlatne. Gornji elementi 100 cm do plafona, aspirator UNDERVERK ugrađen u element iznad ploče. 3D, sve dimenzije i IKEA cene su na kartici 3D.',
 'Правая стена, сверху':'Desni zid, gore','Холодильник (отдельностоящий или в пенале)':'Frižider (samostojeći ili u visokom elementu)','Правая стена':'Desni zid','Рабочая зона, ящики':'Radna površina, fioke',
 'Плита (сейчас комбинированная, потом варочная панель + духовка)':'Šporet (sada kombinovani, kasnije ploča + rerna)','Рабочая зона':'Radna površina','Угол':'Ugao','Угловой модуль':'Ugaoni element',
 'Нижняя стена':'Donji zid','Посудомойка (у вас уже есть)':'Mašina za sudove (već imate)','Мойка (на одной оси со сливом Ø50)':'Sudopera (u osi sa odvodom Ø50)','Нижняя стена, край':'Donji zid, kraj',
@@ -323,7 +314,7 @@ function applyStatic(){
 const KEY='remont-v1';
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
-S.chk=S.chk||{}; ['t-el-mark','t-el-chase','t-ac','t-log-demo','b-cab25','b-cab15','b-cab5','b-cat6','b-boxes','b-misc','b-mcb'].forEach(id=>{if(S.chk[id]===undefined) S.chk[id]=true}); S.custom=S.custom||{}; S.people=S.people||{}; S.layers=S.layers||{};
+S.chk=S.chk||{}; ['t-furn','t-parq','t-bit','t-step','t-span','t-paint','t-bath-demo','t-kit-tile','t-trash','t-valve','t-pipes','t-kitpipe','t-leak','t-b-plaster','t-b-screed','b-valve','b-ppr','b-drain','b-wc2','b-sink2','b-ikea-bath','b-shower','b-tap','b-cabin','b-tile','b-glue','b-hydro','t-el-mark','t-el-chase','t-ac','t-log-demo','b-cab25','b-cab15','b-cab5','b-cat6','b-boxes','b-misc','b-mcb'].forEach(id=>{if(S.chk[id]===undefined) S.chk[id]=true}); S.custom=S.custom||{}; S.people=S.people||{}; S.layers=S.layers||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} updateKpi(); if(typeof pushRemote==='function') pushRemote()}
 
 /* ---------- theme ---------- */
@@ -473,7 +464,7 @@ const BUY=[
   ['b-fprime',['Грунт под самонивелир','Prajmer za samonivelišuću masu'],'40–80 €'],
   ['b-level',['Самонивелир 15–25 мешков','Samonivelišuća masa 15–25 džakova'],'180–300 €'],
   ['b-lam',['Ламинат Green laminati 2848, 12 мм, AC6, ~45 м² + запас 5–7%, подложка','Laminat Green laminati 2848, 12 mm, AC6, ~45 m² + rezerva 5–7%, podloga'],'цена?'],
-  ['b-ftile',['Плитка пола GPT 1003 Light Brown Mat 60 × 120 для прихожей и кухни, под всеми кухонными шкафами: докупить ~8,3 м² (12 плит), 2 495 дин./м². Купленные 5,72 м² уходят на пол ванной','Podne pločice GPT 1003 Light Brown Mat 60 × 120 za predsoblje i kuhinju, ispod svih kuhinjskih elemenata: dokupiti ~8,3 m² (12 ploča), 2.495 din./m². Kupljenih 5,72 m² ide na pod kupatila'],'~180 €'],
+  ['b-ftile',['Плитка пола GPT 1003 Light Brown Mat 60 × 120 для прихожей и кухни: буквой Г под всеми шкафами до конца стены с мойкой, ~8,9 м², с подрезкой ~9,8 м² = 7 упаковок по 1,43 м² (14 плит), 2 495 дин./м². 5,72 м² по накладной уходят на пол ванной','Podne pločice GPT 1003 Light Brown Mat 60 × 120 za predsoblje i kuhinju: u obliku slova G ispod svih elemenata do kraja zida sa sudoperom, ~8,9 m², sa sečenjem ~9,8 m² = 7 paketa po 1,43 m² (14 ploča), 2.495 din./m². 5,72 m² sa otpremnice ide na pod kupatila'],'~25 000 дин. (~213 €)'],
   ['b-ktile',['Плитка на стену кухни PS604 White Structure Glossy 30 × 60, Interprom, 3 коробки по 1,25 м² × 2 688 дин.','Pločice za zid kuhinje PS604 White Structure Glossy 30 × 60, Interprom, 3 paketa po 1,25 m² × 2.688 din.'],'~69 €'],
   ['b-skirt',['Плинтус ~54 м, пороги','Lajsne ~54 m, prelazne lajsne'],'150–220 €'],
  ]},
@@ -487,20 +478,7 @@ const BUY=[
 ];
 
 /* ---------- data: people [id, [who ru, sr], [why ru, sr]] ---------- */
-const PEOPLE=[
- ['p-tiler',['Плиточник','Keramičar'],['Ванная: стяжка с уклоном, гидроизоляция, плитка. Согласовать дату, цену и низкий трап (порог до 1 см).','Kupatilo: košuljica sa padom, hidroizolacija, pločice. Dogovoriti termin, cenu i niski slivnik (prag do 1 cm).']],
- ['p-plumber',['Сантехник','Vodoinstalater'],['Разводка ванной и кухни, общий кран, напольный унитаз, кабина. Найти.','Razvod kupatila i kuhinje, glavni ventil, podna WC šolja, kabina. Naći.']],
- ['p-elec',['Родственник (электрик)','Rođak (električar)'],['Кабель, щиток, группы и УЗО, установка розеток. Показать план точек.','Kablovi, razvodna tabla, strujna kola i FID, ugradnja utičnica. Pokazati plan tačaka.']],
- ['p-friend',['Друг','Prijatelj'],['Демонтаж плитки в ванной и вынос, 200 €.','Demontaža pločica u kupatilu i iznošenje, 200 €.']],
- ['p-painter',['Маляр (знакомый)','Moler (poznanik)'],['Финишная шпаклёвка и покраска.','Završno gletovanje i krečenje.']],
- ['p-upr',['Управляющий домом','Upravnik zgrade'],['Шумные работы, перекрытие стояков, замена стояка, перенос радиатора летом.','Bučni radovi, zatvaranje vertikala, zamena vertikale, premeštanje radijatora leti.']],
- ['p-be',['Beogradske elektrane','Beogradske elektrane'],['Перенос радиатора на лоджии: что нужно для согласования.','Premeštanje radijatora na lođi: šta je potrebno za saglasnost.']],
- ['p-arch',['Проектировщик (Ent Miller)','Projektant (Ent Miller)'],['Нужно ли одобрение перепланировки по IDR.','Da li je potrebno odobrenje adaptacije po IDR.']],
- ['p-trash',['Вывоз мусора','Odvoz šuta'],['Строительный мусор в мешках, 60–100 мешков.','Šut u džakovima, 60–100 džakova.']],
- ['p-doors',['Магазин дверей','Prodavnica vrata'],['Замер, 2 × 90 + 1 × 70, установка.','Merenje, 2 × 90 + 1 × 70, ugradnja.']],
- ['p-ikea',['IKEA','IKEA'],['Проект кухни, доставка, сборка.','Projekat kuhinje, dostava, montaža.']],
- ['p-neigh',['Соседи снизу и сбоку','Komšije ispod i pored'],['Предупредить о ремонте. Обменяться телефонами на случай протечки.','Obavestiti o radovima. Razmeniti brojeve za slučaj curenja.']],
-];
+const PEOPLE=[];
 
 /* ---------- data: notes [[ru h, sr h], [ru, sr]] ---------- */
 const NOTES=[
@@ -564,7 +542,7 @@ function updateKpi(){
   document.getElementById('k-buy').textContent=`${bd} / ${bn}`;
   document.getElementById('p-buy').style.width=(bn?bd/bn*100:0)+'%';
 }
-function renderPeople(){
+function renderPeople(){ if(!document.getElementById("people-t")) return;
   const t=document.getElementById('people-t');
   t.innerHTML=`<tr><th style="width:28px"></th><th>${T('Кто')}</th><th>${T('Зачем')}</th><th>${T('Имя / телефон')}</th><th>${T('Заметки')}</th></tr>`;
   PEOPLE.forEach(([id,who,why])=>{
@@ -613,11 +591,11 @@ const SOCK=[
  [684,150,1,['Пылесос в прихожей','Usisivač u predsoblju'],'entry',30,'hall'],
  [551,95,1,['Роутер в нише за счётчиками','Ruter u niši iza brojila'],'entry',null,'hall'],
  [300,592,1,['Коридор: пылесос или база робота','Hodnik: usisivač ili baza robota'],'cor',30,'hall'],
- [118,372,2,['Рабочий угол: у мини-ПК на нижней полке над столом, h=150','Radni kutak: kod mini PC na donjoj polici iznad stola, h=150'],'log',150,'liv'],
- [34,392,3,['Рабочий угол: над столом, 3 розетки, h=90','Radni kutak: iznad stola, 3 utičnice, h=90'],'log',90,'liv'],
- [186,392,3,['Рабочий угол: над столом, 3 розетки, h=90','Radni kutak: iznad stola, 3 utičnice, h=90'],'log',90,'liv'],
-[28,542,1,['Рабочий угол: база робота-пылесоса под комодом, h=8','Radni kutak: baza robot usisivača ispod komode, h=8'],'log',8,'liv'],
- [28,516,2,['Рабочий угол: над мини-комодом, h=70','Radni kutak: iznad mini komode, h=70'],'log',70,'liv'],
+ [118,372,2,['Бывшая лоджия: у мини-ПК на нижней полке над столом, h=150','Bivša lođa: kod mini PC na donjoj polici iznad stola, h=150'],'log',150,'liv'],
+ [34,392,3,['Бывшая лоджия: над столом, 3 розетки, h=90','Bivša lođa: iznad stola, 3 utičnice, h=90'],'log',90,'liv'],
+ [186,392,3,['Бывшая лоджия: над столом, 3 розетки, h=90','Bivša lođa: iznad stola, 3 utičnice, h=90'],'log',90,'liv'],
+[28,542,1,['Бывшая лоджия: база робота-пылесоса под комодом, h=8','Bivša lođa: baza robot usisivača ispod komode, h=8'],'log',8,'liv'],
+ [28,516,2,['Бывшая лоджия: над мини-комодом, h=70','Bivša lođa: iznad mini komode, h=70'],'log',70,'liv'],
  [257,690,2,['Спальня: над изголовьем со стороны шкафа, h=100','Spavaća: iznad uzglavlja sa strane ormana, h=100'],'bed',100,'bed'],
  [257,842,2,['Спальня: над изголовьем со стороны окна, h=100','Spavaća: iznad uzglavlja sa strane prozora, h=100'],'bed',100,'bed'],
  [24,806,2,['Спальня: у откидного столика','Spavaća: kod sklopivog stočića'],'bed',90,'bed'],
@@ -634,7 +612,7 @@ const SW=[
  [655,8,['У входной двери: прихожая + коридор','Kod ulaznih vrata: predsoblje + hodnik']],
  [536,165,['Из прихожей в комнату: люстра гостиной, свет над столом','Iz predsoblja u sobu: luster dnevne sobe, svetlo iznad stola']],
  [625,572,['Кухня: потолочный свет и LED-подсветка','Kuhinja: plafonsko svetlo i LED traka']],
- [196,398,['Рабочий угол, у стола (проходной)','Radni kutak, kod stola (naizmenični)']],
+ [196,398,['Бывшая лоджия, у стола (проходной)','Bivša lođa, kod stola (naizmenični)']],
  [218,676,['Спальня у двери (проходной)','Spavaća kod vrata (naizmenični)']],
  [257,716,['Спальня у изголовья (проходной)','Spavaća kod uzglavlja (naizmenični)']],
  [545,676,['Детская у двери, h=90 см (доступно ребёнку)','Dečja kod vrata, h=90 cm (dostupno detetu)']],
@@ -665,7 +643,7 @@ const WATER=[
 ];
 const LIGHT=[
  [240,180,['Люстра гостиной','Luster dnevne sobe']],[420,330,['Свет над обеденным столом','Svetlo iznad trpezarijskog stola']],[600,420,['Кухня: потолок + LED под шкафами','Kuhinja: plafon + LED ispod elemenata']],
- [615,75,['Прихожая','Predsoblje']],[350,620,['Коридор','Hodnik']],[125,455,['Рабочий угол','Radni kutak']],[138,730,['Спальня','Spavaća']],[584,730,['Детская','Dečja']],[360,760,['Ванная IP44','Kupatilo IP44']],
+ [615,75,['Прихожая','Predsoblje']],[350,620,['Коридор','Hodnik']],[125,455,['Бывшая лоджия','Bivša lođa']],[138,730,['Спальня','Spavaća']],[584,730,['Детская','Dečja']],[360,760,['Ванная IP44','Kupatilo IP44']],
 ];
 
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); parent&&parent.appendChild(e); return e}
@@ -704,13 +682,13 @@ function drawPlan(){
   Door('M375 684 A70 70 0 0 1 305 754 L305 684');
   const L=(x,y,t,s)=>{const e=el('text',{x,y,'font-size':s||16,fill:muted,'text-anchor':'middle','font-weight':600},g0); e.textContent=P(t)};
   L(240,120,['Гостиная','Dnevna soba']); L(330,460,['Столовая','Trpezarija']); L(600,250,['Кухня','Kuhinja']); L(615,40,['Прихожая','Predsoblje'],13);
-  L(160,516,['Рабочий угол','Radni kutak'],11); L(90,662,['Спальня 7,1 м²','Spavaća 7,1 m²'],13); L(584,860,['Детская 5,8 м²','Dečja 5,8 m²']);
+  L(160,516,['Бывшая лоджия','Bivša lođa'],11); L(90,662,['Спальня 7,1 м²','Spavaća 7,1 m²'],13); L(584,860,['Детская 5,8 м²','Dečja 5,8 m²']);
   L(350,625,['Коридор','Hodnik'],12); L(335,785,['Ванная 3,2 м²','Kupatilo 3,2 m²'],11); L(493,90,['шахта','šaht'],11); L(460,860,['стояк','vertikala'],10);
 
   const layer=id=>{const g=el('g',{id:'L-'+id},svg); g.style.display=(S.layers[id]===undefined?LAYERS.find(l=>l[0]===id)[2]:S.layers[id])?'':'none'; return g};
 
   const gfl=layer('floor');
-  el('path',{d:'M543 0 L690 0 L690 563 L455 563 L455 463 L590 463 L590 153 L543 153 Z',fill:'#b49a7e','fill-opacity':.45,stroke:'#8f7a64','stroke-width':1.5,'stroke-dasharray':'6 3'},gfl);
+  el('path',{d:'M543 0 L690 0 L690 563 L317 563 L317 463 L590 463 L590 153 L543 153 Z',fill:'#b49a7e','fill-opacity':.45,stroke:'#8f7a64','stroke-width':1.5,'stroke-dasharray':'6 3'},gfl);
   {const e=el('text',{x:640,y:280,'font-size':10,fill:css('--furn-ink'),'text-anchor':'middle',transform:'rotate(90 640 280)'},gfl); e.textContent=P(['плитка GPT 1003 60×120','pločice GPT 1003 60×120'])}
   {const e=el('text',{x:150,y:250,'font-size':10,fill:muted,'text-anchor':'middle'},gfl); e.textContent=P(['ламинат 2848, 12 мм — везде, кроме плитки','laminat 2848, 12 mm — svuda osim pločica'])}
   const gf=layer('furn');
@@ -730,7 +708,6 @@ function drawPlan(){
   F(368,503,62,60,['ПММ 60','MSS 60']);
   el('rect',{x:632,y:403.5,width:56,height:60,fill:'none',stroke:css('--spec'),'stroke-width':1.5,'stroke-dasharray':'5 3'},gf);
   el('path',{d:'M368 500 L627 500 L627 364',fill:'none',stroke:css('--light'),'stroke-width':2,'stroke-dasharray':'2 4'},gf);
-  F(20,508,50,50,['комод+робот','komoda+robot']);
   el('line',{x1:50,y1:544,x2:150,y2:544,stroke:ink,'stroke-width':3},gf); FT(110,538,['турник','vratilo'],9); F(125,536,70,14,'',{fill:'none','stroke-dasharray':'3 2'});
   FT(160,530,['радиатор (перенос летом)','radijator (premeštanje leti)'],9);
   F(15,579,130,60,['шкаф 130×60','orman 130×60']); F(56,684,208,166,['Кровать 160×200','Krevet 160×200']); F(258,684,6,166,'');
@@ -858,7 +835,7 @@ const SK_LINES=[
  ['bed','#3f9142',['Спальня и детская','Spavaća i dečja soba'],['3×2,5 мм², 16 А + УЗО 30 мА','3×2,5 mm², 16 A + FID 30 mA']],
  ['hall','#a0782c',['Прихожая, коридор, роутер, зеркало в ванной','Predsoblje, hodnik, ruter, ogledalo u kupatilu'],['3×2,5 мм², 16 А + УЗО 30 мА','3×2,5 mm², 16 A + FID 30 mA']],
 ];
-const SK_ROOMS=[['big',['Гостиная и столовая','Dnevna soba i trpezarija']],['log',['Рабочий угол','Radni kutak']],['kit',['Кухня','Kuhinja']],['entry',['Прихожая','Predsoblje']],['cor',['Коридор','Hodnik']],['bed',['Спальня','Spavaća']],['kid',['Детская','Dečja']],['bath',['Ванная','Kupatilo']]];
+const SK_ROOMS=[['big',['Гостиная и столовая','Dnevna soba i trpezarija']],['log',['Бывшая лоджия','Bivša lođa']],['kit',['Кухня','Kuhinja']],['entry',['Прихожая','Predsoblje']],['cor',['Коридор','Hodnik']],['bed',['Спальня','Spavaća']],['kid',['Детская','Dečja']],['bath',['Ванная','Kupatilo']]];
 function skPoints(){
   const pts=SOCK.map(([x,y,c,l,r,h,g])=>({x,y,c,l,r,h,g,k:'s'}));
   // power points from SPEC: induction, oven, hood (socket inside the wall cabinet)

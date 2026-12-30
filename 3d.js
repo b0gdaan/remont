@@ -77,7 +77,7 @@ else{g.position.set(x1,0,z);Bp(g,-w,0,y0,y1,0,2,OAK);Bp(g,-w+4,-w+5.4,hy[0],hy[1
 function doorB(z0,z1,y0,y1,x,side,up){const g=new THREE.Group(),w=z1-z0,hy=up?[y0+5,y0+17]:[y1-17,y1-5];
 if(side==='z0'){g.position.set(x,0,z0);Bp(g,0,2,y0,y1,0,w,OAK);Bp(g,2,3.4,hy[0],hy[1],w-5.4,w-4,DARK);hinged.push([g,1.5]);}
 else{g.position.set(x,0,z1);Bp(g,0,2,y0,y1,-w,0,OAK);Bp(g,2,3.4,hy[0],hy[1],-w+4,-w+5.4,DARK);hinged.push([g,-1.5]);}s.add(g);}
-const WALL=0xe9e6e0,FLOOR=0xcbc3b4,OAK=0xf3efe4,CARC=0xe9e7e2,TOP=0x4b3123,CUT=0x6a4632,DARK=0xc9a04a,STEEL=0xb8bcc1,PL=0x6d5a48,WHITE=0xfafafa,DUCT=0xc4c8cc;
+const WALL=0xe9e6e0,FLOOR=0xcbc3b4,OAK=0x7f8a72,CARC=0xe9e7e2,TOP=0xe8e4dc,CUT=0xdcd6ca,DARK=0xd4a72c,STEEL=0xb8bcc1,PL=0x77826b,WHITE=0xfafafa,DUCT=0xc4c8cc;
 const UB=152.8,UT=252.8; // верхние шкафы 100 см, до потолка (258)
 B(-4,360,0,262,-4,0,WALL,false);B(-4,0,0,262,0,290,WALL,false);B(-4,360,-2,0,-4,290,FLOOR,false);
 // Плитка на стену PS604 White Structure Glossy 30x60 (белый глянец, рельеф «кирпичики»), горизонтально
@@ -153,9 +153,9 @@ B(1,37,UB+45,UB+46.6,HZ0+2,HZ1-2,CARC);
 B(4,14,UB+46.6,UB+68,HZ0+6,HZ0+16,0xe0b25a);B(4,12,UB+46.6,UB+62,HZ1-18,HZ1-10,0x8fb3c9);
 const hd=new THREE.Group();hd.position.set(38,0,HZ1-0.4);s.add(hd);
 Bp(hd,-1,1,UB+0.4,UT-0.4,-59.2,0,OAK);Bp(hd,1,2.4,UB+5,UB+17,-55.2,-53.8,DARK);
-// Филёнчатые фасады в стиле BODBYN: внутренняя панель с рамкой ~6 см
+// Филёнчатые фасады AXSTAD: внутренняя панель с рамкой ~6 см
 (function(){const ms=[];s.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHex()===OAK)ms.push(o);});
-const pm=new THREE.MeshLambertMaterial({color:0xe9e3d4});
+const pm=new THREE.MeshLambertMaterial({color:0x737e67});
 ms.forEach(m=>{const g=m.geometry.parameters;if(!g)return;const d=[g.width,g.height,g.depth];const th=Math.min(...d);if(th>2.6)return;
 const ax=d.indexOf(th);const o=d.filter((_,i)=>i!==ax);if(Math.min(...o)<15)return;
 const sz=d.map((v,i)=>i===ax?v+0.8:Math.max(v-12,3));
@@ -199,53 +199,53 @@ const e=new THREE.LineSegments(new THREE.EdgesGeometry(pg),lm);e.position.copy(m
   }
   build();
   const FIN=[
-    [['Фасады белые филёнчатые BODBYN, ручки цвета латуни, столешница тёмный орех PINNARP (шпон). Ламинат под тёмное дерево дешевле на ~80 тыс. RSD','Fronte bele sa ramom BODBYN, ručke boje mesinga, radna ploča tamni orah PINNARP (furnir). Laminat u boji tamnog drveta je jeftiniji za ~80.000 RSD'],''],
+    [['Фасады AXSTAD серо-зелёные (sivozelena) с филёнкой, ручки золотые, столешница светлая, почти белая (как в шоуруме IKEA)','Fronte AXSTAD sivozelene sa ramom, ručke zlatne, radna ploča svetla, skoro bela (kao u IKEA izložbenom prostoru)'],''],
     [['Стены у столешницы: плитка PS604 White Structure Glossy 30 × 60, белый глянец с рельефом, горизонтально; Interprom 2 150 RSD/м², коробка 1,25 м² = 2 688 RSD; на ~3,2 м² 3 коробки','Zid iznad radne ploče: pločice PS604 White Structure Glossy 30 × 60, bela sjajna sa reljefom, horizontalno; Interprom 2.150 RSD/m², paket 1,25 m² = 2.688 RSD; za ~3,2 m² 3 paketa'],'~8 100 RSD'],
-    [['Пол кухни и прихожей: GPT 1003 Light Brown Mat 60 × 120, та же плитка, что в ванной, 2 495 RSD/м²; от входной двери по кухне и буквой Г до вывода воды под мойкой (план на сайте)','Pod kuhinje i predsoblja: GPT 1003 Light Brown Mat 60 × 120, iste pločice kao u kupatilu, 2.495 RSD/m²; od ulaznih vrata kroz kuhinju i u obliku slova G do izvoda vode ispod sudopere (plan na sajtu)'],'14 271 RSD'],
+    [['Пол кухни и прихожей: GPT 1003 Light Brown Mat 60 × 120, та же плитка, что в ванной, 2 495 RSD/м²; от входной двери по кухне и буквой Г под всеми шкафами до конца стены с мойкой, ~8,9 м², 7 упаковок по 1,43 м²','Pod kuhinje i predsoblja: GPT 1003 Light Brown Mat 60 × 120, iste pločice kao u kupatilu, 2.495 RSD/m²; od ulaznih vrata kroz kuhinju i u obliku slova G ispod svih elemenata do kraja zida sa sudoperom, ~8,9 m², 7 paketa po 1,43 m²'],'~25 000 RSD'],
     [['На границе плитки и ламината нужен порог-профиль: плитка с клеем и ламинат 12 мм выходят по-разному','Na prelazu pločica i laminata treba prelazna lajsna: pločice sa lepkom i laminat 12 mm nisu iste visine'],''],
   ];
   const IU={"ug": "https://www.ikea.com/rs/sr/p/metod-ugaoni-podni-element-bela-40596753/", "vr": "https://www.ikea.com/rs/sr/p/bodbyn-vrata-prljavobela-50205481/", "pmm": "https://www.ikea.com/rs/sr/p/metod-1-front-za-masinu-za-sude-bodbyn-prljavobela-s49530084/", "rer": "https://www.ikea.com/rs/sr/p/metod-maximera-donji-kuh-el-za-ugr-rernu-s-fiokom-bela-bodbyn-prljavobela-s39026867/", "nog": "https://www.ikea.com/rs/sr/p/metod-nogar-za-element-70556067/", "vis": "https://www.ikea.com/rs/sr/p/metod-visoki-element-bela-90212564/", "fio": "https://www.ikea.com/rs/sr/p/bodbyn-front-fioke-prljavobela-80208261/", "bok": "https://www.ikea.com/rs/sr/p/forbattra-bocna-ploca-prljavobela-50205725/", "zid": "https://www.ikea.com/rs/sr/p/metod-zidni-element-bela-20205538/", "ven": "https://www.ikea.com/rs/sr/p/bodbyn-profilisana-ukrasna-traka-prljavobela-80417759/", "pin": "https://www.ikea.com/rs/sr/cat/enhet-kuhinja-ka004/", "usl": "https://www.ikea.com/rs/sr/customer-service/services/kitchen-installation/"};
   const IKEA=[
    [['Нижние шкафы','Donji elementi'],[
     [['Стена с мойкой, угол','Zid sa sudoperom, ugao'],'METOD Ugaoni podni element, bela',IU.ug,'128×60×80',1,6700,'✓'],
-    [['Угол, дверца','Ugao, vrata'],'BODBYN Vrata, prljavobela',IU.vr,'60×80',1,3200,'✓'],
-    [['Добор 12 см у угла','Dopuna 12 cm kod ugla'],['FÖRBÄTTRA Bočna ploča, prljavobela, резка','FÖRBÄTTRA Bočna ploča, prljavobela, sečenje'],'','12×80',1,1500,'≈'],
-    [['Ящики у мойки','Fioke kod sudopere'],['METOD/MAXIMERA podni ormarić, 2 fioke + фасады BODBYN','METOD/MAXIMERA podni ormarić, 2 fioke + fronte BODBYN'],'','40',1,12800,'≈'],
-    [['Под мойку','Ispod sudopere'],'METOD element za sudoperu + 2 vrata BODBYN 40×80','','80',1,11500,'≈'],
-    [['Посудомойка','Mašina za sudove'],'METOD 1 front za mašinu za suđe, Bodbyn prljavobela',IU.pmm,'60',1,6200,'✓'],
-    [['Торец у посудомойки','Bočna strana kod mašine za sudove'],'FÖRBÄTTRA Bočna ploča, prljavobela','','62×80',1,2800,'≈'],
+    [['Угол, дверца','Ugao, vrata'],'AXSTAD Vrata, sivozelena','','60×80',1,3200,'✓'],
+    [['Добор 12 см у угла','Dopuna 12 cm kod ugla'],['FÖRBÄTTRA Bočna ploča, u boji AXSTAD, резка','FÖRBÄTTRA Bočna ploča, u boji AXSTAD, sečenje'],'','12×80',1,1500,'≈'],
+    [['Ящики у мойки','Fioke kod sudopere'],['METOD/MAXIMERA podni ormarić, 2 fioke + фасады AXSTAD','METOD/MAXIMERA podni ormarić, 2 fioke + fronte AXSTAD'],'','40',1,12800,'≈'],
+    [['Под мойку','Ispod sudopere'],'METOD element za sudoperu + 2 vrata AXSTAD 40×80','','80',1,11500,'≈'],
+    [['Посудомойка','Mašina za sudove'],'METOD 1 front za mašinu za suđe, AXSTAD sivozelena','','60',1,6200,'✓'],
+    [['Торец у посудомойки','Bočna strana kod mašine za sudove'],'FÖRBÄTTRA Bočna ploča, u boji AXSTAD','','62×80',1,2800,'≈'],
     [['Добор 7,5 у угла (стена с плитой)','Dopuna 7,5 kod ugla (zid sa šporetom)'],['FÖRBÄTTRA, резка','FÖRBÄTTRA, sečenje'],'','7,5×80',1,1000,'≈'],
-    [['Выдвижная 30 у плиты','Izvlačni 30 kod ploče'],['METOD 30×60×80 + выдвижная корзина + BODBYN 30×80','METOD 30×60×80 + izvlačna korpa + BODBYN 30×80'],'','30',1,9500,'≈'],
-    [['Под индукцию и духовку','Ispod indukcione ploče i rerne'],'METOD/MAXIMERA Donji kuh el za ugr rernu s fiokom, bela/Bodbyn prljavobela',IU.rer,'60×60',1,11385,'✓'],
-    [['Ящики у холодильника','Fioke kod frižidera'],['METOD/MAXIMERA podni ormarić, 2 fioke + фасады BODBYN','METOD/MAXIMERA podni ormarić, 2 fioke + fronte BODBYN'],'','40',1,12800,'≈'],
+    [['Выдвижная 30 у плиты','Izvlačni 30 kod ploče'],['METOD 30×60×80 + выдвижная корзина + AXSTAD 30×80','METOD 30×60×80 + izvlačna korpa + AXSTAD 30×80'],'','30',1,9500,'≈'],
+    [['Под индукцию и духовку','Ispod indukcione ploče i rerne'],'METOD/MAXIMERA Donji kuh el za ugr rernu s fiokom, bela + AXSTAD sivozelena','','60×60',1,11385,'✓'],
+    [['Ящики у холодильника','Fioke kod frižidera'],['METOD/MAXIMERA podni ormarić, 2 fioke + фасады AXSTAD','METOD/MAXIMERA podni ormarić, 2 fioke + fronte AXSTAD'],'','40',1,12800,'≈'],
     [['Ножки','Nogice'],['METOD Nogar za element 8 cm (2 шт.)','METOD Nogar za element 8 cm (2 kom)'],IU.nog,'8',16,375,'✓'],
-    [['Цоколь','Postolje'],'Postolje prljavobela (BODBYN/FÖRBÄTTRA)','','220×8',3,2000,'≈']]],
+    [['Цоколь','Postolje'],'Postolje u boji AXSTAD','','220×8',3,2000,'≈']]],
    [['Высокий шкаф','Visoki element'],[
     [['Под холодильник','Za frižider'],'METOD Visoki element, bela',IU.vis,'60×60×220',1,8000,'✓'],
-    [['Фасад холодильника','Front frižidera'],'BODBYN Vrata, prljavobela','','60×140',1,5300,'≈'],
-    [['Фасад морозилки','Front zamrzivača'],'BODBYN Vrata, prljavobela',IU.vr,'60×80',1,3200,'✓'],
-    [['Над холодильником до потолка','Iznad frižidera do plafona'],['BODBYN Front fioke, prljavobela (как панель)','BODBYN Front fioke, prljavobela (kao panel)'],IU.fio,'60×20',1,1200,'✓'],
-    [['Боковая панель','Bočni panel'],'FÖRBÄTTRA Bočna ploča, prljavobela',IU.bok,'62×240',1,6500,'✓']]],
+    [['Фасад холодильника','Front frižidera'],'AXSTAD Vrata, sivozelena','','60×140',1,5300,'≈'],
+    [['Фасад морозилки','Front zamrzivača'],'AXSTAD Vrata, sivozelena','','60×80',1,3200,'✓'],
+    [['Над холодильником до потолка','Iznad frižidera do plafona'],['AXSTAD Front fioke, sivozelena (как панель)','AXSTAD Front fioke, sivozelena (kao panel)'],'','60×20',1,1200,'✓'],
+    [['Боковая панель','Bočni panel'],'FÖRBÄTTRA Bočna ploča, u boji AXSTAD','','62×240',1,6500,'✓']]],
    [['Верхние шкафы (до потолка, 100 см)','Gornji elementi (do plafona, 100 cm)'],[
-    [['Угловой','Ugaoni'],['Угловой навесной METOD 100 + BODBYN','Ugaoni zidni METOD 100 + BODBYN'],'','68×68×100',1,10000,'≈'],
-    [['Над угловым, 60','Iznad ugaonog, 60'],'METOD Zidni element 60×37×100 + BODBYN 60×100',IU.zid,'60×37×100',1,7000,'✓'],
-    [['Над ящиками, 40','Iznad fioka, 40'],'METOD 40×37×100 + BODBYN 40×100','','40×37×100',1,5700,'≈'],
-    [['Над мойкой, 2 × 40','Iznad sudopere, 2 × 40'],'METOD 40×37×100 + BODBYN 40×100','','40×37×100',2,5700,'≈'],
-    [['Над посудомойкой, 60','Iznad mašine za sudove, 60'],'METOD 60×37×100 + BODBYN 60×100','','60×37×100',1,7000,'≈'],
-    [['У угла (стена с плитой), 30','Kod ugla (zid sa šporetom), 30'],'METOD 30×37×100 + BODBYN 30×100','','30×37×100',1,5300,'≈'],
-    [['Над плитой, под вытяжку','Iznad ploče, za aspirator'],'METOD 60×37×100 + BODBYN 60×100','','60×37×100',1,7000,'≈'],
-    [['У холодильника, 40','Kod frižidera, 40'],'METOD 40×37×100 + BODBYN 40×100','','40×37×100',1,5700,'≈'],
-    [['Карниз под потолок','Venac do plafona'],'BODBYN Profilisana ukrasna traka, prljavobela',IU.ven,'221×6',3,2000,'✓'],
+    [['Угловой','Ugaoni'],['Угловой навесной METOD 100 + AXSTAD','Ugaoni zidni METOD 100 + AXSTAD'],'','68×68×100',1,10000,'≈'],
+    [['Над угловым, 60','Iznad ugaonog, 60'],'METOD Zidni element 60×37×100 + AXSTAD 60×100',IU.zid,'60×37×100',1,7000,'✓'],
+    [['Над ящиками, 40','Iznad fioka, 40'],'METOD 40×37×100 + AXSTAD 40×100','','40×37×100',1,5700,'≈'],
+    [['Над мойкой, 2 × 40','Iznad sudopere, 2 × 40'],'METOD 40×37×100 + AXSTAD 40×100','','40×37×100',2,5700,'≈'],
+    [['Над посудомойкой, 60','Iznad mašine za sudove, 60'],'METOD 60×37×100 + AXSTAD 60×100','','60×37×100',1,7000,'≈'],
+    [['У угла (стена с плитой), 30','Kod ugla (zid sa šporetom), 30'],'METOD 30×37×100 + AXSTAD 30×100','','30×37×100',1,5300,'≈'],
+    [['Над плитой, под вытяжку','Iznad ploče, za aspirator'],'METOD 60×37×100 + AXSTAD 60×100','','60×37×100',1,7000,'≈'],
+    [['У холодильника, 40','Kod frižidera, 40'],'METOD 40×37×100 + AXSTAD 40×100','','40×37×100',1,5700,'≈'],
+    [['Карниз под потолок','Venac do plafona'],['Карниз в цвет фасадов (проверить, есть ли у AXSTAD)','Venac u boji fronti (proveriti da li postoji za AXSTAD)'],'','221×6',3,2000,'✓'],
     [['Доборы 12 и 1,5 см','Dopune 12 i 1,5 cm'],['Završna lajsna / добор','Završna lajsna / dopuna'],'','',2,700,'≈']]],
    [['Фурнитура','Okovi'],[
     [['Полки','Police'],'UTRUSTA Polica, bela','','60/40/30',16,600,'≈'],
     [['Петли','Šarke'],['UTRUSTA Šarka (пары)','UTRUSTA Šarka (parovi)'],'','',15,500,'≈'],
-    [['Ручки латунь','Ručke, mesing'],['Ручки цвета латуни (BAGGANÄS или аналог)','Ručke boje mesinga (BAGGANÄS ili slično)'],'','',24,500,'≈']]],
+    [['Ручки золотые','Ručke, zlatne'],['Ручки золотого цвета (BAGGANÄS латунь или аналог)','Ručke zlatne boje (BAGGANÄS mesing ili slično)'],'','',24,500,'≈']]],
    [['Столешница и мойка','Radna ploča i sudopera'],[
-    [['Столешница тёмный орех','Radna ploča tamni orah'],'PINNARP Radna ploča, orah/furnir',IU.pin,'246×3,8',2,39999,'✓'],
-    [['Столешница тёмный орех','Radna ploča tamni orah'],'PINNARP Radna ploča, orah/furnir','','186×3,8',1,30000,'≈'],
+    [['Столешница светлая','Svetla radna ploča'],['Ламинированная столешница, светлая под камень (как в шоуруме, модель уточнить)','Laminatna radna ploča, svetla, imitacija kamena (kao u izložbenom prostoru, model proveriti)'],'','246×2,8',2,9000,'≈'],
+    [['Столешница светлая','Svetla radna ploča'],['Ламинированная столешница, светлая','Laminatna radna ploča, svetla'],'','186×2,8',1,7000,'≈'],
     [['Мойка','Sudopera'],'KILSVIKEN sudopera, kvarc','','',1,23199,'✓п'],
-    [['Смеситель (латунь, подобрать)','Slavina (mesing, izabrati)'],'SALLSJÖN slavina','','',1,12999,'✓п'],
+    [['Смеситель (золотой, подобрать)','Slavina (zlatna, izabrati)'],'SALLSJÖN slavina','','',1,12999,'✓п'],
     [['Сифон','Sifon'],'Sifon (IKEA)','','',1,2600,'✓п']]],
    [['Техника','Aparati'],[
     [['Посудомойка 60','Mašina za sudove 60'],'RÅGLANDA mašina za suđe (IKEA 500)','','60',1,64999,'✓п'],
@@ -261,10 +261,10 @@ const e=new THREE.LineSegments(new THREE.EdgesGeometry(pg),lm);e.position.copy(m
   ];
   return {v,ikea:IKEA,
     title:['Кухня — 3D','Kuhinja — 3D'],
-    sub:()=>VAR==='A'?tr(['Угловая кухня IKEA METOD по порядку работы холодильник → мойка → нарезка → плита. Холодильник в высоком шкафу в конце стены с мойкой, у прохода в коридор. Вытяжка UNDERVERK встроена в верхний шкаф над плитой (угольный фильтр, без гофры). Фасады белые, стены у столешницы PS604 White Structure Glossy 30 × 60, пол GPT 1003 Light Brown 60 × 120. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см: перед заказом нужен обмер, первой проверить стену с мойкой (раскладка занимает 344 см).',
-         'Ugaona IKEA METOD kuhinja po redosledu rada frižider → sudopera → seckanje → ploča. Frižider je u visokom elementu na kraju zida sa sudoperom, kod prolaza ka hodniku. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče (ugljeni filter, bez creva). Fronte bele, zid PS604 White Structure Glossy 30 × 60, pod GPT 1003 Light Brown 60 × 120. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm: pre porudžbine treba izmeriti, prvo zid sa sudoperom (raspored zauzima 344 cm).'])
-      :tr(['Угловая кухня IKEA METOD: мойка → нарезка → плита → холодильник. Холодильник в высоком шкафу в конце стены с плитой, у прихожей. Мойка остаётся на нынешнем месте у воды. Вытяжка UNDERVERK встроена в верхний шкаф над плитой. Дизайн по фото: белые филёнчатые фасады BODBYN, ручки цвета латуни, столешница тёмный орех PINNARP, верхние шкафы 100 см до потолка. Стены у столешницы PS604 White Structure Glossy 30 × 60, пол GPT 1003 Light Brown 60 × 120. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см, перед заказом нужен обмер.',
-         'Ugaona IKEA METOD kuhinja: sudopera → seckanje → ploča → frižider. Frižider je u visokom elementu na kraju zida sa šporetom, kod predsoblja. Sudopera ostaje na sadašnjem mestu kod vode. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče. Dizajn po fotografiji: bele fronte sa ramom BODBYN, ručke boje mesinga, radna ploča tamni orah PINNARP, gornji elementi 100 cm do plafona. Zid PS604 White Structure Glossy 30 × 60, pod GPT 1003 Light Brown 60 × 120. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm, pre porudžbine treba izmeriti.']),
+    sub:()=>VAR==='A'?tr(['Угловая кухня IKEA METOD по порядку работы холодильник → мойка → нарезка → плита. Холодильник в высоком шкафу в конце стены с мойкой, у прохода в коридор. Вытяжка UNDERVERK встроена в верхний шкаф над плитой (угольный фильтр, без гофры). Фасады AXSTAD серо-зелёные, ручки золотые, столешница светлая, стены у столешницы PS604 White Structure Glossy 30 × 60, пол GPT 1003 Light Brown 60 × 120. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см: перед заказом нужен обмер, первой проверить стену с мойкой (раскладка занимает 344 см).',
+         'Ugaona IKEA METOD kuhinja po redosledu rada frižider → sudopera → seckanje → ploča. Frižider je u visokom elementu na kraju zida sa sudoperom, kod prolaza ka hodniku. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče (ugljeni filter, bez creva). Fronte AXSTAD sivozelene, ručke zlatne, radna ploča svetla, zid PS604 White Structure Glossy 30 × 60, pod GPT 1003 Light Brown 60 × 120. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm: pre porudžbine treba izmeriti, prvo zid sa sudoperom (raspored zauzima 344 cm).'])
+      :tr(['Угловая кухня IKEA METOD: мойка → нарезка → плита → холодильник. Холодильник в высоком шкафу в конце стены с плитой, у прихожей. Мойка остаётся на нынешнем месте у воды. Вытяжка UNDERVERK встроена в верхний шкаф над плитой. Дизайн по фото из IKEA: серо-зелёные филёнчатые фасады AXSTAD, золотые ручки, светлая столешница, верхние шкафы 100 см до потолка. Стены у столешницы PS604 White Structure Glossy 30 × 60, пол GPT 1003 Light Brown 60 × 120. Потолок 258 см. Размеры в сантиметрах, сняты с плана ±5 см, перед заказом нужен обмер.',
+         'Ugaona IKEA METOD kuhinja: sudopera → seckanje → ploča → frižider. Frižider je u visokom elementu na kraju zida sa šporetom, kod predsoblja. Sudopera ostaje na sadašnjem mestu kod vode. Aspirator UNDERVERK je ugrađen u gornji element iznad ploče. Dizajn po fotografiji iz IKEA: sivozelene fronte sa ramom AXSTAD, zlatne ručke, svetla radna ploča, gornji elementi 100 cm do plafona. Zid PS604 White Structure Glossy 30 × 60, pod GPT 1003 Light Brown 60 × 120. Plafon 258 cm. Dimenzije su u centimetrima, uzete sa plana ±5 cm, pre porudžbine treba izmeriti.']),
     views:[[['Сбоку','Sa strane'],[0.12,1.3,660]],[['Угол','Ugao'],[0.95,1.1,700]],[['Спереди','Spreda'],[1.48,1.38,660]],[['Сверху','Odozgo'],[0.75,0.28,760]]],
     toggles:[
       [['Открыть шкаф с вытяжкой','Otvori element sa aspiratorom'],['Закрыть шкаф с вытяжкой','Zatvori element sa aspiratorom'],()=>st.hood,x=>{st.hood=x;apply()}],
@@ -272,7 +272,7 @@ const e=new THREE.LineSegments(new THREE.EdgesGeometry(pg),lm);e.position.copy(m
       [['Открыть холодильник','Otvori frižider'],['Закрыть холодильник','Zatvori frižider'],()=>st.fridge,x=>{st.fridge=x;apply()}],
       [['Открыть все дверцы','Otvori sva vrata'],['Закрыть все дверцы','Zatvori sva vrata'],()=>st.all,x=>{st.all=st.hood=st.fridge=st.dw=x;apply()}],
     ],
-    legend:[['#f3efe4',['Фасады белые филёнчатые BODBYN','Bele fronte sa ramom BODBYN']],['#c9a04a',['Ручки цвета латуни','Ručke boje mesinga']],['#4b3123',['Столешница тёмный орех PINNARP','Radna ploča tamni orah PINNARP']],['#6a4632',['Зона нарезки','Zona za seckanje']],['#f4f4f2',['Стена PS604 White Structure Glossy 30 × 60','Zid PS604 White Structure Glossy 30 × 60']],['#b49a7e',['Пол GPT 1003 Light Brown 60 × 120','Pod GPT 1003 Light Brown 60 × 120']],['#b8bcc1',['Встроенная вытяжка (снизу видна только панель)','Ugrađeni aspirator (odozdo se vidi samo panel)']],['#1c1c1c',['Духовка','Rerna']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#7f8a72',['Фасады AXSTAD серо-зелёные','Fronte AXSTAD sivozelene']],['#d4a72c',['Ручки золотые','Zlatne ručke']],['#e8e4dc',['Столешница светлая','Svetla radna ploča']],['#f4f4f2',['Стена PS604 White Structure Glossy 30 × 60','Zid PS604 White Structure Glossy 30 × 60']],['#9f8a74',['Пол GPT 1003 Light Brown 60 × 120','Pod GPT 1003 Light Brown 60 × 120']],['#b8bcc1',['Встроенная вытяжка (снизу видна только панель)','Ugrađeni aspirator (odozdo se vidi samo panel)']],['#1c1c1c',['Духовка','Rerna']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     rows:()=>(VAR==='A'?[
       [['Стена с мойкой, низ (от угла к проходу): угловой 128 (дверца 60) · добор 12 · посудомойка 60 · мойка 80 (центр ~240 от угла) · панель 1,8 · пенал с холодильником 60 · панель 1,8','Zid sa sudoperom, dole (od ugla ka prolazu): ugaoni 128 (vrata 60) · dopuna 12 · mašina za sudove 60 · sudopera 80 (centar ~240 od ugla) · panel 1,8 · visoki element sa frižiderom 60 · panel 1,8'],'344'],
       [['Стена с плитой, низ (от угла к прихожей): угол 62 · добор 7,5 · выдвижной 30 · плита с духовкой 60 · ящики 40 · ящики 60 · панель 2 (стена 266)','Zid sa šporetom, dole (od ugla ka predsoblju): ugao 62 · dopuna 7,5 · izvlačni 30 · ploča sa rernom 60 · fioke 40 · fioke 60 · panel 2 (zid 266)'],'261,5'],
@@ -288,7 +288,7 @@ const e=new THREE.LineSegments(new THREE.EdgesGeometry(pg),lm);e.position.copy(m
     ]).concat([
       [['Высота столешницы (80 шкаф + 8 ножки + 3,8 столешница)','Visina radne ploče (80 element + 8 nogice + 3,8 ploča)'],'~92'],
       [['Фартук от столешницы до низа верхних шкафов','Zaštita zida od radne ploče do dna gornjih elemenata'],'61'],
-      [['Верхние шкафы до потолка: высота 100, глубина 37, низ / верх (сверху карниз BODBYN)','Gornji elementi do plafona: visina 100, dubina 37, dno / vrh (gore venac BODBYN)'],'153 / 253'],
+      [['Верхние шкафы до потолка: высота 100, глубина 37, низ / верх (сверху карниз в цвет фасадов)','Gornji elementi do plafona: visina 100, dubina 37, dno / vrh (gore venac u boji fronti)'],'153 / 253'],
       [['Вытяжка над варочной панелью (норма для индукции 50–65)','Aspirator iznad ploče za kuvanje (norma za indukciju 50–65)'],'~61'],
       [['Пенал с холодильником 228 + панель до потолка 25','Visoki element sa frižiderom 228 + panel do plafona 25'],'253'],
       [['Глубина: нижние шкафы 60, столешница','Dubina: donji elementi 60, radna ploča'],'63,5'],
@@ -659,9 +659,9 @@ function floorTex(base,line,tw,th,kind){
 function buildFlat(){
   const v=makeViewer({fov:42,light:[200,900,-300],tgt:[345,0,440],view:[1.5708,0.62,1250],lim:{ph:[0.02,1.5],rad:[350,3000]},labelH:26,aspect:1.15});
   const B=(...a)=>v.B(...a);
-  const WALL=0xe9e6e0,BATHF=0xd9d2c4,FURN=0xf1efe9,BEDC=0xb9a48a,GLASS=0x9fd0f0,KIT=0xf3efe4,TOP=0x4b3123,STEEL=0x9aa0a6,SOFA=0xd7d0c4;
+  const WALL=0xe9e6e0,BATHF=0xd9d2c4,FURN=0xf1efe9,BEDC=0xb9a48a,GLASS=0x9fd0f0,KIT=0x7f8a72,TOP=0xe8e4dc,STEEL=0x9aa0a6,SOFA=0xd7d0c4;
   const WALLS=[[-25,-25,740,25],[-25,884,740,25],[-25,-25,25,934],[690,-25,25,934],[474,0,38,171],[512,0,31,177],[630,152,60,25],[0,558,230,21],[317,563,373,16],[0,579,15,305],[223,669,82,15],[264,684,16,200],[375,669,162,15],[442,684,37,200],[0,351,20,207]];
-  const TILEZ=[[543,690,0,153],[590,690,153,463],[455,690,463,563]];
+  const TILEZ=[[543,690,0,153],[590,690,153,463],[317,690,463,563]];
   let full=false, furn=true;
   const lamT=floorTex('#dcbf95','#b89a70',138,19.3,'lam'), tilT=floorTex('#9f8a74','#7c6a58',120,60,'tile'), bthT=floorTex('#d9d2c4','#b9b2a4',60,120,'tile');
   function plane(x0,x1,z0,z1,tex,y){const t=tex.clone(); t.needsUpdate=true; t.repeat.set((x1-x0)/tex.userData.tw,(z1-z0)/tex.userData.th);
@@ -683,9 +683,9 @@ function buildFlat(){
       B(630,690,0,228,301,363,KIT); B(630,690,0,88,363,563,KIT); B(368,630,0,88,503,563,KIT);
       B(626.5,690,88,92,363,563,TOP); B(368,626.5,88,92,499.5,563,TOP);
       if(full){B(653,690,153,253,363,503,KIT); B(368,630,153,253,526,563,KIT);}
+      const bs=Math.min(H,153); if(bs>92){const psT=(w,h)=>{const c=document.createElement('canvas'); c.width=256; c.height=128; const x=c.getContext('2d'); x.fillStyle='#fbfbf8'; x.fillRect(0,0,256,128); x.strokeStyle='#b9b9b4'; x.lineWidth=4; x.strokeRect(2,2,252,124); const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(w/60,h/30); return t;}; const m1=B(688.5,690,92,bs,363,563,0xffffff,false), m2=B(368,690,92,bs,561.5,563,0xffffff,false); m1.material.map=psT(200,bs-92); m2.material.map=psT(322,bs-92); m1.material.needsUpdate=m2.material.needsUpdate=true;}
       B(445,495,92,93,513,551,STEEL,false); B(640,682,92,93,410,462,0x1c1c1c,false);
       // work corner by the window
-      B(20,70,12,70,508,558,FURN);
       // bedroom
       B(15,145,0,236,579,639,FURN); B(56,264,0,45,684,850,BEDC); B(64,256,45,55,690,844,0xf6f3ec); B(258,264,0,95,684,850,BEDC);
       // kids room
@@ -704,24 +704,25 @@ function buildFlat(){
     v.drawDims(); v.upd();
   }
   build();
-  const A={tile:7.56,under:2.62,bath:3.24,lam:44.3};
+  const A={tile:8.94,under:3.14,bath:3.24,lam:43.1};
   return {v,
     title:['Вся квартира — 3D с полом','Ceo stan — 3D sa podom'],
-    sub:()=>tr(['Перегородки лоджии больше нет, она стала частью большой комнаты; у окна остался только мини-комод с роботом-пылесосом под ним. Пол: ванная, а от входной двери прихожая и вся кухня (под всеми шкафами) плиткой GPT 1003 Light Brown 60 × 120, буквой Г до вывода воды у мойки; всё остальное ламинат Green laminati 2848, 12 мм. Стены и размеры по чертежу IDR. Электрика уже сделана, точки на вкладке «Розетки».',
-      'Pregrade lođe više nema, lođa je deo velike sobe; kod prozora je ostala samo mini komoda sa robot usisivačem ispod nje. Pod: kupatilo, a od ulaznih vrata predsoblje i cela kuhinja (ispod svih elemenata) pločicama GPT 1003 Light Brown 60 × 120, u obliku slova G do izvoda vode kod sudopere; sve ostalo laminat Green laminati 2848, 12 mm. Zidovi i mere po IDR crtežu. Struja je već gotova, tačke su na kartici „Utičnice”.']),
+    sub:()=>tr(['Перегородки лоджии больше нет, она стала частью большой комнаты; место бывшей лоджии теперь свободное. Пол: ванная, а от входной двери прихожая и вся кухня плиткой GPT 1003 Light Brown 60 × 120, буквой Г под всеми шкафами до конца стены с мойкой; всё остальное ламинат Green laminati 2848, 12 мм. Стены и размеры по чертежу IDR. Электрика уже сделана, точки на вкладке «Розетки».',
+      'Pregrade lođe više nema, lođa je deo velike sobe; mesto bivše lođe je sada slobodno. Pod: kupatilo, a od ulaznih vrata predsoblje i cela kuhinja pločicama GPT 1003 Light Brown 60 × 120, u obliku slova G ispod svih elemenata do kraja zida sa sudoperom; sve ostalo laminat Green laminati 2848, 12 mm. Zidovi i mere po IDR crtežu. Struja je već gotova, tačke su na kartici „Utičnice”.']),
     checks:()=>[
-      [[`Плитка кладётся под всеми кухонными шкафами: зона прихожей и кухни ${fmt(A.tile)} м², с подрезкой ~${fmt(A.tile*1.1)} м² = 12 плит 60 × 120. Купленные 5,72 м² уходят на пол ванной, эти 12 плит нужно докупить (~21 000 дин.).`,`Pločice idu ispod svih kuhinjskih elemenata: zona predsoblja i kuhinje ${fmt(A.tile)} m², sa sečenjem ~${fmt(A.tile*1.1)} m² = 12 ploča 60 × 120. Kupljenih 5,72 m² ide na pod kupatila, tih 12 ploča treba dokupiti (~21.000 din.).`],'warn'],
+      [[`Плитка кладётся под всеми кухонными шкафами до конца стены с мойкой: прихожая и кухня ${fmt(A.tile)} м², с подрезкой ~${fmt(A.tile*1.1)} м² = 7 упаковок по 1,43 м² (14 плит 60 × 120), ~25 000 дин. 5,72 м² по накладной уходят на пол ванной, эту плитку нужно купить отдельно.`,`Pločice idu ispod svih kuhinjskih elemenata do kraja zida sa sudoperom: predsoblje i kuhinja ${fmt(A.tile)} m², sa sečenjem ~${fmt(A.tile*1.1)} m² = 7 paketa po 1,43 m² (14 ploča 60 × 120), ~25.000 din. 5,72 m² sa otpremnice ide na pod kupatila, ove pločice treba kupiti posebno.`],'warn'],
+      [['Стена между столешницей и верхними шкафами: белая PS604 30 × 60 (в низком режиме видна полоска над столешницей, полностью при стенах в полную высоту).','Zid između radne ploče i gornjih elemenata: bele PS604 30 × 60 (u niskom prikazu vidi se traka iznad radne ploče, cela kod zidova pune visine).'],'ok'],
       [['Граница плитки и ламината проходит по прямым линиям, на стыке нужен порог-профиль. Границу буквой Г у мойки проверить по месту, где обработан пол.','Prelaz pločica i laminata ide pravim linijama, na spoju treba prelazna lajsna. Granicu u obliku slova G kod sudopere proveriti na licu mesta.'],'ok'],
     ],
     views:[[['Сверху','Odozgo'],[1.5708,0.02,1450]],[['Как на плане','Kao na planu'],[1.5708,0.62,1250]],[['От входа','Od ulaza'],[-0.75,0.95,1050]],[['От окна','Od prozora'],[3.6,0.9,1100]]],
     toggles:[[['Стены в полную высоту','Zidovi pune visine'],['Стены низкие','Niski zidovi'],()=>full,x=>{full=x;build()}],[['Показать мебель','Prikaži nameštaj'],['Скрыть мебель','Sakrij nameštaj'],()=>furn,x=>{furn=x;build()}]],
-    legend:[['#9f8a74',['Плитка GPT 1003 Light Brown 60 × 120: ванная, прихожая, кухня','Pločice GPT 1003 Light Brown 60 × 120: kupatilo, predsoblje, kuhinja']],['#dcbf95',['Ламинат Green laminati 2848, 12 мм, AC6','Laminat Green laminati 2848, 12 mm, AC6']],['#f3efe4',['Кухня IKEA','IKEA kuhinja']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
+    legend:[['#9f8a74',['Плитка GPT 1003 Light Brown 60 × 120: ванная, прихожая, кухня','Pločice GPT 1003 Light Brown 60 × 120: kupatilo, predsoblje, kuhinja']],['#dcbf95',['Ламинат Green laminati 2848, 12 мм, AC6','Laminat Green laminati 2848, 12 mm, AC6']],['#7f8a72',['Кухня IKEA: фасады AXSTAD серо-зелёные, светлая столешница','IKEA kuhinja: fronte AXSTAD sivozelene, svetla radna ploča']],['#f7f7f5',['Стена у столешницы PS604 30 × 60','Zid iznad radne ploče PS604 30 × 60']],['#c0392b',['Размеры, см','Dimenzije, cm']]],
     head:[['Площади пола','Površine poda'],['Что','Šta'],['м²','m²']],
     rows:()=>[
       [['Плитка GPT 1003: прихожая + кухня буквой Г','Pločice GPT 1003: predsoblje + kuhinja u obliku slova G'],fmt(A.tile)],
       [['из них под шкафами кухни (плитка там тоже)','od toga ispod kuhinjskih elemenata (i tu pločice)'],fmt(A.under)],
-      [['Докупить для прихожей и кухни, с подрезкой (12 плит)','Dokupiti za predsoblje i kuhinju, sa sečenjem (12 ploča)'],fmt(A.tile*1.1)],
-      [['Ванная, та же плитка (куплено 5,72)','Kupatilo, iste pločice (kupljeno 5,72)'],fmt(A.bath)],
+      [['Купить для прихожей и кухни, с подрезкой: 7 упаковок по 1,43','Kupiti za predsoblje i kuhinju, sa sečenjem: 7 paketa po 1,43'],fmt(A.tile*1.1)+' → 10,01'],
+      [['Ванная, та же плитка (по накладной 5,72)','Kupatilo, iste pločice (po otpremnici 5,72)'],fmt(A.bath)],
       [['Ламинат (всё остальное), без запаса','Laminat (sve ostalo), bez rezerve'],'~'+fmt(A.lam)],
       [['Ламинат с запасом 6%','Laminat sa rezervom 6%'],'~'+fmt(A.lam*1.06)],
     ],
@@ -734,8 +735,8 @@ function ikeaHTML(G){
   const T=x=>Array.isArray(x)?tr(x):x;
   const mk=x=>x==='✓п'?'✓'+(sr?'p':'п'):x;
   let all=0,app=0,h='<h3>'+tr(['Элементы IKEA с ценами','IKEA elementi sa cenama'])+'</h3>'+
-   '<p class="small muted">'+tr(['Цены с ikea.rs, декабрь 2026, в RSD. Плитка PS604 на стену и пол GPT 1003 не из IKEA и в сумму не входят. ✓ — цена прочитана на ikea.rs; ✓п — цена из плана кухни 08.12; ≈ — оценка (размера или цены на сайте нет, BODBYN считали как VEDDINGE × 1,3). Позиции с ≈ уточнить в планировщике IKEA.',
-     'Cene sa ikea.rs, decembar 2026, u RSD. Pločice PS604 za zid i pod GPT 1003 nisu iz IKEA i nisu u zbiru. ✓ — cena pročitana na ikea.rs; ✓p — cena iz plana kuhinje 08.12; ≈ — procena (dimenzija ili cena nije na sajtu, BODBYN je računat kao VEDDINGE × 1,3). Stavke sa ≈ proveriti u IKEA planeru.'])+'</p>';
+   '<p class="small muted">'+tr(['Цены с ikea.rs, декабрь 2026, в RSD. Плитка PS604 на стену и пол GPT 1003 не из IKEA и в сумму не входят. Фасады теперь AXSTAD: цены пока посчитаны по BODBYN, поэтому со знаком ≈. ✓ — цена прочитана на ikea.rs; ✓п — цена из плана кухни 08.12; ≈ — оценка (размера или цены на сайте нет, BODBYN считали как VEDDINGE × 1,3). Позиции с ≈ уточнить в планировщике IKEA.',
+     'Cene sa ikea.rs, decembar 2026, u RSD. Pločice PS604 za zid i pod GPT 1003 nisu iz IKEA i nisu u zbiru. Fronte su sada AXSTAD: cene su za sada računate po BODBYN, zato sa ≈. ✓ — cena pročitana na ikea.rs; ✓p — cena iz plana kuhinje 08.12; ≈ — procena (dimenzija ili cena nije na sajtu, BODBYN je računat kao VEDDINGE × 1,3). Stavke sa ≈ proveriti u IKEA planeru.'])+'</p>';
   G.forEach(([g,items],gi)=>{let sum=0;
     h+='<h4>'+tr(g)+'</h4><table class="c small"><tr><th>'+tr(['Где · название IKEA','Gde · IKEA naziv'])+'</th><th class="r">'+tr(['Шт × цена','Kom × cena'])+'</th><th class="r">'+tr(['Сумма','Iznos'])+'</th><th></th></tr>';
     items.forEach(([w,nm,url,sz,q,pr,m])=>{const s=q*pr; sum+=s; const t=T(nm);
@@ -745,8 +746,8 @@ function ikeaHTML(G){
   const eur=x=>n(Math.round(x/117));
   h+='<p class="ikea-sum"><b>'+tr(['Всего','Ukupno'])+': ~'+n(all)+' RSD</b> (≈ '+eur(all)+' €)</p><ul class="small">'+
    '<li>'+tr(['Без техники (мебель, столешница, мойка, монтаж)','Bez aparata (nameštaj, radna ploča, sudopera, montaža)'])+': ~'+n(all-app)+' RSD (≈ '+eur(all-app)+' €)</li>'+
-   '<li>'+tr(['Не входит: плитка фартука (~9 700) и пола (~24 000), электрика, подключение воды и слива.','Nije uračunato: pločice zaštite zida (~9.700) i poda (~24.000), struja, priključak vode i odvoda.'])+'</li>'+
-   '<li>'+tr(['Самое дорогое в отделке: столешница из шпона ореха (~110 тыс.). Ламинат под тёмное дерево сэкономит ~80 тыс.','Najskuplje u završnoj obradi: radna ploča od furnira oraha (~110.000). Laminat u boji tamnog drveta štedi ~80.000.'])+'</li>'+
+   '<li>'+tr(['Не входит: плитка на стену PS604 (~8 100) и пол GPT 1003 (~25 000), электрика, подключение воды и слива.','Nije uračunato: pločice PS604 za zid (~8.100) i pod GPT 1003 (~25.000), struja, priključak vode i odvoda.'])+'</li>'+
+   '<li>'+tr(['Фасады AXSTAD и светлую столешницу пересчитать в планировщике IKEA: здесь пока оценка.','Fronte AXSTAD i svetlu radnu ploču preračunati u IKEA planeru: ovde je za sada procena.'])+'</li>'+
    '<li>'+tr(['Точный список даст планировщик IKEA (бесплатно в магазине или онлайн).','Tačan spisak daje IKEA planer (besplatno u robnoj kući ili onlajn).'])+'</li></ul>';
   return h;
 }
@@ -785,7 +786,7 @@ function start(){
   const root=document.getElementById('m3d-body');
   const load=document.createElement('p'); load.className='muted'; load.textContent=tr(['Загружаю 3D…','Učitavam 3D…']); root.appendChild(load);
   const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-  sc.onload=()=>{load.remove(); const f=buildFlat(), k=buildKitchen(), b=buildBath(), r=buildBedroom(); models.push(f,k,b,r); card(root,f); card(root,k); card(root,b); card(root,r); models.forEach(m=>m.v.resize());};
+  sc.onload=()=>{load.remove(); const f=buildFlat(), k=buildKitchen(), b=buildBath(), r=buildBedroom(); models.push(f,k,b,r); window.M3D=models; card(root,f); card(root,k); card(root,b); card(root,r); models.forEach(m=>m.v.resize());};
   sc.onerror=()=>{load.textContent=tr(['Не удалось загрузить 3D. Проверьте интернет и обновите страницу.','3D nije učitan. Proverite internet i osvežite stranicu.'])};
   if(window.THREE) sc.onload(); else document.head.appendChild(sc);
 }
