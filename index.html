@@ -130,7 +130,7 @@ details.lay .layers{margin-top:8px}
   #people-t td.ck{float:right;width:auto}
 }
 </style>
-<script src="3d.js?v=20261230b"></script>
+<script src="3d.js?v=20261230c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
@@ -323,7 +323,7 @@ function applyStatic(){
 const KEY='remont-v1';
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
-S.chk=S.chk||{}; ['t-el-mark','t-el-chase','t-ac','t-log-demo','b-cab25','b-cab15','b-cab5','b-cat6','b-boxes','b-misc','b-mcb','b-ftile'].forEach(id=>{if(S.chk[id]===undefined) S.chk[id]=true}); S.custom=S.custom||{}; S.people=S.people||{}; S.layers=S.layers||{};
+S.chk=S.chk||{}; ['t-el-mark','t-el-chase','t-ac','t-log-demo','b-cab25','b-cab15','b-cab5','b-cat6','b-boxes','b-misc','b-mcb'].forEach(id=>{if(S.chk[id]===undefined) S.chk[id]=true}); S.custom=S.custom||{}; S.people=S.people||{}; S.layers=S.layers||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} updateKpi(); if(typeof pushRemote==='function') pushRemote()}
 
 /* ---------- theme ---------- */
@@ -473,7 +473,7 @@ const BUY=[
   ['b-fprime',['Грунт под самонивелир','Prajmer za samonivelišuću masu'],'40–80 €'],
   ['b-level',['Самонивелир 15–25 мешков','Samonivelišuća masa 15–25 džakova'],'180–300 €'],
   ['b-lam',['Ламинат Green laminati 2848, 12 мм, AC6, ~45 м² + запас 5–7%, подложка','Laminat Green laminati 2848, 12 mm, AC6, ~45 m² + rezerva 5–7%, podloga'],'цена?'],
-  ['b-ftile',['Плитка пола GPT 1003 Light Brown Mat 60 × 120, 5,72 м² × 2 495 дин. = 14 271 дин.','Podne pločice GPT 1003 Light Brown Mat 60 × 120, 5,72 m² × 2.495 din. = 14.271 din.'],'~122 €'],
+  ['b-ftile',['Плитка пола GPT 1003 Light Brown Mat 60 × 120 для прихожей и кухни: докупить ~5,4 м² (8 плит) без плитки под шкафами или ~8,3 м² (12 плит) под всю кухню, 2 495 дин./м². Купленные 5,72 м² уходят на пол ванной','Podne pločice GPT 1003 Light Brown Mat 60 × 120 za predsoblje i kuhinju: dokupiti ~5,4 m² (8 ploča) bez pločica ispod elemenata ili ~8,3 m² (12 ploča) ispod cele kuhinje, 2.495 din./m². Kupljenih 5,72 m² ide na pod kupatila'],'~120–180 €'],
   ['b-ktile',['Плитка на стену кухни PS604 White Structure Glossy 30 × 60, Interprom, 3 коробки по 1,25 м² × 2 688 дин.','Pločice za zid kuhinje PS604 White Structure Glossy 30 × 60, Interprom, 3 paketa po 1,25 m² × 2.688 din.'],'~69 €'],
   ['b-skirt',['Плинтус ~54 м, пороги','Lajsne ~54 m, prelazne lajsne'],'150–220 €'],
  ]},

@@ -711,7 +711,7 @@ function buildFlat(){
     sub:()=>tr(['Перегородки лоджии больше нет, она стала частью большой комнаты; у окна оставлен рабочий угол (стол, кресло, комод). Пол: от входной двери прихожая и кухня плиткой GPT 1003 Light Brown 60 × 120 (как в ванной), буквой Г до вывода воды у мойки, всё остальное ламинат Green laminati 2848, 12 мм. Стены и размеры по чертежу IDR. Электрика уже сделана, точки на вкладке «Розетки».',
       'Pregrade lođe više nema, lođa je deo velike sobe; kod prozora je ostavljen radni kutak (sto, fotelja, komoda). Pod: od ulaznih vrata predsoblje i kuhinja pločicama GPT 1003 Light Brown 60 × 120 (kao u kupatilu), u obliku slova G do izvoda vode kod sudopere, sve ostalo laminat Green laminati 2848, 12 mm. Zidovi i mere po IDR crtežu. Struja je već gotova, tačke su na kartici „Utičnice”.']),
     checks:()=>[
-      [[`Плитки в зоне прихожей и кухни ${fmt(A.tile)} м², из них под шкафами кухни ~${fmt(A.under)} м². Куплено 5,72 м² (8 плит 60 × 120). Если не класть под шкафы, нужно ~${fmt(A.tile-A.under)} м² + ~10% на подрезку ≈ ${fmt((A.tile-A.under)*1.1)} м²: впритык, но хватает. Если класть под всю кухню, не хватит ~${fmt(A.tile*1.1-5.72)} м² (3 плиты).`,`Pločica u zoni predsoblja i kuhinje ${fmt(A.tile)} m², od toga ispod elemenata ~${fmt(A.under)} m². Kupljeno 5,72 m² (8 ploča 60 × 120). Bez pločica ispod elemenata treba ~${fmt(A.tile-A.under)} m² + ~10% za sečenje ≈ ${fmt((A.tile-A.under)*1.1)} m²: tesno, ali dovoljno. Ispod cele kuhinje nedostaje ~${fmt(A.tile*1.1-5.72)} m² (3 ploče).`],'warn'],
+      [[`Купленные 5,72 м² GPT 1003 уходят на пол ванной (с подрезкой), на прихожую и кухню нужно докупить. Зона ${fmt(A.tile)} м², из них под шкафами кухни ~${fmt(A.under)} м². Без плитки под шкафами нужно ~${fmt((A.tile-A.under)*1.1)} м² с подрезкой (8 плит 60 × 120 = 5,76 м²), под всю кухню ~${fmt(A.tile*1.1)} м² (12 плит).`,`Kupljenih 5,72 m² GPT 1003 ide na pod kupatila (sa sečenjem), za predsoblje i kuhinju treba dokupiti. Zona ${fmt(A.tile)} m², od toga ispod elemenata ~${fmt(A.under)} m². Bez pločica ispod elemenata treba ~${fmt((A.tile-A.under)*1.1)} m² sa sečenjem (8 ploča 60 × 120 = 5,76 m²), ispod cele kuhinje ~${fmt(A.tile*1.1)} m² (12 ploča).`],'bad'],
       [['Граница плитки и ламината проходит по прямым линиям, на стыке нужен порог-профиль. Границу буквой Г у мойки проверить по месту, где обработан пол.','Prelaz pločica i laminata ide pravim linijama, na spoju treba prelazna lajsna. Granicu u obliku slova G kod sudopere proveriti na licu mesta.'],'ok'],
     ],
     views:[[['Сверху','Odozgo'],[1.5708,0.02,1450]],[['Как на плане','Kao na planu'],[1.5708,0.62,1250]],[['От входа','Od ulaza'],[-0.75,0.95,1050]],[['От окна','Od prozora'],[3.6,0.9,1100]]],
@@ -721,7 +721,7 @@ function buildFlat(){
     rows:()=>[
       [['Плитка GPT 1003: прихожая + кухня буквой Г','Pločice GPT 1003: predsoblje + kuhinja u obliku slova G'],fmt(A.tile)],
       [['из них под шкафами кухни','od toga ispod kuhinjskih elemenata'],fmt(A.under)],
-      [['Куплено плитки','Kupljeno pločica'],'5,72'],
+      [['Докупить для прихожей и кухни (без / с плиткой под шкафами)','Dokupiti za predsoblje i kuhinju (bez / sa pločicama ispod elemenata)'],fmt((A.tile-A.under)*1.1)+' / '+fmt(A.tile*1.1)],
       [['Ванная','Kupatilo'],fmt(A.bath)],
       [['Ламинат (всё остальное), без запаса','Laminat (sve ostalo), bez rezerve'],'~'+fmt(A.lam)],
       [['Ламинат с запасом 6%','Laminat sa rezervom 6%'],'~'+fmt(A.lam*1.06)],
